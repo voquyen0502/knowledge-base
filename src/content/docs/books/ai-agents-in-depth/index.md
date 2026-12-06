@@ -8,4 +8,5 @@ book:
   lang: vi
   order: 1
   topics: ["LLM Architecture", "Context Engineering", "Tool Calling", "Multi-Agent System"]
+  cover: ./cover.jpg
 ---

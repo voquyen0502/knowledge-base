@@ -7,4 +7,5 @@ book:
   year: 2013
   lang: vi
   order: 3
+  cover: ./cover.jpg
 ---
