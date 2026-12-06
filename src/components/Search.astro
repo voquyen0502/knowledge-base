@@ -1,0 +1,380 @@
+---
+// Header search with a live preview (result count + first hits) while typing. Enter, or "Xem tất cả",
+// opens the full /search/ page. On narrow screens the magnifier opens the bar over the header
+// instead of navigating. Pagefind is disabled because its index would be served unencrypted; the
+// preview reads the encrypted /search-index.json instead (src/lib/search-index-loader.ts).
+// Ctrl/⌘+K or "/" focuses the box.
+import { Icon } from '@astrojs/starlight/components';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const searchUrl = `${base}/search/`;
+---
+
+<div class="header-search" data-search-root data-index-url={`${base}/search-index.json`}>
+	<button type="button" class="header-search-open" aria-label="Tìm kiếm" aria-expanded="false" data-search-open>
+		<Icon name="magnifier" />
+	</button>
+	<form class="header-search-form" role="search" action={searchUrl} method="get">
+		<Icon name="magnifier" class="header-search-icon" />
+		<input
+			class="header-search-input"
+			type="search"
+			name="q"
+			placeholder="Tìm trong sách…"
+			aria-label="Tìm trong sách"
+			autocomplete="off"
+			data-header-search
+		/>
+		<kbd class="header-search-kbd">Ctrl K</kbd>
+		<button type="button" class="header-search-close" aria-label="Đóng tìm kiếm" data-search-close>
+			<Icon name="close" />
+		</button>
+		<div class="search-preview" data-search-preview hidden>
+			<p class="search-preview-status" data-preview-status aria-live="polite"></p>
+			<ol class="search-preview-hits" data-preview-hits></ol>
+			<a class="search-preview-all" data-preview-all hidden></a>
+		</div>
+	</form>
+</div>
+
+<script>
+	import { chapterLabel, createSearch, hitUrl, snippet, type Results } from '../lib/search-engine';
+	import { loadSearchIndex } from '../lib/search-index-loader';
+	import type { SearchIndex } from '../lib/search-index';
+
+	const PREVIEW_HITS = 5;
+	const root = document.querySelector<HTMLElement>('[data-search-root]')!;
+	const form = root.querySelector('form')!;
+	const input = root.querySelector<HTMLInputElement>('[data-header-search]')!;
+	const openButton = root.querySelector<HTMLButtonElement>('[data-search-open]')!;
+	const preview = root.querySelector<HTMLElement>('[data-search-preview]')!;
+	const status = root.querySelector<HTMLElement>('[data-preview-status]')!;
+	const list = root.querySelector<HTMLOListElement>('[data-preview-hits]')!;
+	const all = root.querySelector<HTMLAnchorElement>('[data-preview-all]')!;
+
+	let index: SearchIndex | undefined;
+	let run: ((query: string) => Results) | undefined;
+	let indexProblem = '';
+
+	async function ensureIndex() {
+		if (run) return;
+		const result = await loadSearchIndex(root.dataset.indexUrl!);
+		if ('index' in result) {
+			index = result.index;
+			run = createSearch(index);
+			indexProblem = '';
+		} else {
+			indexProblem =
+				result.error === 'locked'
+					? 'Xem trước cần mở khóa một trang sách với “Ghi nhớ trên thiết bị này”. Nhấn Enter để tìm.'
+					: 'Không tải được chỉ mục. Nhấn Enter để tìm.';
+		}
+	}
+
+	function setStatus(text: string) {
+		status.textContent = text;
+		list.replaceChildren();
+		all.hidden = true;
+	}
+
+	async function update() {
+		const query = input.value.trim();
+		preview.hidden = query === '';
+		if (!query) return;
+		if (!run) {
+			setStatus('Đang tải chỉ mục…');
+			await ensureIndex();
+			if (input.value.trim() !== query) return; // a newer keystroke will render
+			if (!run) return setStatus(indexProblem);
+		}
+
+		const { matchers, hits } = run(query);
+		if (hits.length === 0) return setStatus(`Không có kết quả cho “${query}”.`);
+		setStatus(`${hits.length} kết quả`);
+
+		// Best hits overall (the full page groups by book; the preview just shows the top ones).
+		const top = [...hits].sort((a, b) => b.score - a.score).slice(0, PREVIEW_HITS);
+		for (const hit of top) {
+			const [, heading, , text] = index!.sections[hit.i];
+			const link = document.createElement('a');
+			link.className = 'search-preview-hit';
+			link.href = hitUrl(index!, hit);
+			const where = document.createElement('span');
+			where.className = 'search-preview-where';
+			where.textContent = `${index!.books[hit.book]} › ${chapterLabel(index!, hit)}`;
+			const title = document.createElement('span');
+			title.className = 'search-preview-title';
+			title.textContent = heading || chapterLabel(index!, hit);
+			const body = document.createElement('span');
+			body.className = 'search-preview-snippet';
+			body.append(snippet(text, matchers, 140));
+			link.append(where, title, body);
+			const item = document.createElement('li');
+			item.append(link);
+			list.append(item);
+		}
+		all.href = `${form.action}?q=${encodeURIComponent(query)}`;
+		all.textContent = hits.length > PREVIEW_HITS ? `Xem tất cả ${hits.length} kết quả →` : 'Mở trang tìm kiếm →';
+		all.hidden = false;
+	}
+
+	let timer: ReturnType<typeof setTimeout>;
+	input.addEventListener('input', () => {
+		clearTimeout(timer);
+		timer = setTimeout(update, 120);
+	});
+	input.addEventListener('focus', () => {
+		void ensureIndex(); // start downloading while the user types
+		if (input.value.trim()) preview.hidden = false;
+	});
+
+	const setOpen = (open: boolean) => {
+		root.toggleAttribute('data-open', open);
+		openButton.setAttribute('aria-expanded', String(open));
+		if (open) input.focus();
+		else preview.hidden = true;
+	};
+	openButton.addEventListener('click', () => setOpen(true));
+	root.querySelector('[data-search-close]')!.addEventListener('click', () => setOpen(false));
+
+	document.addEventListener('pointerdown', (event) => {
+		if (!root.contains(event.target as Node)) preview.hidden = true;
+	});
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && root.contains(document.activeElement)) {
+			preview.hidden = true;
+			if (root.hasAttribute('data-open')) setOpen(false);
+			else input.blur();
+			return;
+		}
+		const typing = (event.target as HTMLElement).closest('input, textarea, [contenteditable]');
+		const shortcut = ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') || (!typing && event.key === '/');
+		if (!shortcut) return;
+		event.preventDefault();
+		if (input.offsetParent === null) setOpen(true);
+		else input.focus();
+	});
+</script>
+
+<style>
+	.header-search {
+		display: flex;
+		align-items: center;
+	}
+
+	.header-search-open,
+	.header-search-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		font-size: 1.125rem;
+		cursor: pointer;
+	}
+
+	.header-search-form {
+		position: relative;
+		display: none;
+		align-items: center;
+		width: min(22rem, 32vw);
+	}
+
+	.header-search-icon {
+		position: absolute;
+		left: 0.75rem;
+		color: var(--sl-color-gray-3);
+		pointer-events: none;
+	}
+
+	.header-search-input {
+		width: 100%;
+		height: 2.25rem;
+		padding: 0 3.5rem 0 2.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--sl-color-white) 3%, transparent);
+		color: var(--sl-color-white);
+		font-family: var(--sl-font);
+		font-size: 0.875rem;
+	}
+
+	.header-search-input::placeholder {
+		color: var(--sl-color-gray-3);
+	}
+
+	.header-search-input:focus {
+		outline: none;
+		border-color: var(--sl-color-accent);
+	}
+
+	.header-search-kbd {
+		position: absolute;
+		right: 0.75rem;
+		font-family: var(--sl-font);
+		font-size: 0.6875rem;
+		color: var(--sl-color-gray-3);
+		pointer-events: none;
+	}
+
+	.header-search-input:focus + .header-search-kbd {
+		display: none;
+	}
+
+	.header-search-close {
+		display: none;
+	}
+
+	/* Preview dropdown */
+	.search-preview {
+		position: absolute;
+		top: calc(100% + 0.5rem);
+		left: 0;
+		z-index: 20;
+		width: max(100%, 28rem);
+		max-height: min(70vh, 34rem);
+		overflow-y: auto;
+		padding: 0.5rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 10px;
+		background: var(--sl-color-bg-nav);
+		box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+		font-family: var(--sl-font);
+	}
+
+	.search-preview[hidden] {
+		display: none;
+	}
+
+	.search-preview-status {
+		margin: 0;
+		padding: 0.25rem 0.625rem 0.5rem;
+		font-size: 0.75rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	.search-preview-hits {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.search-preview :global(.search-preview-hit) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		padding: 0.5rem 0.625rem;
+		border-radius: 6px;
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+
+	.search-preview :global(.search-preview-hit:hover),
+	.search-preview :global(.search-preview-hit:focus-visible) {
+		background: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+		outline: none;
+	}
+
+	.search-preview :global(.search-preview-where) {
+		font-size: 0.6875rem;
+		color: var(--sl-color-gray-3);
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.search-preview :global(.search-preview-title) {
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.search-preview :global(.search-preview-snippet) {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--sl-color-gray-2);
+		display: -webkit-box;
+		-webkit-line-clamp: 2;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+	}
+
+	.search-preview :global(mark) {
+		background: color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
+		color: inherit;
+		border-radius: 2px;
+	}
+
+	.search-preview-all {
+		display: block;
+		margin-top: 0.25rem;
+		padding: 0.625rem;
+		border-top: 1px solid var(--sl-color-hairline);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		color: var(--sl-color-text-accent);
+		text-decoration: none;
+	}
+
+	.search-preview-all[hidden] {
+		display: none;
+	}
+
+	/* Narrow screens: magnifier only; tapping it lays the bar over the header. */
+	@media (max-width: 49.99rem) {
+		.header-search[data-open] .header-search-form {
+			position: fixed;
+			inset: 0 0 auto 0;
+			z-index: 30;
+			display: flex;
+			gap: 0.5rem;
+			width: auto;
+			height: var(--sl-nav-height);
+			padding: 0 0.75rem;
+			background: var(--sl-color-bg-nav);
+			border-bottom: 1px solid var(--sl-color-hairline);
+		}
+
+		.header-search[data-open] .header-search-icon {
+			left: 1.5rem;
+		}
+
+		.header-search[data-open] .header-search-input {
+			flex: 1;
+			padding-right: 0.75rem;
+			font-size: 1rem; /* < 16px makes iOS zoom in on focus */
+		}
+
+		.header-search-kbd {
+			display: none;
+		}
+
+		.header-search[data-open] .header-search-close {
+			display: inline-flex;
+		}
+
+		.search-preview {
+			position: fixed;
+			top: var(--sl-nav-height);
+			left: 0;
+			right: 0;
+			width: auto;
+			max-height: calc(100dvh - var(--sl-nav-height));
+			border-width: 0 0 1px;
+			border-radius: 0;
+		}
+	}
+
+	@media (min-width: 50rem) {
+		.header-search-form {
+			display: flex;
+		}
+		.header-search-open {
+			display: none;
+		}
+	}
+</style>

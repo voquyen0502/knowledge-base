@@ -1,0 +1,144 @@
+---
+// Recursive list for the custom Sidebar. Top-level groups render as section labels; nested groups
+// (one per book) render as <details>. A book's own index page, whose label repeats the group label,
+// is shown as "Giới thiệu" instead of the book title again.
+type Entry = App.Locals['starlightRoute']['sidebar'][number];
+
+interface Props {
+	entries: Entry[];
+	depth?: number;
+	groupLabel?: string;
+}
+
+const INDEX_LABEL = 'Giới thiệu';
+const { entries, depth = 0, groupLabel } = Astro.props;
+const hasCurrent = (entry: Entry): boolean =>
+	entry.type === 'link' ? entry.isCurrent : entry.entries.some(hasCurrent);
+---
+
+<ul class:list={['sb-list', { 'sb-rail': depth > 1 }]}>
+	{
+		entries.map((entry) =>
+			entry.type === 'link' ? (
+				<li>
+					<a
+						{...entry.attrs}
+						href={entry.href}
+						class="sb-link"
+						aria-current={entry.isCurrent ? 'page' : undefined}
+					>
+						{entry.label === groupLabel ? INDEX_LABEL : entry.label}
+					</a>
+				</li>
+			) : depth === 0 ? (
+				<li class="sb-section">
+					<span class="sb-section-label">{entry.label}</span>
+					<Astro.self entries={entry.entries} depth={depth + 1} groupLabel={entry.label} />
+				</li>
+			) : (
+				<li>
+					<details class="sb-group" open={hasCurrent(entry) || !entry.collapsed}>
+						<summary class="sb-summary">{entry.label}</summary>
+						<Astro.self entries={entry.entries} depth={depth + 1} groupLabel={entry.label} />
+					</details>
+				</li>
+			)
+		)
+	}
+</ul>
+
+<style>
+	.sb-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.sb-section + .sb-section {
+		margin-top: 1.75rem;
+	}
+
+	.sb-section-label {
+		display: block;
+		padding: 0 0.75rem 0.5rem;
+		font-family: var(--sl-font);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-3);
+	}
+
+	.sb-summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem;
+		font-family: var(--sl-font);
+		font-size: 0.875rem;
+		font-weight: 600;
+		line-height: 1.4;
+		color: var(--sl-color-white);
+		cursor: pointer;
+		list-style: none;
+		user-select: none;
+	}
+
+	.sb-summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.sb-summary::after {
+		content: '';
+		flex: none;
+		width: 0.4rem;
+		height: 0.4rem;
+		border-right: 1.5px solid currentColor;
+		border-bottom: 1.5px solid currentColor;
+		opacity: 0.45;
+		transform: rotate(-45deg);
+		transition: transform 0.15s ease;
+	}
+
+	.sb-group[open] > .sb-summary::after {
+		transform: rotate(45deg);
+	}
+
+	/* Chapters hang off a thin rail; the current one gets a 2px accent indicator on it. */
+	.sb-rail {
+		margin: 0.125rem 0 0.5rem 0.75rem;
+		border-left: 1px solid var(--sl-color-hairline);
+	}
+
+	.sb-link {
+		display: block;
+		padding: 0.4rem 0.75rem;
+		font-family: var(--sl-font);
+		font-size: 0.84375rem;
+		font-weight: 500;
+		line-height: 1.45;
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+		overflow-wrap: anywhere;
+		transition: color 0.15s ease, border-color 0.15s ease;
+	}
+
+	.sb-rail .sb-link {
+		margin-left: -1px;
+		border-left: 2px solid transparent;
+	}
+
+	.sb-link:hover {
+		color: var(--sl-color-white);
+	}
+
+	.sb-link[aria-current='page'] {
+		color: var(--sl-color-white);
+		font-weight: 650;
+	}
+
+	.sb-rail .sb-link[aria-current='page'] {
+		border-left-color: var(--sl-color-accent);
+	}
+</style>

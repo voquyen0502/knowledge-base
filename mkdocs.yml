@@ -169,4 +169,26 @@ nav:
           - books/the-mom-test/chapter-07.md
           - books/the-mom-test/chapter-08.md
           - books/the-mom-test/conclusion.md
+      - Release It!:
+          - books/release-it/index.md
+          - books/release-it/00-acknowledgments.md
+          - books/release-it/01-preface.md
+          - books/release-it/02-living-in-production.md
+          - books/release-it/03-case-study-the-exception-that-grounded-an-airline.md
+          - books/release-it/04-stabilize-your-system.md
+          - books/release-it/05-stability-antipatterns.md
+          - books/release-it/06-stability-patterns.md
+          - books/release-it/07-case-study-phenomenal-cosmic-powers-itty-bitty-living-space.md
+          - books/release-it/08-foundations.md
+          - books/release-it/09-processes-on-machines.md
+          - books/release-it/10-interconnect.md
+          - books/release-it/11-control-plane.md
+          - books/release-it/12-security.md
+          - books/release-it/13-case-study-waiting-for-godot.md
+          - books/release-it/14-design-for-deployment.md
+          - books/release-it/15-handling-versions.md
+          - books/release-it/16-case-study-trampled-by-your-own-customers.md
+          - books/release-it/17-adaptation.md
+          - books/release-it/18-chaos-engineering.md
+          - books/release-it/19-bibliography.md
   - Tra cứu Tags: tags.md

@@ -32,4 +32,9 @@ desktop.ini
 .env.*
 !.env.example
 encryptcontent.cache
+
+# Astro build output & deps
+node_modules/
+dist/
+.astro/
 .aider*

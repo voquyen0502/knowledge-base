@@ -1,0 +1,114 @@
+---
+// Replaces Starlight's desktop table of contents. Drops the page-title ("Tổng quan") entry so the
+// list starts at the chapter's H2s; H3s are indented underneath.
+const PAGE_TITLE_ID = '_top';
+const { toc } = Astro.locals.starlightRoute;
+const items = toc?.items.filter((item) => item.slug !== PAGE_TITLE_ID) ?? [];
+---
+
+{
+	items.length > 0 && (
+		<nav class="toc" aria-labelledby="book-toc-title">
+			<h2 id="book-toc-title" class="toc-title">
+				{Astro.locals.t('tableOfContents.onThisPage')}
+			</h2>
+			<ul class="toc-list">
+				{items.map((h2) => (
+					<li>
+						<a class="toc-link toc-h2" href={`#${h2.slug}`} data-toc-slug={h2.slug}>
+							{h2.text}
+						</a>
+						{h2.children.length > 0 && (
+							<ul class="toc-list">
+								{h2.children.map((h3) => (
+									<li>
+										<a class="toc-link toc-h3" href={`#${h3.slug}`} data-toc-slug={h3.slug}>
+											{h3.text}
+										</a>
+									</li>
+								))}
+							</ul>
+						)}
+					</li>
+				))}
+			</ul>
+		</nav>
+	)
+}
+
+<script>
+	// Highlight the heading currently near the top of the viewport.
+	const links = new Map(
+		[...document.querySelectorAll<HTMLAnchorElement>('[data-toc-slug]')].map((a) => [a.dataset.tocSlug, a])
+	);
+	let current: HTMLAnchorElement | undefined;
+
+	const observer = new IntersectionObserver(
+		(entries) => {
+			const top = entries
+				.filter((e) => e.isIntersecting)
+				.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+			const link = top && links.get(top.target.id);
+			if (!link || link === current) return;
+			current?.removeAttribute('aria-current');
+			link.setAttribute('aria-current', 'true');
+			current = link;
+		},
+		{ rootMargin: '-64px 0px -65% 0px' }
+	);
+
+	links.forEach((_, id) => {
+		const heading = id && document.getElementById(id);
+		if (heading) observer.observe(heading);
+	});
+</script>
+
+<style>
+	.toc-title {
+		margin: 0 0 0.75rem;
+		font-family: var(--sl-font);
+		font-size: 0.6875rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-3);
+	}
+
+	.toc-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.toc-link {
+		display: block;
+		padding: 0.3rem 0;
+		font-family: var(--sl-font);
+		line-height: 1.4;
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+		white-space: normal;
+		word-break: break-word;
+		overflow-wrap: anywhere;
+		transition: color 0.15s ease;
+	}
+
+	.toc-h2 {
+		font-size: 0.82rem;
+		font-weight: 500;
+	}
+
+	.toc-h3 {
+		padding-left: 0.85rem;
+		font-size: 0.78rem;
+	}
+
+	.toc-link:hover {
+		color: var(--sl-color-white);
+	}
+
+	.toc-link[aria-current='true'] {
+		color: var(--sl-color-white);
+		font-weight: 600;
+	}
+</style>
