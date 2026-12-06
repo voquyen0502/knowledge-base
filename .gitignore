@@ -38,3 +38,6 @@ node_modules/
 dist/
 .astro/
 .aider*
+
+# MinerU result cache of scripts/pdf_to_source.py (whole book text)
+*.mineru/
