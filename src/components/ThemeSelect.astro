@@ -1,42 +1,38 @@
 ---
-// Replaces Starlight's dark/light/auto dropdown with a single icon button that flips dark ⇄ light.
-// The choice is stored under Starlight's own key, so ThemeProvider applies it before first paint.
+// Replaces Starlight's dark/light/auto dropdown. The theme is chosen in the reading settings panel
+// (header button showing the current theme, ReaderSettings.astro: Sáng / Sepia / Tối), so this slot only holds the lock button (shown
+// once a password is remembered): it forgets the password on this device. Rendered in the header
+// and in the mobile menu footer.
 import { Icon } from '@astrojs/starlight/components';
 ---
 
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện sáng/tối">
-	<Icon name="moon" class="theme-icon-moon" />
-	<Icon name="sun" class="theme-icon-sun" />
+<button type="button" class="lock-button" data-lock aria-label="Khóa thư viện trên thiết bị này" title="Khóa thư viện trên thiết bị này" hidden>
+	<Icon name="padlock" />
 </button>
 
 <script>
-	const STORAGE_KEY = 'starlight-theme';
-	const root = document.documentElement;
-	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+	import { EXPIRATION_KEY, PASSPHRASE_KEY } from '../lib/search-index-loader';
 
-	const sync = () => {
-		const label = root.dataset.theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
-		buttons.forEach((button) => {
-			button.setAttribute('aria-label', label);
-			button.setAttribute('title', label);
-		});
-	};
-
-	buttons.forEach((button) =>
-		button.addEventListener('click', () => {
-			const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-			root.dataset.theme = next;
-			try {
-				localStorage.setItem(STORAGE_KEY, next);
-			} catch {}
-			sync();
+	// Forget the remembered password; encrypted pages ask for it again. Cached (offline) pages stay
+	// encrypted, so they need no clean-up.
+	const locks = document.querySelectorAll<HTMLButtonElement>('[data-lock]');
+	try {
+		const remembered = localStorage.getItem(PASSPHRASE_KEY) !== null;
+		locks.forEach((lock) => (lock.hidden = !remembered));
+	} catch (error) {
+		console.warn(`[lock] localStorage unavailable: ${error instanceof Error ? error.name : error}`);
+	}
+	locks.forEach((lock) =>
+		lock.addEventListener('click', () => {
+			localStorage.removeItem(PASSPHRASE_KEY);
+			localStorage.removeItem(EXPIRATION_KEY);
+			location.href = import.meta.env.BASE_URL;
 		})
 	);
-	sync();
 </script>
 
 <style>
-	.theme-toggle {
+	.lock-button {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -52,14 +48,12 @@ import { Icon } from '@astrojs/starlight/components';
 		transition: color 0.15s ease, background-color 0.15s ease;
 	}
 
-	.theme-toggle:hover {
-		color: var(--sl-color-white);
-		background-color: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+	.lock-button[hidden] {
+		display: none;
 	}
 
-	/* Show the theme you would switch to: moon in light mode, sun in dark mode. */
-	:global(:root[data-theme='light']) .theme-toggle :global(.theme-icon-sun),
-	:global(:root[data-theme='dark']) .theme-toggle :global(.theme-icon-moon) {
-		display: none;
+	.lock-button:hover {
+		color: var(--sl-color-white);
+		background-color: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
 	}
 </style>

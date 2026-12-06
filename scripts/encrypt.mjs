@@ -17,11 +17,19 @@ const STATICRYPT = join('node_modules', 'staticrypt');
 const WORK = join('node_modules', '.cache', 'staticrypt');
 const TEMPLATE = join(WORK, 'template.html');
 
-// Default template + opt-in to cross-document view transitions so page turns stay animated.
+// Default template + opt-in to cross-document view transitions so page turns stay animated, and the
+// robots noindex tag every site page carries (the encrypted page's own <head> is hidden until unlocked).
 mkdirSync(WORK, { recursive: true });
 const template = readFileSync(join(STATICRYPT, 'lib', 'password_template.html'), 'utf8');
-if (!template.includes('<style>')) throw new Error('[encrypt] StatiCrypt template has no <style> tag');
-writeFileSync(TEMPLATE, template.replace('<style>', '<style>@view-transition { navigation: auto; }'));
+for (const tag of ['<style>', '<meta charset="utf-8" />']) {
+	if (!template.includes(tag)) throw new Error(`[encrypt] StatiCrypt template has no ${tag} tag`);
+}
+writeFileSync(
+	TEMPLATE,
+	template
+		.replace('<style>', '<style>@view-transition { navigation: auto; }')
+		.replace('<meta charset="utf-8" />', '<meta charset="utf-8" />\n        <meta name="robots" content="noindex, nofollow" />')
+);
 
 const start = Date.now();
 execFileSync(

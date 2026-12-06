@@ -1,0 +1,134 @@
+---
+// "Lưu để đọc offline" on a book page: downloads every page and file of the book into the service
+// worker's caches. The file list is filled in after the build by scripts/offline-assets.mjs (the
+// placeholder below must stay byte-identical to the one that script looks for).
+---
+
+<script type="application/json" id="offline-assets" set:html="{}" />
+<div class="offline" data-offline hidden>
+	<button type="button" class="offline-save" data-offline-save>Lưu để đọc offline</button>
+	<span class="offline-status" data-offline-status aria-live="polite"></span>
+	<button type="button" class="offline-remove" data-offline-remove hidden>Xóa bản offline</button>
+</div>
+
+<script>
+	// Cache names shared with public/sw.js.
+	const PAGES = 'pages-v1';
+	const ASSETS = 'assets-v1';
+	const CONCURRENCY = 4;
+
+	const box = document.querySelector<HTMLElement>('[data-offline]');
+	const list: { pages?: string[]; assets?: string[] } = JSON.parse(
+		document.getElementById('offline-assets')?.textContent || '{}'
+	);
+
+	if (box && list.pages?.length && 'caches' in window && 'serviceWorker' in navigator) {
+		const save = box.querySelector<HTMLButtonElement>('[data-offline-save]')!;
+		const remove = box.querySelector<HTMLButtonElement>('[data-offline-remove]')!;
+		const status = box.querySelector<HTMLElement>('[data-offline-status]')!;
+		const pages = list.pages;
+		const assets = list.assets ?? [];
+		box.hidden = false;
+
+		const showSaved = (saved: boolean) => {
+			save.textContent = saved ? 'Cập nhật bản offline' : 'Lưu để đọc offline';
+			status.textContent = saved ? '✓ Đã lưu trên thiết bị này' : '';
+			remove.hidden = !saved;
+		};
+
+		const isSaved = async () => {
+			const cache = await caches.open(PAGES);
+			const hits = await Promise.all(pages.map((url) => cache.match(url)));
+			return hits.every(Boolean);
+		};
+		isSaved().then(showSaved, (error) => console.warn(`[offline] cannot read cache: ${error?.name}`));
+
+		save.addEventListener('click', async () => {
+			save.disabled = true;
+			const start = performance.now();
+			const [pageCache, assetCache] = await Promise.all([caches.open(PAGES), caches.open(ASSETS)]);
+			const jobs = [...pages.map((url) => [pageCache, url] as const), ...assets.map((url) => [assetCache, url] as const)];
+			let done = 0;
+			let failed = 0;
+			const worker = async () => {
+				for (let job = jobs.shift(); job; job = jobs.shift()) {
+					const [cache, url] = job;
+					try {
+						const response = await fetch(url, { cache: 'no-cache' });
+						if (!response.ok) throw new Error(`HTTP ${response.status}`);
+						await cache.put(url, response);
+					} catch (error) {
+						failed++;
+						console.warn(`[offline] ${url}: ${error instanceof Error ? error.message : error}`);
+					}
+					status.textContent = `Đang lưu ${++done}/${pages.length + assets.length}…`;
+				}
+			};
+			await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+			console.info(`[offline] saved ${done - failed}/${done} files in ${Math.round(performance.now() - start)}ms`);
+			save.disabled = false;
+			if (failed) {
+				status.textContent = `Lỗi ${failed} tệp — kiểm tra mạng rồi thử lại`;
+				remove.hidden = false;
+			} else showSaved(true);
+		});
+
+		remove.addEventListener('click', async () => {
+			const cache = await caches.open(PAGES);
+			await Promise.all(pages.map((url) => cache.delete(url)));
+			showSaved(false);
+		});
+	}
+</script>
+
+<style>
+	.offline {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.75rem;
+		margin-top: 0.25rem;
+		font-family: var(--sl-font);
+		font-size: 0.8125rem;
+	}
+
+	.offline[hidden] {
+		display: none;
+	}
+
+	.offline-save {
+		padding: 0.4375rem 0.875rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 999px;
+		background: transparent;
+		color: var(--sl-color-white);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.offline-save:hover:not(:disabled) {
+		border-color: var(--sl-color-gray-4);
+	}
+
+	.offline-save:disabled {
+		opacity: 0.6;
+		cursor: progress;
+	}
+
+	.offline-status {
+		color: var(--sl-color-gray-3);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.offline-remove {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		font: inherit;
+		font-size: 0.75rem;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		cursor: pointer;
+	}
+</style>

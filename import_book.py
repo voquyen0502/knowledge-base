@@ -12,14 +12,16 @@ HTML `<img src="./...">` are also copied into public/ so their relative URL keep
 After writing, every page is inverted back (undo R1-R3) and compared with its source; any difference
 aborts with exit code 1.
 
-Image links must point at files inside the source folder (e.g. `./figures/x.png`); `astro build`
-fails on missing images.
+Image links must point at files inside the source folder (e.g. `./figures/x.png`): missing ones are
+listed and abort the import (also with --dry-run) before anything is written.
 
 Usage:
   python import_book.py <source_dir> <slug> "<Book title>" --dry-run   # report every change
   python import_book.py <source_dir> <slug> "<Book title>"             # write the book
   python import_book.py <source_dir> <slug> "<Book title>" --force     # replace an existing book
-Then add the book to the sidebar in astro.config.mjs (the script prints the snippet).
+The book appears in the sidebar and on the shelf automatically. Describe it in the `book:` block of
+src/content/docs/books/<slug>/index.md (author, year, lang, cover, description, topics, order; see
+src/content.config.ts); --force keeps an existing `book:` block.
 """
 
 import argparse
@@ -29,6 +31,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "src" / "content" / "docs"
@@ -38,6 +41,7 @@ FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 MD_LINK_RE = re.compile(r"\]\(([^)\s#]+\.md)(#[^)\s]*)?\)")
 DIR_LINK_RE = re.compile(r"\]\(([^)\s#:]*/)(#[^)\s]*)?\)")
 RAW_IMG_RE = re.compile(r"<img\b[^>]*\bsrc=\"(\./[^\"]+)\"")
+MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)")
 DOLLAR_DIGIT_ESCAPED_RE = re.compile(r"\\\$(?=\d)")
 MATH_HINT_RE = re.compile(r"[\\^_{}=]")
 
@@ -237,6 +241,24 @@ def copy_raw_html_assets(src_rel, text, dry_run):
         shutil.copy2(SRC / posixpath.relpath(asset, posixpath.dirname(src_rel)), dest)
 
 
+def missing_images(path, text):
+    """Local image paths referenced by a source page (Markdown or raw <img>) that do not exist."""
+    missing, fence = [], None
+    for n, line in enumerate(text.split("\n"), start=1):
+        m = FENCE_RE.match(line)
+        if m and (fence is None or m.group(1).startswith(fence)):
+            fence = None if fence else m.group(1)[:3]
+            continue
+        if fence:
+            continue
+        for ref in MD_IMG_RE.findall(line) + RAW_IMG_RE.findall(line):
+            if re.match(r"^[a-z][a-z0-9+.-]*:|^/", ref, re.I):  # remote, data: or site-absolute
+                continue
+            if not (path.parent / unquote(ref)).is_file():
+                missing.append(f"{path.name}:{n}: {ref}")
+    return missing
+
+
 def report_changes(src_rel, src, output):
     title, src_body = split_h1(src)
     out_body = output.split("---\n", 2)[2]
@@ -244,6 +266,22 @@ def report_changes(src_rel, src, output):
     for n, (a, b) in enumerate(zip(src_body.split("\n"), out_body.split("\n")), start=first_line):
         if a != b:
             print(f"  {src_rel}:{n}\n    - {a.strip()[:150]}\n    + {b.strip()[:150]}")
+
+
+def existing_book_block(index_path):
+    """The `book:` frontmatter block (with its indented lines) of an existing index.md, or ''."""
+    if not index_path.exists():
+        return ""
+    front = index_path.read_text(encoding="utf-8").split("---\n")[1]
+    lines, inside = [], False
+    for line in front.splitlines(keepends=True):
+        if line.startswith("book:"):
+            inside = True
+        elif inside and not line.startswith((" ", "\t")):
+            break
+        if inside:
+            lines.append(line)
+    return "".join(lines)
 
 
 def main():
@@ -287,6 +325,17 @@ def main():
     if not all(roundtrip_ok(src, out, rel, nav_urls) for rel, src, out, path in outputs if path):
         sys.exit(1)
 
+    missing = [m for _, src, _, path in outputs if path for m in missing_images(path, src)]
+    if missing:
+        print(f"[import] {len(missing)} image(s) not found next to the pages:", *missing, sep="\n  ", file=sys.stderr)
+        sys.exit(1)
+
+    # Keep the shelf metadata (`book:` block of index.md) across --force re-imports.
+    book_block = existing_book_block(dest_dir / "index.md")
+    if book_block:
+        src_rel, src, output, path = outputs[0]
+        outputs[0] = (src_rel, src, output.replace("\n---\n", "\n" + book_block + "---\n", 1), path)
+
     if not args.dry_run and dest_dir.exists():
         shutil.rmtree(dest_dir)
     for src_rel, src, output, path in outputs:
@@ -313,12 +362,8 @@ def main():
             shutil.copy2(entry, dest_dir / entry.name)
 
     print(f"{'dry-run' if args.dry_run else 'wrote'}: {len(outputs)} pages, round-trip check OK")
-    if not args.dry_run:
-        print(
-            "\nAdd to the 'Tủ sách' sidebar items in astro.config.mjs (if not there yet):\n"
-            f"  {{ label: {json.dumps(args.title, ensure_ascii=False)}, collapsed: true, "
-            f"items: [{{ autogenerate: {{ directory: 'books/{args.slug}' }} }}] }},"
-        )
+    if not args.dry_run and not book_block:
+        print(f"\nNext: add a `book:` block (author, year, lang, cover, ...) to {(dest_dir / 'index.md').relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

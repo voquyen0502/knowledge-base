@@ -5,7 +5,7 @@
 
 	var DIRECTION_KEY = 'book.turn-direction';
 	var MIN_DISTANCE = 60;
-	var IGNORE = 'pre, table, .katex-display, input, textarea, [contenteditable]';
+	var IGNORE = 'pre, table, .katex-display, input, textarea, [contenteditable], .mtoc, .fn-popover, .img-zoom';
 
 	function pageLink(rel) {
 		return document.querySelector('.pagination-links a[rel="' + rel + '"]');
