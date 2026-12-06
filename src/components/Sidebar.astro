@@ -1,0 +1,121 @@
+---
+// Replaces Starlight's sidebar content. The mobile drawer itself (popover + menu button) is still
+// provided by Starlight's PageFrame, so it keeps working unchanged.
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarList from './SidebarList.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<button
+	type="button"
+	class="sb-toggle"
+	data-sidebar-toggle
+	aria-controls="starlight__sidebar"
+	aria-expanded="true"
+	aria-label="Ẩn thanh bên"
+	title="Ẩn thanh bên"
+>
+	<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+		<rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+		<path d="M9.5 4.5v15" stroke="currentColor" stroke-width="1.5"></path>
+	</svg>
+</button>
+
+<SidebarList entries={sidebar} />
+
+<div class="md:sl-hidden"><MobileMenuFooter /></div>
+
+<script>
+	// Desktop show/hide. The saved state is applied before first paint by an inline script in Head.astro.
+	const KEY = 'book.sidebar-collapsed';
+	const root = document.documentElement;
+	const button = document.querySelector<HTMLButtonElement>('[data-sidebar-toggle]');
+
+	const sync = () => {
+		const collapsed = root.hasAttribute('data-sidebar-collapsed');
+		const label = collapsed ? 'Hiện thanh bên' : 'Ẩn thanh bên';
+		button?.setAttribute('aria-expanded', String(!collapsed));
+		button?.setAttribute('aria-label', label);
+		button?.setAttribute('title', label);
+	};
+
+	button?.addEventListener('click', () => {
+		const collapsed = !root.hasAttribute('data-sidebar-collapsed');
+		root.toggleAttribute('data-sidebar-collapsed', collapsed);
+		try {
+			localStorage.setItem(KEY, String(collapsed));
+		} catch {}
+		sync();
+	});
+	sync();
+
+	// Keep the current chapter in view inside a long sidebar.
+	const pane = document.querySelector<HTMLElement>('.sidebar-pane');
+	const current = pane?.querySelector<HTMLElement>('[aria-current="page"]');
+	if (pane && current) {
+		const paneBox = pane.getBoundingClientRect();
+		const linkBox = current.getBoundingClientRect();
+		if (linkBox.top < paneBox.top || linkBox.bottom > paneBox.bottom) {
+			pane.scrollTop += linkBox.top - paneBox.top - paneBox.height / 3;
+		}
+	}
+</script>
+
+<style>
+	.sb-toggle {
+		display: none;
+	}
+
+	@media (min-width: 64rem) {
+		.sb-toggle {
+			position: fixed;
+			z-index: var(--sl-z-index-menu);
+			top: calc(var(--sl-nav-height) + 0.625rem);
+			inset-inline-start: max(0.625rem, calc(var(--sl-sidebar-width) - 2.5rem));
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 1.875rem;
+			height: 1.875rem;
+			padding: 0;
+			border: 0;
+			border-radius: 6px;
+			background: transparent;
+			color: var(--sl-color-gray-3);
+			cursor: pointer;
+			visibility: visible; /* stays clickable while the collapsed pane is hidden */
+			transition: color 0.15s ease, background-color 0.15s ease;
+		}
+
+		.sb-toggle:hover {
+			color: var(--sl-color-white);
+			background-color: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+		}
+
+		/* Leave room so the first section label never sits under the button. */
+		.sb-toggle + :global(.sb-list) {
+			padding-top: 0.25rem;
+			padding-inline-end: 2rem;
+		}
+	}
+
+	/* Hairline scrollbar, only visible while hovering the sidebar. */
+	:global(.sidebar-pane) {
+		scrollbar-width: thin;
+		scrollbar-color: transparent transparent;
+	}
+	:global(.sidebar-pane:hover) {
+		scrollbar-color: var(--sl-color-hairline) transparent;
+	}
+	:global(.sidebar-pane::-webkit-scrollbar) {
+		width: 4px;
+	}
+	:global(.sidebar-pane::-webkit-scrollbar-thumb) {
+		background: transparent;
+		border-radius: 4px;
+	}
+	:global(.sidebar-pane:hover::-webkit-scrollbar-thumb) {
+		background: var(--sl-color-hairline);
+	}
+</style>

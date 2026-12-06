@@ -1,0 +1,339 @@
+---
+// Full-text search. The whole index is embedded in this page, which StatiCrypt encrypts like every
+// book page (scripts/encrypt.mjs), so no book text is ever served in plain form.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { buildSearchIndex } from '../lib/search-index';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const start = performance.now();
+const index = await buildSearchIndex(base);
+console.log(
+	`[search-index] ${index.pages.length} pages, ${index.sections.length} sections in ${Math.round(performance.now() - start)}ms`
+);
+// Escape "<" so book text can never close the <script> element early.
+const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
+---
+
+<StarlightPage frontmatter={{ title: 'Tìm kiếm', tableOfContents: false }}>
+	<div class="not-content search-page">
+		<form class="search-form" role="search" action="" method="get">
+			<input
+				id="search-input"
+				class="search-input"
+				type="search"
+				name="q"
+				placeholder="Nhập từ khóa, không cần gõ dấu…"
+				aria-label="Tìm trong sách"
+				autocomplete="off"
+				autofocus
+			/>
+		</form>
+		<p id="search-status" class="search-status" aria-live="polite"></p>
+		<ol id="search-results" class="search-results"></ol>
+		<nav id="search-pages" class="search-pages" aria-label="Phân trang kết quả"></nav>
+	</div>
+	<script type="application/json" id="search-index" set:html={indexJson} />
+</StarlightPage>
+
+<script>
+	import type { SearchIndex } from '../lib/search-index';
+	import { chapterLabel, createSearch, hitUrl, snippet, type Hit, type Matcher } from '../lib/search-engine';
+
+	const PAGE_SIZE = 20;
+	const index: SearchIndex = JSON.parse(document.getElementById('search-index')!.textContent!);
+	const run = createSearch(index);
+	const input = document.getElementById('search-input') as HTMLInputElement;
+	const status = document.getElementById('search-status')!;
+	const list = document.getElementById('search-results')!;
+	const pager = document.getElementById('search-pages')!;
+
+	let hits: Hit[] = [];
+	let terms: string[] = [];
+	let matchers: Matcher[] = [];
+	let bookTotals = new Map<number, number>();
+
+	function search(query: string, page = 1) {
+		({ hits, terms, matchers, bookTotals } = run(query));
+		status.textContent =
+			terms.length === 0 ? '' : hits.length === 0 ? `Không tìm thấy kết quả cho “${query.trim()}”.` : '';
+		showPage(page);
+	}
+
+	function showPage(page: number) {
+		const pageCount = Math.max(1, Math.ceil(hits.length / PAGE_SIZE));
+		page = Math.min(Math.max(1, page), pageCount);
+		list.replaceChildren();
+		pager.replaceChildren();
+		if (hits.length === 0) return;
+
+		const from = (page - 1) * PAGE_SIZE;
+		const shown = hits.slice(from, from + PAGE_SIZE);
+		status.textContent =
+			`${hits.length} kết quả` +
+			(pageCount > 1 ? ` · hiển thị ${from + 1}–${from + shown.length}, trang ${page}/${pageCount}` : '');
+
+		// Consecutive hits of the same book share one group; a book may continue on the next page.
+		let items: HTMLOListElement | undefined;
+		let currentBook = -1;
+		for (const hit of shown) {
+			const { i, book } = hit;
+			if (book !== currentBook) {
+				currentBook = book;
+				const group = document.createElement('li');
+				group.className = 'search-book';
+				const bookTitle = document.createElement('h2');
+				bookTitle.className = 'search-book-title';
+				bookTitle.textContent = index.books[book];
+				const count = document.createElement('span');
+				count.className = 'search-book-count';
+				count.textContent = String(bookTotals.get(book));
+				bookTitle.append(count);
+				items = document.createElement('ol');
+				items.className = 'search-book-hits';
+				group.append(bookTitle, items);
+				list.append(group);
+			}
+
+			const [, heading, , text] = index.sections[i];
+			const link = document.createElement('a');
+			link.className = 'search-hit';
+			link.href = hitUrl(index, hit);
+			const chapterEl = document.createElement('span');
+			chapterEl.className = 'search-hit-chapter';
+			chapterEl.textContent = chapterLabel(index, hit);
+			link.append(chapterEl);
+			if (heading) {
+				const sectionEl = document.createElement('span');
+				sectionEl.className = 'search-hit-section';
+				sectionEl.textContent = heading;
+				link.append(sectionEl);
+			}
+			const body = document.createElement('span');
+			body.className = 'search-hit-snippet';
+			body.append(snippet(text, matchers));
+			link.append(body);
+			const item = document.createElement('li');
+			item.append(link);
+			items!.append(item);
+		}
+
+		if (pageCount > 1) renderPager(page, pageCount);
+	}
+
+	/** ‹ Trước  1 … 4 5 6 … 12  Sau › */
+	function renderPager(page: number, pageCount: number) {
+		const button = (label: string, target: number, opts: { current?: boolean; disabled?: boolean; aria?: string } = {}) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'search-page-btn';
+			b.textContent = label;
+			b.disabled = !!opts.disabled;
+			if (opts.aria) b.setAttribute('aria-label', opts.aria);
+			if (opts.current) b.setAttribute('aria-current', 'page');
+			else b.addEventListener('click', () => goTo(target));
+			pager.append(b);
+		};
+		const gap = () => {
+			const span = document.createElement('span');
+			span.className = 'search-page-gap';
+			span.textContent = '…';
+			pager.append(span);
+		};
+
+		button('‹ Trước', page - 1, { disabled: page === 1, aria: 'Trang trước' });
+		const numbers = [...new Set([1, page - 1, page, page + 1, pageCount])]
+			.filter((n) => n >= 1 && n <= pageCount)
+			.sort((a, b) => a - b);
+		numbers.forEach((n, k) => {
+			if (k > 0 && n - numbers[k - 1] > 1) gap();
+			button(String(n), n, { current: n === page, aria: `Trang ${n}` });
+		});
+		button('Sau ›', page + 1, { disabled: page === pageCount, aria: 'Trang sau' });
+	}
+
+	function syncUrl(page: number) {
+		const url = new URL(location.href);
+		url.searchParams.set('q', input.value);
+		if (page > 1) url.searchParams.set('p', String(page));
+		else url.searchParams.delete('p');
+		history.replaceState(null, '', url);
+	}
+
+	function goTo(page: number) {
+		showPage(page);
+		syncUrl(page);
+		status.scrollIntoView({ block: 'start' });
+	}
+
+	let timer: ReturnType<typeof setTimeout>;
+	input.addEventListener('input', () => {
+		clearTimeout(timer);
+		timer = setTimeout(() => {
+			syncUrl(1);
+			search(input.value);
+		}, 150);
+	});
+	input.closest('form')!.addEventListener('submit', (event) => event.preventDefault());
+
+	const params = new URLSearchParams(location.search);
+	input.value = params.get('q') ?? '';
+	search(input.value, Number(params.get('p')) || 1);
+</script>
+
+<style>
+	.search-page {
+		font-family: var(--sl-font);
+	}
+
+	.search-input {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 8px;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-white);
+		font: inherit;
+		font-size: 1rem;
+	}
+
+	.search-input:focus {
+		outline: none;
+		border-color: var(--sl-color-accent);
+	}
+
+	.search-status {
+		scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+		margin: 1rem 0 0.5rem;
+		font-size: 0.8125rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	.search-results,
+	.search-results :global(.search-book-hits) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.search-results :global(.search-book + .search-book) {
+		margin-top: 2rem;
+	}
+
+	/* Book: small overline with the number of hits. */
+	.search-results :global(.search-book-title) {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		margin: 0 0 0.25rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--sl-color-gray-3);
+	}
+
+	.search-results :global(.search-book-count) {
+		padding: 0 0.4rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--sl-color-accent) 18%, transparent);
+		color: var(--sl-color-white);
+		font-size: 0.6875rem;
+		letter-spacing: 0;
+	}
+
+	.search-results :global(.search-hit) {
+		display: block;
+		padding: 0.875rem 0;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		text-decoration: none;
+		color: inherit;
+	}
+
+	/* Chapter → section → preview. */
+	.search-results :global(.search-hit-chapter) {
+		display: block;
+		font-size: 0.9375rem;
+		font-weight: 650;
+		line-height: 1.4;
+		color: var(--sl-color-white);
+	}
+
+	.search-results :global(.search-hit-section) {
+		display: block;
+		margin-top: 0.125rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		line-height: 1.4;
+		color: var(--sl-color-accent);
+	}
+
+	.search-results :global(.search-hit-section)::before {
+		content: '§ ';
+		opacity: 0.6;
+	}
+
+	.search-results :global(.search-hit:hover .search-hit-chapter) {
+		color: var(--sl-color-accent);
+	}
+
+	.search-results :global(.search-hit-snippet) {
+		display: block;
+		margin-top: 0.375rem;
+		font-size: 0.875rem;
+		line-height: 1.6;
+		color: var(--sl-color-gray-3);
+	}
+
+	.search-results :global(.search-hit-snippet mark) {
+		background: color-mix(in srgb, var(--sl-color-accent) 25%, transparent);
+		color: var(--sl-color-white);
+		border-radius: 2px;
+	}
+
+	.search-pages {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.375rem;
+		margin-top: 2rem;
+	}
+
+	.search-pages :global(.search-page-btn) {
+		min-width: 2.25rem;
+		height: 2.25rem;
+		padding: 0 0.625rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 6px;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		font: inherit;
+		font-size: 0.8125rem;
+		cursor: pointer;
+	}
+
+	.search-pages :global(.search-page-btn:hover:not(:disabled)) {
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-gray-3);
+	}
+
+	.search-pages :global(.search-page-btn[aria-current='page']) {
+		background: var(--sl-color-accent);
+		border-color: var(--sl-color-accent);
+		color: var(--sl-color-bg);
+		font-weight: 650;
+		cursor: default;
+	}
+
+	.search-pages :global(.search-page-btn:disabled) {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	.search-pages :global(.search-page-gap) {
+		padding: 0 0.25rem;
+		color: var(--sl-color-gray-3);
+	}
+</style>

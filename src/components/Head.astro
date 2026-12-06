@@ -1,0 +1,19 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import { Font } from 'astro:assets';
+---
+
+<Default><slot /></Default>
+<!-- Restore the desktop sidebar state before first paint (toggle lives in Sidebar.astro). -->
+<script is:inline>
+	try {
+		if (localStorage.getItem('book.sidebar-collapsed') === 'true') {
+			document.documentElement.setAttribute('data-sidebar-collapsed', '');
+		}
+	} catch (e) {}
+</script>
+<!-- No preload: desktop reads Newsreader, phones read Literata; each device fetches only what it uses. -->
+<Font cssVariable="--font-newsreader" />
+<Font cssVariable="--font-literata" />
+<Font cssVariable="--font-manrope" />
+<Font cssVariable="--font-jetbrains-mono" />

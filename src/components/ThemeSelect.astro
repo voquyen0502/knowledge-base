@@ -1,0 +1,65 @@
+---
+// Replaces Starlight's dark/light/auto dropdown with a single icon button that flips dark ⇄ light.
+// The choice is stored under Starlight's own key, so ThemeProvider applies it before first paint.
+import { Icon } from '@astrojs/starlight/components';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="Đổi giao diện sáng/tối">
+	<Icon name="moon" class="theme-icon-moon" />
+	<Icon name="sun" class="theme-icon-sun" />
+</button>
+
+<script>
+	const STORAGE_KEY = 'starlight-theme';
+	const root = document.documentElement;
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+	const sync = () => {
+		const label = root.dataset.theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối';
+		buttons.forEach((button) => {
+			button.setAttribute('aria-label', label);
+			button.setAttribute('title', label);
+		});
+	};
+
+	buttons.forEach((button) =>
+		button.addEventListener('click', () => {
+			const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+			root.dataset.theme = next;
+			try {
+				localStorage.setItem(STORAGE_KEY, next);
+			} catch {}
+			sync();
+		})
+	);
+	sync();
+</script>
+
+<style>
+	.theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--sl-color-gray-3);
+		font-size: 1.125rem;
+		cursor: pointer;
+		transition: color 0.15s ease, background-color 0.15s ease;
+	}
+
+	.theme-toggle:hover {
+		color: var(--sl-color-white);
+		background-color: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+	}
+
+	/* Show the theme you would switch to: moon in light mode, sun in dark mode. */
+	:global(:root[data-theme='light']) .theme-toggle :global(.theme-icon-sun),
+	:global(:root[data-theme='dark']) .theme-toggle :global(.theme-icon-moon) {
+		display: none;
+	}
+</style>
