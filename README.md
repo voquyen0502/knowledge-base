@@ -22,7 +22,41 @@ npm ci
 npm run dev        # http://localhost:4321/knowledge-base/ (không mã hóa)
 ```
 
-## Thêm một cuốn sách
+## Thêm sách từ PDF (cách nhanh)
+
+Cài đặt một lần:
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install -r scripts/requirements.txt   # Linux/macOS: .venv/bin/pip
+cp .env.example .env        # điền MINERU_API_TOKEN (tạo ở https://mineru.net/apiManage)
+```
+
+Mỗi cuốn sách chỉ cần một lệnh:
+
+```bash
+./add-book "sách.pdf"
+```
+
+Tool tự đoán mọi thứ rồi hỏi lại. Bấm **Enter** để nhận giá trị trong ngoặc, hoặc gõ giá trị khác.
+
+1. **Chương:** lấy từ bookmark của PDF. Các bookmark "Part …" được tách thành chương; bìa, mục lục,
+   chỉ mục và trang bìa của từng Part được bỏ.
+2. **Thông tin sách:** tên sách, slug, tác giả, năm và ngôn ngữ, lấy từ metadata của PDF, tên file và trang copyright.
+3. **Chuyển đổi:** các chương được chuyển bằng [MinerU](https://mineru.net/apiManage/docs), rồi tool
+   dừng lại để bạn xem kết quả trong `~/.cache/knowledge-base/<slug>/`.
+4. **Import:** sách được đưa vào `src/content/docs/books/<slug>/`, kèm khối `book:` đã điền sẵn (bìa
+   lấy từ trang 1 của PDF, mô tả lấy từ phụ đề, vị trí cuối tủ sách).
+
+Sau đó chạy `npm run dev` để xem.
+
+- **Gửi sách lên dịch vụ ngoài:** nội dung sách được upload lên máy chủ của MinerU.
+- **Kiểm tra lại:** kết quả là văn bản do máy chuyển đổi, nên xem lại bảng, công thức và chú thích.
+- **Cache:** kết quả MinerU được giữ lại, nên chạy lại cùng cuốn sách không tốn thêm hạn mức.
+  Mỗi tài khoản có 1000 trang mỗi ngày ở mức ưu tiên cao.
+- **PDF không có bookmark, hoặc cần chia chương khác:** dùng
+  `scripts/pdf_to_source.py` (mục "Từ PDF, từng bước" bên dưới).
+
+## Thêm một cuốn sách (từ Markdown)
 
 ### 1. Chuẩn bị thư mục nguồn
 
@@ -45,7 +79,7 @@ my-book/
 Sách ở dạng EPUB cần chuyển sang Markdown trước (ví dụ bằng pandoc), rồi tách mỗi chương một file.
 Sách PDF có thể dùng `scripts/pdf_to_source.py` bên dưới.
 
-#### Từ PDF (MinerU)
+#### Từ PDF, từng bước (MinerU)
 
 `scripts/pdf_to_source.py` cắt PDF theo bookmark (mục lục nhúng trong PDF), gửi mỗi chương lên
 [MinerU](https://mineru.net/apiManage/docs) để chuyển sang Markdown, rồi tạo sẵn thư mục nguồn ở
@@ -53,14 +87,16 @@ trên. Ảnh của từng chương nằm trong `figures/NN/`, tiêu đề chươ
 MinerU được hạ một cấp.
 
 ```bash
-pip install -r scripts/requirements.txt          # pypdf, requests
-export MINERU_API_TOKEN='...'                     # tạo ở https://mineru.net/apiManage
+pip install -r scripts/requirements.txt          # pypdf, requests, pillow
+cp .env.example .env                              # rồi điền MINERU_API_TOKEN (tạo ở https://mineru.net/apiManage)
 python scripts/pdf_to_source.py book.pdf my-book --dry-run        # xem danh sách chương, không gửi gì
 python scripts/pdf_to_source.py book.pdf my-book --chapters 2-14  # bỏ bìa, mục lục, phụ lục...
 ```
 
 - **Gửi sách lên dịch vụ ngoài:** nội dung sách được upload lên máy chủ của MinerU.
-- **Sách chia theo phần:** nếu Part I, Part II… nằm ở bookmark cấp 1 và các chương ở cấp 2, thêm `--level 2`.
+- **Sách chia theo phần:** nếu chương nằm trong bookmark "Part …", dùng `--split '^Part'`. Chỉ những
+  bookmark khớp mẫu mới được tách thành bookmark con; trang bìa của mỗi Part thành một mục riêng, bỏ đi
+  bằng `--chapters`. Nếu mọi chương đều nằm ở bookmark cấp 2 thì dùng `--level 2`.
 - **Giới hạn:** mỗi chương tối đa 200 trang và 200 MB. Mỗi tài khoản có 1000 trang mỗi ngày ở mức ưu tiên cao.
 - **Cache:** kết quả MinerU lưu trong `my-book.mineru/` (đã có trong `.gitignore`). Chạy lại chỉ gửi những chương mới hoặc bị lỗi.
 - **Tùy chọn khác:** `--language` (mặc định `en`), `--ocr` cho sách scan, `--model` (mặc định `vlm`).
@@ -168,4 +204,5 @@ src/
 public/                          # sw.js, manifest, icons, swipe-nav.js
 scripts/                         # offline-assets, encrypt, verify-encryption, pdf_to_source (PDF → thư mục nguồn)
 import_book.py                   # import sách từ thư mục Markdown
+add-book                         # thêm sách từ PDF trong một lệnh (scripts/add_book.py)
 ```

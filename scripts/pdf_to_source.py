@@ -15,9 +15,12 @@ chapters that are new or failed: the API's daily quota counts pages.
 Usage:
   python scripts/pdf_to_source.py book.pdf out/ --dry-run            # list chapters, send nothing
   python scripts/pdf_to_source.py book.pdf out/ --chapters 3-24      # convert chapters 3..24
-  python scripts/pdf_to_source.py book.pdf out/ --level 2            # chapters nested under parts
+  python scripts/pdf_to_source.py book.pdf out/ --level 2            # every chapter is nested under a part
+  python scripts/pdf_to_source.py book.pdf out/ --split '^Part'      # only the "Part …" bookmarks hold chapters
 
-Requires MINERU_API_TOKEN (created on https://mineru.net/apiManage). Python packages: pypdf, requests
+Settings come from the environment or from the repository's .env (git-ignored; see .env.example):
+MINERU_API_TOKEN (required, created on https://mineru.net/apiManage), MINERU_MODEL, MINERU_API_BASE.
+Variables already set in the environment win over .env. Python packages: pypdf, requests
 (scripts/requirements.txt).
 """
 
@@ -39,6 +42,8 @@ from pypdf import PdfReader, PdfWriter
 
 log = logging.getLogger("pdf_to_source")
 
+ENV_FILE = Path(__file__).resolve().parent.parent / ".env"
+
 # MinerU precise API limits (https://mineru.net/apiManage/docs).
 MAX_PAGES = 200
 MAX_BYTES = 200 * 1024 * 1024
@@ -52,19 +57,22 @@ IMAGE_REF_RE = re.compile(r"(\]\(\s*<?|\bsrc=[\"'])(?:\./)?images/")
 
 # ------------------------------------------------------------------ chapters ----
 
-def outline_chapters(reader, level):
-    """[(title, first_page, end_page)] from bookmarks at depth <= level, in page order."""
+def outline_chapters(reader, level, split=None):
+    """[(title, first_page, end_page)] from bookmarks at depth <= level, in page order. Bookmarks whose
+    title matches `split` (e.g. parts) also contribute their children, one level further down."""
     marks = []
 
     def walk(items, depth):
+        title = None  # of the bookmark that a following child list belongs to
         for item in items:
             if isinstance(item, list):
-                if depth < level:
+                if depth < level or (split and title and split.search(title)):
                     walk(item, depth + 1)
                 continue
+            title = " ".join(item.title.split())
             page = reader.get_destination_page_number(item)
             if page is not None and page >= 0:
-                marks.append((" ".join(item.title.split()), page))
+                marks.append((title, page))
 
     walk(reader.outline, 1)
     # PDFs split at page boundaries: of several bookmarks starting on one page, the first (a chapter,
@@ -128,6 +136,8 @@ class MinerU:
 
     def submit(self, files):
         """files: [(name, pdf_bytes)] -> batch_id. Upload URLs are signed: PUT the bytes, no headers."""
+        if self.headers["Authorization"] == "Bearer ":
+            raise SystemExit(f"[pdf_to_source] MINERU_API_TOKEN is not set (add it to {ENV_FILE})")
         data = self._call(
             "POST",
             "/file-urls/batch",
@@ -206,15 +216,77 @@ def chapter_page(title, label, archive, out_dir):
     return f"# {title}\n\n{body}\n"
 
 
+def convert(reader, chapters, chosen, out_dir, cache, mineru, poll_interval, timeout):
+    """Send the chosen chapters (1-based numbers) to MinerU, or take them from `cache`, and write the
+    source folder `out_dir` (replaced if it exists)."""
+    cache.mkdir(parents=True, exist_ok=True)
+    # Chapter PDFs, named by number; results cached under the hash of the chapter PDF and the options.
+    jobs = {}
+    for n in sorted(chosen):
+        title, start, end = chapters[n - 1]
+        pdf = chapter_pdf(reader, start, end)
+        if len(pdf) > MAX_BYTES:
+            raise SystemExit(f"[pdf_to_source] chapter {n} is {len(pdf) / 1e6:.0f} MB, over MinerU's 200 MB limit")
+        key = hashlib.sha256(pdf + repr((mineru.options["model_version"], mineru.options["language"], mineru.ocr)).encode()).hexdigest()[:24]
+        jobs[n] = {"title": title, "name": f"{n:03d}.pdf", "pdf": pdf, "zip": cache / f"{key}.zip"}
+
+    pending = [n for n in jobs if not jobs[n]["zip"].exists()]
+    print(f"{len(jobs)} chapters: {len(jobs) - len(pending)} cached, {len(pending)} to send to MinerU")
+    failed = {}
+    for i in range(0, len(pending), URLS_PER_REQUEST):
+        batch = [jobs[n] for n in pending[i : i + URLS_PER_REQUEST]]
+        batch_id = mineru.submit([(job["name"], job["pdf"]) for job in batch])
+        results = mineru.wait(batch_id, [job["name"] for job in batch], poll_interval, timeout)
+        for job in batch:
+            result = results[job["name"]]
+            if result["state"] == DONE:
+                job["zip"].write_bytes(mineru.download(result["full_zip_url"]))
+            else:
+                failed[job["name"]] = result.get("err_msg") or "no error message"
+    if failed:
+        for name, error in failed.items():
+            log.error("chapter %s failed: %s", name, error)
+        raise SystemExit(f"[pdf_to_source] {len(failed)} chapter(s) failed; finished ones are cached, re-run to retry")
+
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+    width = max(2, len(str(len(chapters))))  # file names sort in chapter order
+    for n, job in jobs.items():
+        label = f"{n:0{width}d}"
+        with zipfile.ZipFile(job["zip"]) as archive:
+            page = chapter_page(job["title"], label, archive, out_dir)
+        (out_dir / f"{label}-{slugify(job['title'])}.md").write_text(page, encoding="utf-8", newline="\n")
+
+
 # --------------------------------------------------------------------- main ----
 
+def load_env_file(path):
+    """KEY=VALUE lines (optional `export `, quotes, # comments) into os.environ, without overriding."""
+    if not path.is_file():
+        return
+    for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        key, sep, value = line.removeprefix("export ").partition("=")
+        if not sep:
+            raise SystemExit(f"[pdf_to_source] {path.name}:{number}: expected KEY=VALUE")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        os.environ.setdefault(key.strip(), value)
+
+
 def main():
+    load_env_file(ENV_FILE)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("pdf", type=Path)
     parser.add_argument("out_dir", type=Path, help="source folder to create (must not exist unless --force)")
     parser.add_argument("--dry-run", action="store_true", help="list the chapters and stop")
     parser.add_argument("--chapters", help="chapter numbers to convert, e.g. 3-24 or 1,3-5 (default: all)")
     parser.add_argument("--level", type=int, default=1, help="deepest bookmark level that starts a chapter (default 1)")
+    parser.add_argument("--split", type=re.compile, help="regex: bookmarks it matches (e.g. '^Part') are split into their children")
     parser.add_argument("--force", action="store_true", help="replace an existing out_dir")
     parser.add_argument("--language", default="en", help="MinerU OCR language, e.g. en, latin, ch (default en)")
     parser.add_argument("--ocr", action="store_true", help="force OCR (scanned books)")
@@ -228,7 +300,7 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
     reader = PdfReader(args.pdf)
-    chapters = outline_chapters(reader, args.level)
+    chapters = outline_chapters(reader, args.level, args.split)
     if not chapters:
         raise SystemExit(f"[pdf_to_source] {args.pdf.name} has no bookmarks at level <= {args.level}; cannot find chapters")
     chosen = parse_selection(args.chapters, len(chapters)) if args.chapters else set(range(1, len(chapters) + 1))
@@ -238,57 +310,17 @@ def main():
         print(f"  {'*' if n in chosen else ' '} {n:3d}  p.{start + 1}-{end} ({end - start})  {title}")
     too_long = [n for n, (_, start, end) in enumerate(chapters, 1) if n in chosen and end - start > MAX_PAGES]
     if too_long:
-        raise SystemExit(f"[pdf_to_source] chapters {too_long} exceed MinerU's {MAX_PAGES}-page limit; try --level 2")
+        raise SystemExit(f"[pdf_to_source] chapters {too_long} exceed MinerU's {MAX_PAGES}-page limit; try --level 2 or --split")
     if args.dry_run:
         return
 
-    token = os.environ.get("MINERU_API_TOKEN")
-    if not token:
-        raise SystemExit("[pdf_to_source] MINERU_API_TOKEN is not set")
+    token = os.environ.get("MINERU_API_TOKEN", "")  # only needed for chapters not in the cache
     if args.out_dir.exists() and not args.force:
         raise SystemExit(f"[pdf_to_source] {args.out_dir} exists; use --force to replace it")
     cache = args.cache_dir or args.out_dir.with_name(args.out_dir.name + ".mineru")
-    cache.mkdir(parents=True, exist_ok=True)
-
-    # Chapter PDFs, named by number; results cached under the hash of the chapter PDF and the options.
     mineru = MinerU(args.api_base, token, args.model, args.language, args.ocr, args.http_timeout)
-    jobs = {}
-    for n in sorted(chosen):
-        title, start, end = chapters[n - 1]
-        pdf = chapter_pdf(reader, start, end)
-        if len(pdf) > MAX_BYTES:
-            raise SystemExit(f"[pdf_to_source] chapter {n} is {len(pdf) / 1e6:.0f} MB, over MinerU's 200 MB limit")
-        key = hashlib.sha256(pdf + repr((args.model, args.language, args.ocr)).encode()).hexdigest()[:24]
-        jobs[n] = {"title": title, "name": f"{n:03d}.pdf", "pdf": pdf, "zip": cache / f"{key}.zip"}
-
-    pending = [n for n in jobs if not jobs[n]["zip"].exists()]
-    print(f"{len(jobs)} chapters: {len(jobs) - len(pending)} cached, {len(pending)} to send to MinerU")
-    failed = {}
-    for i in range(0, len(pending), URLS_PER_REQUEST):
-        batch = [jobs[n] for n in pending[i : i + URLS_PER_REQUEST]]
-        batch_id = mineru.submit([(job["name"], job["pdf"]) for job in batch])
-        results = mineru.wait(batch_id, [job["name"] for job in batch], args.poll_interval, args.timeout)
-        for job in batch:
-            result = results[job["name"]]
-            if result["state"] == DONE:
-                job["zip"].write_bytes(mineru.download(result["full_zip_url"]))
-            else:
-                failed[job["name"]] = result.get("err_msg") or "no error message"
-    if failed:
-        for name, error in failed.items():
-            log.error("chapter %s failed: %s", name, error)
-        raise SystemExit(f"[pdf_to_source] {len(failed)} chapter(s) failed; finished ones are cached, re-run to retry")
-
-    if args.out_dir.exists():
-        shutil.rmtree(args.out_dir)
-    args.out_dir.mkdir(parents=True)
-    width = max(2, len(str(len(chapters))))  # file names sort in chapter order
-    for n, job in jobs.items():
-        label = f"{n:0{width}d}"
-        with zipfile.ZipFile(job["zip"]) as archive:
-            page = chapter_page(job["title"], label, archive, args.out_dir)
-        (args.out_dir / f"{label}-{slugify(job['title'])}.md").write_text(page, encoding="utf-8", newline="\n")
-    print(f"wrote {len(jobs)} chapters to {args.out_dir}. Review them, then:")
+    convert(reader, chapters, chosen, args.out_dir, cache, mineru, args.poll_interval, args.timeout)
+    print(f"wrote {len(chosen)} chapters to {args.out_dir}. Review them, then:")
     print(f'  python import_book.py {args.out_dir} <slug> "<Book title>" --dry-run')
 
 

@@ -5,7 +5,8 @@ Book text is never rewritten. The only transforms are:
       spaces dropped; line removed); pages without H1 take the file name (index.md: the book title).
       `sidebar.order` follows the file-name order, index.md first.
   R2  a lone `$` followed by a digit (currency, e.g. `$10,000`) -> `\\$`, so remark-math does not
-      pair it into a formula. `$...$` / `$$...$$` math is left untouched.
+      pair it into a formula. `$...$` / `$$...$$` math is left untouched. Sources that escape `$`
+      themselves (MinerU output, via scripts/pdf_to_source.py) are kept as they are.
   R3  links to other `*.md` pages of the book -> directory-style relative URLs (`ch01.md` -> `../ch01/`).
 Every other file/folder next to the pages (figures/, cover.*) is copied as-is. Files referenced by raw
 HTML `<img src="./...">` are also copied into public/ so their relative URL keeps working.
@@ -190,14 +191,16 @@ def convert(src_path, src_rel, fallback_title, order, nav_urls):
     return text, front + transform_body(body, src_rel, nav_urls)
 
 
-def invert(output, src_rel, nav_urls):
-    """Undo R1-R3 on an output file; returns (title, reconstructed_body_without_h1)."""
+def invert(output, src_rel, nav_urls, unescape=True):
+    """Undo R1-R3 on an output file; returns (title, reconstructed_body_without_h1). unescape=False
+    when R2 added no escape (the source escaped its own `$`)."""
     m = re.match(r"---\ntitle: (.*)\nsidebar:\n  order: \d+\n---\n", output)
     if not m:
         raise ValueError("unexpected frontmatter")
     title = json.loads(m.group(1))
     body = output[m.end():]
-    body = DOLLAR_DIGIT_ESCAPED_RE.sub("$", body)
+    if unescape:
+        body = DOLLAR_DIGIT_ESCAPED_RE.sub("$", body)
 
     url_to_rel = {url: rel for rel, url in nav_urls.items()}
     src_dir = posixpath.dirname(src_rel)
@@ -216,10 +219,13 @@ def invert(output, src_rel, nav_urls):
 
 def roundtrip_ok(src, output, src_rel, nav_urls):
     """Undo R1-R3 on the output and compare with the source text."""
-    if DOLLAR_DIGIT_ESCAPED_RE.search(src):
-        print(f"FAIL {src_rel}: source already contains '\\$<digit>', R2 not invertible")
+    # A source that already escapes `$` (e.g. MinerU) is fine if R2 added nothing to it; if it also
+    # has unescaped currency, the escapes R2 added cannot be told apart from the source's own.
+    pre_escaped = len(DOLLAR_DIGIT_ESCAPED_RE.findall(src))
+    if pre_escaped and len(DOLLAR_DIGIT_ESCAPED_RE.findall(output)) != pre_escaped:
+        print(f"FAIL {src_rel}: source mixes '\\$<digit>' with unescaped currency, R2 not invertible")
         return False
-    title, body = invert(output, src_rel, nav_urls)
+    title, body = invert(output, src_rel, nav_urls, unescape=not pre_escaped)
     src_title, src_rest = split_h1(src)
     if (src_title == title and src_rest == body) or (src_title is None and src == body):
         return True
