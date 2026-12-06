@@ -1,0 +1,353 @@
+---
+// Replaces Starlight's mobile "On this page" bar (< 72rem) with a reading-first version:
+//  - hides while scrolling down (reading), comes back on scroll up, at the top and at the end;
+//  - shows the current section and "n/N" (H2 count); at the top it shows "Mục lục · N phần";
+//  - a 2px reading-progress line stays visible under the header even when the bar is hidden;
+//  - tapping opens a section list with a backdrop; page scroll is locked while it is open.
+// The page-title entry ("Tổng quan") is dropped, as in the desktop TOC.
+const PAGE_TITLE_ID = '_top';
+const { toc } = Astro.locals.starlightRoute;
+const items = toc?.items.filter((item) => item.slug !== PAGE_TITLE_ID) ?? [];
+---
+
+{
+	items.length === 0 ? (
+		toc && <style is:inline>{`:root { --sl-mobile-toc-height: 0rem; }`}</style>
+	) : (
+		<mobile-book-toc class="mtoc" data-total={items.length}>
+			<div class="mtoc-backdrop" data-mtoc-backdrop hidden />
+			<nav class="mtoc-nav" aria-label="Mục lục chương">
+				<button type="button" class="mtoc-bar" aria-expanded="false" aria-controls="mtoc-panel" data-mtoc-toggle>
+					<span class="mtoc-count" data-mtoc-count>
+						{items.length} phần
+					</span>
+					<span class="mtoc-label" data-mtoc-label>
+						Mục lục
+					</span>
+					<span class="mtoc-time" data-mtoc-time hidden />
+					<svg class="mtoc-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+						<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</button>
+				<div class="mtoc-progress" aria-hidden="true">
+					<span data-mtoc-progress />
+				</div>
+				<div id="mtoc-panel" class="mtoc-panel" data-mtoc-panel hidden>
+					<ol class="mtoc-list">
+						{items.map((h2, n) => (
+							<li>
+								<a class="mtoc-link mtoc-h2" href={`#${h2.slug}`} data-slug={h2.slug} data-h2={n + 1}>
+									{h2.text}
+								</a>
+								{h2.children.length > 0 && (
+									<ol class="mtoc-list">
+										{h2.children.map((h3) => (
+											<li>
+												<a class="mtoc-link mtoc-h3" href={`#${h3.slug}`} data-slug={h3.slug} data-h2={n + 1}>
+													{h3.text}
+												</a>
+											</li>
+										))}
+									</ol>
+								)}
+							</li>
+						))}
+					</ol>
+				</div>
+			</nav>
+		</mobile-book-toc>
+	)
+}
+
+<script>
+	import { formatDuration } from '../lib/format';
+
+	const TOP_ZONE = 96; // px from the top where the bar is always shown
+	const HIDE_AFTER = 24; // px of continuous downward scroll before hiding
+	const SHOW_AFTER = 8; // px of continuous upward scroll before showing
+
+	class MobileBookToc extends HTMLElement {
+		connectedCallback() {
+			const nav = this.querySelector<HTMLElement>('.mtoc-nav')!;
+			const toggle = this.querySelector<HTMLButtonElement>('[data-mtoc-toggle]')!;
+			const panel = this.querySelector<HTMLElement>('[data-mtoc-panel]')!;
+			const backdrop = this.querySelector<HTMLElement>('[data-mtoc-backdrop]')!;
+			const count = this.querySelector<HTMLElement>('[data-mtoc-count]')!;
+			const label = this.querySelector<HTMLElement>('[data-mtoc-label]')!;
+			const progress = this.querySelector<HTMLElement>('[data-mtoc-progress]')!;
+			const time = this.querySelector<HTMLElement>('[data-mtoc-time]')!;
+			// Chapter reading time, set by MarkdownContent.astro on chapter pages.
+			const minutes = Number(document.querySelector<HTMLElement>('[data-reading-chapter]')?.dataset.minutes) || 0;
+			time.hidden = minutes === 0;
+			const total = Number(this.dataset.total);
+			const links = [...this.querySelectorAll<HTMLAnchorElement>('.mtoc-link')];
+			const headings = links
+				.map((link) => ({ link, el: document.getElementById(link.dataset.slug!) }))
+				.filter((h): h is { link: HTMLAnchorElement; el: HTMLElement } => h.el !== null);
+
+			let current: HTMLAnchorElement | undefined;
+			let hidden = false;
+			let lastY = scrollY;
+			let travel = 0; // signed distance scrolled in the current direction
+			let frame = 0;
+
+			const setHidden = (value: boolean) => {
+				if (value === hidden) return;
+				hidden = value;
+				nav.toggleAttribute('data-hidden', value);
+				toggle.inert = value;
+			};
+
+			const setCurrent = (link: HTMLAnchorElement | undefined) => {
+				if (link === current) return;
+				current?.removeAttribute('aria-current');
+				current = link;
+				if (link) {
+					link.setAttribute('aria-current', 'true');
+					count.textContent = `${link.dataset.h2}/${total}`;
+					label.textContent = link.textContent;
+				} else {
+					count.textContent = `${total} phần`;
+					label.textContent = 'Mục lục';
+				}
+			};
+
+			const update = () => {
+				frame = 0;
+				const y = Math.max(0, scrollY);
+				const max = document.documentElement.scrollHeight - innerHeight;
+				const dy = y - lastY;
+				lastY = y;
+
+				const fraction = max > 0 ? Math.min(1, y / max) : 1;
+				progress.style.transform = `scaleX(${fraction})`;
+				if (minutes) {
+					const left = minutes * (1 - fraction);
+					time.textContent = left < 1 ? 'sắp xong' : `còn ${formatDuration(left)}`;
+				}
+
+				// Current section: the last heading that has passed under the header + bar.
+				const line = nav.getBoundingClientRect().bottom + 16;
+				let found: HTMLAnchorElement | undefined;
+				for (const { link, el } of headings) {
+					if (el.getBoundingClientRect().top > line) break;
+					found = link;
+				}
+				setCurrent(found);
+
+				if (toggle.getAttribute('aria-expanded') === 'true') return;
+				if (y < TOP_ZONE || y >= max - 2) {
+					travel = 0;
+					return setHidden(false);
+				}
+				travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+				if (travel > HIDE_AFTER) setHidden(true);
+				else if (travel < -SHOW_AFTER) setHidden(false);
+			};
+
+			const onScroll = () => {
+				if (!frame) frame = requestAnimationFrame(update);
+			};
+			addEventListener('scroll', onScroll, { passive: true });
+			addEventListener('resize', onScroll, { passive: true });
+			update();
+
+			const setOpen = (open: boolean) => {
+				toggle.setAttribute('aria-expanded', String(open));
+				panel.hidden = !open;
+				backdrop.hidden = !open;
+				document.documentElement.classList.toggle('mtoc-locked', open);
+				if (open) {
+					setHidden(false);
+					// Scroll only the list (scrollIntoView could also move the locked page behind it).
+					const target = current ?? links[0];
+					panel.scrollTop = target.offsetTop - (panel.clientHeight - target.offsetHeight) / 2;
+					target.focus({ preventScroll: true });
+				}
+			};
+
+			toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+			backdrop.addEventListener('click', () => setOpen(false));
+			// Close first so the page is scrollable again when the browser jumps to the anchor.
+			links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+			addEventListener('keydown', (event) => {
+				if (event.key === 'Escape' && !panel.hidden) {
+					setOpen(false);
+					toggle.focus();
+				}
+			});
+		}
+	}
+
+	customElements.define('mobile-book-toc', MobileBookToc);
+</script>
+
+<style>
+	.mtoc-nav {
+		position: fixed;
+		z-index: var(--sl-z-index-toc);
+		top: var(--sl-nav-height);
+		inset-inline: 0;
+		background-color: var(--sl-color-bg-nav);
+		font-family: var(--sl-font);
+		transition: transform 0.22s ease;
+	}
+
+	@media (min-width: 50rem) {
+		.mtoc-nav {
+			inset-inline-start: var(--sl-content-inline-start, 0);
+		}
+	}
+
+	/* Slide the bar up behind the header; its 2px progress line stays visible. */
+	.mtoc-nav[data-hidden] {
+		transform: translateY(calc(-1 * var(--sl-mobile-toc-height)));
+	}
+
+	.mtoc-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.625rem;
+		width: 100%;
+		height: var(--sl-mobile-toc-height);
+		padding: 0 1rem;
+		border: 0;
+		background: transparent;
+		color: var(--sl-color-white);
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+	}
+
+	.mtoc-count {
+		flex-shrink: 0;
+		padding: 0.125rem 0.4375rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--sl-color-accent) 16%, transparent);
+		color: var(--sl-color-text-accent);
+		font-size: 0.6875rem;
+		font-weight: 650;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.mtoc-label {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-size: 0.8125rem;
+		font-weight: 550;
+	}
+
+	.mtoc-time {
+		flex-shrink: 0;
+		font-size: 0.6875rem;
+		font-variant-numeric: tabular-nums;
+		color: var(--sl-color-gray-3);
+	}
+
+	.mtoc-time[hidden] {
+		display: none;
+	}
+
+	.mtoc-chevron {
+		flex-shrink: 0;
+		color: var(--sl-color-gray-3);
+		transition: transform 0.2s ease;
+	}
+
+	.mtoc-bar[aria-expanded='true'] .mtoc-chevron {
+		transform: rotate(180deg);
+	}
+
+	.mtoc-progress {
+		height: 2px;
+		background: var(--sl-color-hairline);
+	}
+
+	.mtoc-progress span {
+		display: block;
+		height: 100%;
+		background: var(--sl-color-accent);
+		transform: scaleX(0);
+		transform-origin: left;
+	}
+
+	.mtoc-panel {
+		position: absolute;
+		inset-inline: 0;
+		top: 100%;
+		max-height: min(70dvh, calc(100dvh - var(--sl-nav-height) - var(--sl-mobile-toc-height) - 2rem));
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 0.5rem 0 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		border-radius: 0 0 12px 12px;
+		background: var(--sl-color-bg-nav);
+		box-shadow: 0 16px 32px rgb(0 0 0 / 0.25);
+	}
+
+	.mtoc-panel[hidden],
+	.mtoc-backdrop[hidden] {
+		display: none;
+	}
+
+	.mtoc-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.mtoc-link {
+		display: block;
+		padding: 0.625rem 1rem 0.625rem calc(1rem - 2px);
+		border-inline-start: 2px solid transparent;
+		color: var(--sl-color-gray-2);
+		line-height: 1.4;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+
+	.mtoc-h2 {
+		font-size: 0.875rem;
+		font-weight: 500;
+	}
+
+	.mtoc-h3 {
+		padding-block: 0.5rem;
+		padding-inline-start: calc(1.875rem - 2px);
+		font-size: 0.8125rem;
+		color: var(--sl-color-gray-3);
+	}
+
+	.mtoc-link:active,
+	.mtoc-link:focus-visible {
+		background: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+		outline: none;
+	}
+
+	.mtoc-link[aria-current='true'] {
+		border-inline-start-color: var(--sl-color-accent);
+		color: var(--sl-color-white);
+		font-weight: 650;
+	}
+
+	.mtoc-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: calc(var(--sl-z-index-toc) - 1);
+		background: rgb(0 0 0 / 0.35);
+	}
+
+	:global(html.mtoc-locked) {
+		overflow: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.mtoc-nav,
+		.mtoc-chevron {
+			transition: none;
+		}
+	}
+</style>

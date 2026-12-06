@@ -129,6 +129,13 @@ const hasCurrent = (entry: Entry): boolean =>
 		border-left: 2px solid transparent;
 	}
 
+	.sb-link[data-read]::after {
+		content: '✓';
+		margin-inline-start: 0.375rem;
+		font-size: 0.75em;
+		color: var(--sl-color-text-accent);
+	}
+
 	.sb-link:hover {
 		color: var(--sl-color-white);
 	}

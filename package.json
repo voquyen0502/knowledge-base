@@ -5,12 +5,12 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/offline-assets.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "encrypt": "node scripts/encrypt.mjs",
     "verify:encryption": "node scripts/verify-encryption.mjs",
-    "build:secure": "astro build && node scripts/encrypt.mjs && node scripts/verify-encryption.mjs"
+    "build:secure": "npm run build && node scripts/encrypt.mjs && node scripts/verify-encryption.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

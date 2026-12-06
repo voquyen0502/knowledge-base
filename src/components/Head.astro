@@ -1,6 +1,13 @@
 ---
 import Default from '@astrojs/starlight/components/Head.astro';
 import { Font } from 'astro:assets';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+// The service worker only runs on built sites: on the dev server it would serve stale pages.
+const registerServiceWorker = import.meta.env.PROD;
+// A book's print page (src/pages/books/[slug]/print.astro) prints in Termes: fetch it with the page,
+// since a font first needed while printing may not arrive in time.
+const isPrintPage = /^books\/[^/]+\/print$/.test(Astro.locals.starlightRoute.id.replace(/\/$/, ''));
 ---
 
 <Default><slot /></Default>
@@ -12,8 +19,37 @@ import { Font } from 'astro:assets';
 		}
 	} catch (e) {}
 </script>
+<!-- Apply reading settings (ReaderSettings.astro) before first paint: values are stored as CSS values. -->
+<script is:inline>
+	try {
+		var reader = JSON.parse(localStorage.getItem('book.reader.v1') || '{}');
+		var rootStyle = document.documentElement.style;
+		if (reader.scale && reader.scale !== 1) rootStyle.setProperty('--reader-scale', reader.scale);
+		if (reader.leading && reader.leading !== 1) rootStyle.setProperty('--reader-leading', reader.leading);
+		if (reader.width && reader.width !== 1) rootStyle.setProperty('--reader-width', reader.width);
+		if (reader.font === 'sans') document.documentElement.setAttribute('data-reader-sans', '');
+		if (reader.sepia) document.documentElement.setAttribute('data-reader-sepia', '');
+	} catch (error) {
+		console.warn('[reader] cannot apply saved settings: ' + (error && error.name));
+	}
+</script>
+<!-- Installable app + offline reading (public/manifest.webmanifest, public/sw.js). -->
+<link rel="manifest" href={`${base}/manifest.webmanifest`} />
+<link rel="apple-touch-icon" href={`${base}/icons/icon-180.png`} />
+{
+	registerServiceWorker && (
+		<script is:inline define:vars={{ base }}>
+			if ('serviceWorker' in navigator) {
+				navigator.serviceWorker.register(base + '/sw.js', { scope: base + '/' }).catch(function (error) {
+					console.warn('[sw] registration failed: ' + (error && error.name));
+				});
+			}
+		</script>
+	)
+}
 <!-- No preload: desktop reads Newsreader, phones read Literata; each device fetches only what it uses. -->
 <Font cssVariable="--font-newsreader" />
 <Font cssVariable="--font-literata" />
 <Font cssVariable="--font-manrope" />
 <Font cssVariable="--font-jetbrains-mono" />
+<Font cssVariable="--font-termes" preload={isPrintPage} />

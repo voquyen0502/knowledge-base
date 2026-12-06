@@ -5,8 +5,8 @@
 import type { SearchIndex } from './search-index';
 
 // Keys used by StatiCrypt's password template (lib/password_template.html).
-const PASSPHRASE_KEY = 'staticrypt_passphrase';
-const EXPIRATION_KEY = 'staticrypt_expiration';
+export const PASSPHRASE_KEY = 'staticrypt_passphrase';
+export const EXPIRATION_KEY = 'staticrypt_expiration';
 
 export type IndexResult = { index: SearchIndex } | { error: 'locked' | 'failed' };
 

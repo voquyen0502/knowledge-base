@@ -1,0 +1,114 @@
+---
+// Tap a figure in a chapter to see it full screen; tap it again to zoom in (2×) and pan, tap the
+// backdrop, × or Esc to close. Phones can also pinch-zoom natively. Covers and other UI images
+// (.not-content) are left alone.
+---
+
+<dialog class="img-zoom" aria-label="Ảnh phóng to" data-img-zoom>
+	<button type="button" class="img-zoom-close" aria-label="Đóng ảnh" data-img-zoom-close>×</button>
+	<div class="img-zoom-stage" data-img-zoom-stage>
+		<img alt="" data-img-zoom-img />
+	</div>
+</dialog>
+
+<script>
+	const ZOOM = 2; // zoomed size relative to the fitted size
+	const dialog = document.querySelector<HTMLDialogElement>('[data-img-zoom]')!;
+	const stage = dialog.querySelector<HTMLElement>('[data-img-zoom-stage]')!;
+	const image = dialog.querySelector<HTMLImageElement>('[data-img-zoom-img]')!;
+
+	const setZoomed = (zoomed: boolean, at?: { x: number; y: number }) => {
+		if (!zoomed) {
+			dialog.removeAttribute('data-zoomed');
+			image.style.removeProperty('width');
+			return;
+		}
+		const fitted = image.getBoundingClientRect();
+		const ratio = at ? { x: (at.x - fitted.left) / fitted.width, y: (at.y - fitted.top) / fitted.height } : { x: 0.5, y: 0.5 };
+		dialog.setAttribute('data-zoomed', '');
+		image.style.width = `${fitted.width * ZOOM}px`;
+		// Keep the tapped point under the finger.
+		stage.scrollLeft = ratio.x * stage.scrollWidth - stage.clientWidth / 2;
+		stage.scrollTop = ratio.y * stage.scrollHeight - stage.clientHeight / 2;
+	};
+
+	document.addEventListener('click', (event) => {
+		const target = (event.target as HTMLElement).closest<HTMLImageElement>('.sl-markdown-content img');
+		if (!target || target.closest('a, .not-content')) return;
+		image.src = target.currentSrc || target.src;
+		image.alt = target.alt;
+		setZoomed(false);
+		dialog.showModal();
+	});
+
+	image.addEventListener('click', (event) => {
+		event.stopPropagation();
+		setZoomed(!dialog.hasAttribute('data-zoomed'), { x: event.clientX, y: event.clientY });
+	});
+	// Clicks outside the image (backdrop, empty stage) close it.
+	dialog.addEventListener('click', (event) => {
+		if (event.target !== image) dialog.close();
+	});
+	dialog.querySelector('[data-img-zoom-close]')!.addEventListener('click', () => dialog.close());
+	dialog.addEventListener('close', () => setZoomed(false));
+</script>
+
+<style>
+	:global(.sl-markdown-content img:not(a img, .not-content img)) {
+		cursor: zoom-in;
+	}
+
+	.img-zoom {
+		width: 100vw;
+		max-width: 100vw;
+		height: 100dvh;
+		max-height: 100dvh;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: transparent;
+	}
+
+	.img-zoom::backdrop {
+		background: rgb(0 0 0 / 0.85);
+	}
+
+	.img-zoom-stage {
+		display: flex;
+		width: 100%;
+		height: 100%;
+		overflow: auto;
+		overscroll-behavior: contain;
+	}
+
+	.img-zoom-stage img {
+		max-width: 92vw;
+		max-height: 88dvh;
+		margin: auto;
+		border-radius: 4px;
+		background: #fff; /* transparent SVG diagrams are drawn for a light page */
+		cursor: zoom-in;
+	}
+
+	.img-zoom[data-zoomed] .img-zoom-stage img {
+		max-width: none;
+		max-height: none;
+		cursor: zoom-out;
+	}
+
+	.img-zoom-close {
+		position: fixed;
+		top: calc(0.75rem + env(safe-area-inset-top));
+		right: 0.75rem;
+		z-index: 1;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 0;
+		border-radius: 50%;
+		background: rgb(0 0 0 / 0.55);
+		color: #fff;
+		font-size: 1.5rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+</style>
