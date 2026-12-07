@@ -181,9 +181,9 @@ def main():
 
     print(f"\nĐã chuyển xong. Xem lại kết quả ở: {source}")
     if not confirm("Import vào thư viện?"):
-        print(f'Import sau bằng: python import_book.py "{source}" {slug} "{title}"')
+        print(f'Import sau bằng: python import_book.py "{source}" {slug} "{title}" --keep-dollars')
         return
-    command = [sys.executable, "-X", "utf8", str(ROOT / "import_book.py"), str(source), slug, title]
+    command = [sys.executable, "-X", "utf8", str(ROOT / "import_book.py"), str(source), slug, title, "--keep-dollars"]
     if (BOOKS / slug).exists():
         command.append("--force")
     if subprocess.run(command, cwd=ROOT).returncode != 0:

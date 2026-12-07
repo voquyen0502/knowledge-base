@@ -321,7 +321,7 @@ def main():
     mineru = MinerU(args.api_base, token, args.model, args.language, args.ocr, args.http_timeout)
     convert(reader, chapters, chosen, args.out_dir, cache, mineru, args.poll_interval, args.timeout)
     print(f"wrote {len(chosen)} chapters to {args.out_dir}. Review them, then:")
-    print(f'  python import_book.py {args.out_dir} <slug> "<Book title>" --dry-run')
+    print(f'  python import_book.py {args.out_dir} <slug> "<Book title>" --keep-dollars --dry-run')
 
 
 if __name__ == "__main__":

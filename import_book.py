@@ -6,7 +6,9 @@ Book text is never rewritten. The only transforms are:
       `sidebar.order` follows the file-name order, index.md first.
   R2  a lone `$` followed by a digit (currency, e.g. `$10,000`) -> `\\$`, so remark-math does not
       pair it into a formula. `$...$` / `$$...$$` math is left untouched. Sources that escape `$`
-      themselves (MinerU output, via scripts/pdf_to_source.py) are kept as they are.
+      themselves are kept as they are. --keep-dollars skips R2 for the whole book: use it for MinerU
+      output (scripts/pdf_to_source.py), which escapes currency itself and writes math with spaces
+      between tokens (`$6 4 ,$`) that R2 would mistake for currency.
   R3  links to other `*.md` pages of the book -> directory-style relative URLs (`ch01.md` -> `../ch01/`).
 Every other file/folder next to the pages (figures/, cover.*) is copied as-is. Files referenced by raw
 HTML `<img src="./...">` are also copied into public/ so their relative URL keeps working.
@@ -153,7 +155,7 @@ def rewrite_links(line, src_rel, nav_urls):
     return MD_LINK_RE.sub(repl, line)
 
 
-def transform_body(body, src_rel, nav_urls):
+def transform_body(body, src_rel, nav_urls, escape=True):
     out, in_fence, fence, in_display = [], False, "", False
     for line in body.split("\n"):
         m = FENCE_RE.match(line)
@@ -174,13 +176,13 @@ def transform_body(body, src_rel, nav_urls):
         if in_display:
             out.append(line)
             continue
-        out.append(rewrite_links(escape_currency(line), src_rel, nav_urls))
+        out.append(rewrite_links(escape_currency(line) if escape else line, src_rel, nav_urls))
     return "\n".join(out)
 
 
 
 
-def convert(src_path, src_rel, fallback_title, order, nav_urls):
+def convert(src_path, src_rel, fallback_title, order, nav_urls, escape=True):
     text = read_source(src_path)
     if text.startswith("---\n"):
         raise SystemExit(f"[import] {src_path.name}: source frontmatter is not supported")
@@ -188,7 +190,7 @@ def convert(src_path, src_rel, fallback_title, order, nav_urls):
     if title is None:
         title = fallback_title
     front = f"---\ntitle: {json.dumps(title, ensure_ascii=False)}\nsidebar:\n  order: {order}\n---\n"
-    return text, front + transform_body(body, src_rel, nav_urls)
+    return text, front + transform_body(body, src_rel, nav_urls, escape)
 
 
 def invert(output, src_rel, nav_urls, unescape=True):
@@ -217,15 +219,16 @@ def invert(output, src_rel, nav_urls, unescape=True):
     return title, DIR_LINK_RE.sub(repl, body)
 
 
-def roundtrip_ok(src, output, src_rel, nav_urls):
+def roundtrip_ok(src, output, src_rel, nav_urls, escape=True):
     """Undo R1-R3 on the output and compare with the source text."""
     # A source that already escapes `$` (e.g. MinerU) is fine if R2 added nothing to it; if it also
     # has unescaped currency, the escapes R2 added cannot be told apart from the source's own.
     pre_escaped = len(DOLLAR_DIGIT_ESCAPED_RE.findall(src))
-    if pre_escaped and len(DOLLAR_DIGIT_ESCAPED_RE.findall(output)) != pre_escaped:
-        print(f"FAIL {src_rel}: source mixes '\\$<digit>' with unescaped currency, R2 not invertible")
+    if escape and pre_escaped and len(DOLLAR_DIGIT_ESCAPED_RE.findall(output)) != pre_escaped:
+        print(f"FAIL {src_rel}: source mixes '\\$<digit>' with unescaped currency, R2 not invertible"
+              " (MinerU output: use --keep-dollars)")
         return False
-    title, body = invert(output, src_rel, nav_urls, unescape=not pre_escaped)
+    title, body = invert(output, src_rel, nav_urls, unescape=escape and not pre_escaped)
     src_title, src_rest = split_h1(src)
     if (src_title == title and src_rest == body) or (src_title is None and src == body):
         return True
@@ -299,6 +302,7 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--dry-run", action="store_true")
     group.add_argument("--force", action="store_true", help="replace the book if it already exists")
+    parser.add_argument("--keep-dollars", action="store_true", help="skip R2: the source escapes its own currency (MinerU)")
     args = parser.parse_args()
 
     SRC = args.source_dir.resolve()
@@ -325,10 +329,10 @@ def main():
         if path is None:
             outputs.append((src_rel, "", f"---\ntitle: {json.dumps(args.title, ensure_ascii=False)}\nsidebar:\n  order: 0\n---\n", None))
             continue
-        src, output = convert(path, src_rel, fallback, order, nav_urls)
+        src, output = convert(path, src_rel, fallback, order, nav_urls, not args.keep_dollars)
         outputs.append((src_rel, src, output, path))
 
-    if not all(roundtrip_ok(src, out, rel, nav_urls) for rel, src, out, path in outputs if path):
+    if not all(roundtrip_ok(src, out, rel, nav_urls, not args.keep_dollars) for rel, src, out, path in outputs if path):
         sys.exit(1)
 
     missing = [m for _, src, _, path in outputs if path for m in missing_images(path, src)]

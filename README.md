@@ -103,7 +103,8 @@ python scripts/pdf_to_source.py book.pdf my-book --chapters 2-14  # bỏ bìa, m
 - **PDF không có bookmark:** tool dừng và báo lỗi.
 
 Kết quả là văn bản do máy chuyển đổi. Hãy xem lại thư mục `my-book/` (bảng, công thức, chú thích)
-trước khi chạy `import_book.py`.
+trước khi chạy `import_book.py`. Khi import thư mục do MinerU tạo, thêm `--keep-dollars`: MinerU đã
+tự escape ký hiệu tiền tệ `$`, và công thức của nó (`$6 4 ,$`) sẽ bị nhầm thành tiền tệ nếu không có cờ này.
 
 ### 2. Import
 
