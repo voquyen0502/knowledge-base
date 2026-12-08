@@ -5,7 +5,6 @@ sidebar:
 book:
   author: "Chip Huyen"
   year: 2025
-  lang: en
   cover: ./cover.png
   order: 5
 ---

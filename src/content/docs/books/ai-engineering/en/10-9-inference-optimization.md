@@ -32,7 +32,7 @@ This section starts with an overview of inference that introduces a shared vocab
 
 In production, the component that runs model inference is called an inference server. It hosts the available models and has access to the necessary hardware. Based on requests from applications (e.g., user prompts), it allocates resources to execute the appropriate models and returns the responses to users. An inference server is part of a broader inference service, which is also responsible for receiving, routing, and possibly preprocessing requests before they reach the inference server. A visualization of a simple inference service is shown in Figure 9-1.
 
-![](./figures/10/42fa6c33fdbf999857355d25728f73ee0ee3e0faa22bcf1ab35e70c6f714e0ac.jpg)  
+![](../figures/10/42fa6c33fdbf999857355d25728f73ee0ee3e0faa22bcf1ab35e70c6f714e0ac.jpg)  
 Figure 9-1. A simple inference service.
 
 Model APIs like those provided by OpenAI and Google are inference services. If you use one of these services, you won’t be implementing most of the techniques discussed in this chapter. However, if you host a model yourself, you’ll be responsible for building, optimizing, and maintaining its inference service.
@@ -64,7 +64,7 @@ compute-bound or memory bandwidth-bound, as shown in Figure 9-2. This chart is a
 Different optimization techniques aim to mitigate different bottlenecks. For example, a compute-bound workload might be sped up by spreading it out to more chips or by leveraging chips with more computational power (e.g., a higher FLOP/s number). A memory bandwidth-bound workload might be sped up by leveraging chips with higher bandwidth.
 
 Floating Point Operations Roofline  
-![](./figures/10/bb349a834c3ff10845859794bfc1d40b94a460c423c5a8b5b8ec3d1b7b735228.jpg)  
+![](../figures/10/bb349a834c3ff10845859794bfc1d40b94a460c423c5a8b5b8ec3d1b7b735228.jpg)  
 Figure 9-2. The roofline chart can help you visualize whether an operation is compute-bound or memory bandwidth-bound. This graph is on a log scale.
 
 Different model architectures and workloads result in different computational bottlenecks. For example, inference for image generators like Stable Diffusion is typically compute-bound, whereas inference for autoregression language models is typically memory bandwidth-bound.
@@ -81,7 +81,7 @@ The model generates one output token at a time. At a high level, this step typic
 
 Figure 9-3 visualizes prefilling and decoding.
 
-![](./figures/10/1d4ab8ada8ab00e6e13d16785336a42f9e8f280a84a4b63868f58c089c66f7b8.jpg)  
+![](../figures/10/1d4ab8ada8ab00e6e13d16785336a42f9e8f280a84a4b63868f58c089c66f7b8.jpg)  
 Figure 9-3. Autoregressive language models follow two steps for inference: prefill and decode. <eos> denotes the end of the sequence token.
 
 Because prefill and decode have different computational profiles, they are often decoupled in production with separate machines. This technique will be discussed “Inference Service Optimization”.
@@ -194,7 +194,7 @@ Due to this trade-off, focusing on an inference service based solely on its thro
 
 Imagine that your application has the following objectives: TTFT of at most 200 ms and TPOT of at most 100 ms. Let’s say that your inference service can complete 100 requests per minute. However, out of these 100 requests, only 30 satisfy the SLO. Then, the goodput of this service is 30 requests per minute. A visualization of this is shown in Figure 9-4.
 
-![](./figures/10/7eb0a4dea1997325930eb1e12c48951a4e0bbc86163057b5f1e2db4671b9122d.jpg)  
+![](../figures/10/7eb0a4dea1997325930eb1e12c48951a4e0bbc86163057b5f1e2db4671b9122d.jpg)  
 Figure 9-4. If an inference service can complete 10 RPS but only 3 satisfy the SLO, then its goodput is 3 RPS.
 
 ### Utilization, MFU, and MBU
@@ -252,7 +252,7 @@ Table 9-1. MFU examples from “PaLM: Scaling Language Modeling with Pathways”
 Figure 9-5 shows the MBU for the inference process using Llama 2-70B in FP16 on different hardware. The decline is likely due to the higher computational load per second with more users, shifting the workload from being bandwidth-bound to compute-bound.
 
 Llama2-70B: Model Bandwidth Utilization  
-![](./figures/10/9c814fddb7422dd50758a4f47c39a6682025b3bcc1b5c60bb9f40100701c950a.jpg)  
+![](../figures/10/9c814fddb7422dd50758a4f47c39a6682025b3bcc1b5c60bb9f40100701c950a.jpg)  
 Figure 9-5. Bandwidth utilization for Llama 2-70B in FP16 across three different chips shows a decrease in MBU as the number of concurrent users increases. Image from “LLM Training and Inference with Intel Gaudi 2 AI Accelerators” (Databricks, 2024).
 
 Utilization metrics are helpful to track your system’s efficiency. Higher utilization rates for similar workloads on the same hardware generally mean that your services are becoming more efficient. However, the goal isn’t to get the chips with the highest utilization. What you really care about is how to get your jobs done faster and cheaper. A higher utilization rate means nothing if the cost and latency both increase.
@@ -291,7 +291,7 @@ There are also chips specialized for different model architectures, such as 16 c
 
 Different hardware architectures have different memory layouts and specialized compute units that evolve over time. These units are optimized for specific data types, such as scalars, vectors, or tensors, as shown in Figure 9-6.
 
-![](./figures/10/30bbdbc3ddf1e869c4532264b7eea16fcb1a52b57c79ab9260eea0645555456e.jpg)  
+![](../figures/10/30bbdbc3ddf1e869c4532264b7eea16fcb1a52b57c79ab9260eea0645555456e.jpg)  
 Figure 9-6. Different compute primitives. Image inspired by Chen et al. (2018).
 
 A chip might have a mixture of different compute units optimized for various data types. For example, GPUs traditionally supported vector operations, but many modern GPUs now include tensor cores optimized for matrix and tensor computations. TPUs, on the other hand, are designed with tensor operations as their primary compute primitive. To efficiently operate a model on a hardware architecture, its memory layout and compute primitives need to be taken into account.
@@ -338,7 +338,7 @@ Integrated directly into the chip, this memory is used to store frequently acces
 
 RAM has extremely high data transfer speeds, often exceeding 10 TB/s. The size of GPU SRAM is small, typically 40 MB or under.
 
-![](./figures/10/b1eefb39ac4d87a0f4d02d33196b5ea0ba920ef768689facacddb994aa235014.jpg)  
+![](../figures/10/b1eefb39ac4d87a0f4d02d33196b5ea0ba920ef768689facacddb994aa235014.jpg)  
 Figure 9-7. The memory hierarchy of an AI accelerator. The numbers are for reference only. The actual numbers vary for each chip.
 
 A lot of GPU optimization is about how to make the most out of this memory hierarchy. However, as of this writing, popular frameworks such as PyTorch and TensorFlow don’t yet allow fine-grained control of memory access. This has led many AI researchers and engineers to become interested in GPU programming languages such as CUDA (originally Compute Unified Device Architecture), OpenAI’s Triton, and ROCm (Radeon Open Compute). The latter is AMD’s open source alternative to NVIDIA’s proprietary CUDA.
@@ -379,10 +379,10 @@ Ideally, optimizing a model for speed and cost shouldn’t change the model’s 
 
 Llama3.1-70B Instruct
 
-![](./figures/10/4481e83cbafb301f09f5c27818bae33cdad29698c903c0df9a5f5a1bedb09f2a.jpg)  
+![](../figures/10/4481e83cbafb301f09f5c27818bae33cdad29698c903c0df9a5f5a1bedb09f2a.jpg)  
 Llama3.1-8B Instruct
 
-![](./figures/10/bbfad1c8c0524c5dfdf9dcb3def08c35d817252082e1310888040fb382c34662.jpg)  
+![](../figures/10/bbfad1c8c0524c5dfdf9dcb3def08c35d817252082e1310888040fb382c34662.jpg)  
 Figure 9-8. An inference service provider might use optimization techniques that can alter a model’s behavior, causing different providers to have slight model quality variations. The experiment was conducted by Cerebras (2024).
 
 Since hardware design is outside the scope of this book, I’ll discuss techniques at the model and service levels. While the techniques are discussed separately, keep in mind that, in production, optimization typically involves techniques at more than one level.
@@ -431,7 +431,7 @@ The process returns to step 1, with the draft model generating K tokens conditio
 
 If no draft token is accepted, this loop produces only one token generated by the target model. If all draft tokens are accepted, this loop produces K + 1 tokens, with K generated by the draft model and one by the target model.
 
-![](./figures/10/4d6af03e7de359fef41c3f4a6d28a99518fa097f7c79c1d64d1c261d8d261c15.jpg)  
+![](../figures/10/4d6af03e7de359fef41c3f4a6d28a99518fa097f7c79c1d64d1c261d8d261c15.jpg)  
 Figure 9-9. A draft model generates a sequence of K tokens, and the main model accepts the longest subsequence that it agrees with. The image is from “Blockwise Parallel Decoding for Deep Autoregressive Models” (Stern et al., 2018).
 
 If all draft sequences are rejected, the target model must generate the entire response in addition to verifying it, potentially leading to increased latency. However, this can be avoided because of these three insights:
@@ -464,13 +464,13 @@ Examples of how inference with reference works are shown in Figure 9-10.
 
 ### prompt
 
-![](./figures/10/468f635417cc212ab1a4014978e19de77e792130ea3fb2e7dc2c93c9780b1b18.jpg)
+![](../figures/10/468f635417cc212ab1a4014978e19de77e792130ea3fb2e7dc2c93c9780b1b18.jpg)
 
 Answer the query according to the documents: Doc1: ... In the past, all commercially available insulin came from the pancreases of cows or pigs. Pork and beef insulins are similar to human insulin, ... Doc2: Most people with diabetes now use human insulin or insulin analogs. The human insulin does not come from humans, but has the same make-up as human insulin. .. Query: where does real insulin come from Answer:
 
 Real insulin comes from the pancreases of cows or pigs. Until the 1980s, ... Most people with diabetes now use human insulin or insulin analogs, which are produced by bacteria or yeast using genetic engineering.
 
-![](./figures/10/f775463a880fc6deab406a52cda54e4cebc32189eea78d1bc98dc8d39035f32e.jpg)
+![](../figures/10/f775463a880fc6deab406a52cda54e4cebc32189eea78d1bc98dc8d39035f32e.jpg)
 
 Figure 9-10. Two examples of inference with reference. The text spans that are successfully copied from the input are in red and green. Image from Yang et al. (2023). The image is licensed under CC BY 4.0.
 
@@ -494,7 +494,7 @@ The model keeps refining the generated tokens until they all pass verification a
 
 On the other hand, Medusa uses a tree-based attention mechanism to verify and integrate tokens. Each Medusa head produces several options for each position. These options are then organized into a tree-like structure to select the most promising combination. The process is visualized in Figure 9-11
 
-![](./figures/10/86fa37eea7a7c438ed4fb8202328e67839054c04b80fa1cd53f42d67f31512be.jpg)  
+![](../figures/10/86fa37eea7a7c438ed4fb8202328e67839054c04b80fa1cd53f42d67f31512be.jpg)  
 Figure 9-11. In Medusa (Cai et al., 2024), each head predicts several options for a token position. The most promising sequence from these options is selected. Image adapted from the paper, which is licensed under CC BY 4.0.
 
 While the perspective of being able to circumvent sequential dependency is appealing, parallel decoding is not intuitive, and some techniques, like Medusa, can be challenging to implement.
@@ -509,7 +509,7 @@ Generating token $x _ { t + 1 }$ requires the key and value vectors for tokens $
 
 When generating token $x _ { t + 1 }$ , instead of computing the key and value vectors for tokens $x _ { 1 } , x _ { 2 } , . . . , x _ { t - 1 }$ again, you reuse these vectors from the previous step. This means that you’ll need to compute the key and value vectors for only the most recent token, $x _ { t } .$ The cache that stores key and value vectors for reuse is called the KV cache. The newly computed key and value vectors are then added to the KV cache, which is visualized in Figure 9-12.
 
-![](./figures/10/67e46ee309ecc369b1cdae21eb08f4e562eac790a41421cd39706364e035d85d.jpg)  
+![](../figures/10/67e46ee309ecc369b1cdae21eb08f4e562eac790a41421cd39706364e035d85d.jpg)  
 Figure 9-12. To avoid recomputing the key and value vectors at each decoding step, use a KV cache to store these vectors to reuse.
 
 ### NOTE
@@ -574,7 +574,7 @@ Instead of changing the mechanism design or optimizing the storage, this approac
 
 One of the most well-known kernels optimized for attention computation is FlashAttention (Dao et al., 2022). This kernel fused together many operations commonly used in a transformer-based model to make them run faster, as shown in Figure 9-13
 
-![](./figures/10/dbcc976ce897cc58def2dcaef1d840b4b96d08d3750bf958b7e4a47381a7ff62.jpg)  
+![](../figures/10/dbcc976ce897cc58def2dcaef1d840b4b96d08d3750bf958b7e4a47381a7ff62.jpg)  
 Figure 9-13. FlashAttention is a kernel that fuses together several common operators. Adapted from an original image licensed under BSD 3-Clause.
 
 ### Kernels and compilers
@@ -625,7 +625,7 @@ Figure 9-14 shows how much throughput improvement the PyTorch team could give to
 
 4. Add speculative decoding.
 
-![](./figures/10/85d3f7c9b925d149c3ea919f37210ed0fb9b3b27e4950c00f258864f0cf559ea.jpg)  
+![](../figures/10/85d3f7c9b925d149c3ea919f37210ed0fb9b3b27e4950c00f258864f0cf559ea.jpg)  
 Figure 9-14. Throughput improvement by different optimization techniques in PyTorch. Image from PyTorch (2023).
 
 The experiment was run on an A100 GPU with 80 GB of memory. It was unclear how these optimization steps impact the model’s output quality.
@@ -648,14 +648,14 @@ The simplest batching technique is static batching. The service groups a fixed n
 
 Dynamic batching, on the other hand, sets a maximum time window for each batch. If the batch size is four and the window is 100 ms, the server processes the batch either when it has four requests or when 100 ms has passed, whichever happens first. It’s like a bus that leaves on a fixed schedule or when it’s full. This approach keeps latency under control, so earlier requests aren’t held up by later ones. The downside is that batches may not always be full when processed, possibly leading to wasted compute. Static batching and dynamic batching are visualized in Figure 9- 15.
 
-![](./figures/10/4c0b8118086e7619a8ec7c21516782522871f6f4e3fdc55b5e573e4ed1038e28.jpg)  
+![](../figures/10/4c0b8118086e7619a8ec7c21516782522871f6f4e3fdc55b5e573e4ed1038e28.jpg)  
 Figure 9-15. Dynamic batching keeps the latency manageable but might be less compute-efficient.
 
 In naive batching implementations, all batch requests have to be completed before their responses are returned. For LLMs, some requests might take much longer than others. If one request in a batch generates only 10 response tokens and another request generates 1,000 response tokens, the short response has to wait until the long response is completed before being returned to the user. This results in unnecessary latency for short requests.
 
 Continuous batching allows responses in a batch to be returned to users as soon as they are completed. It works by selectively batching operations that don’t cause the generation of one response to hold up another, as introduced in the paper Orca (Yu et al., 2022). After a request in a batch is completed and its response returned, the service can add another request into the batch in its place, making the batching continuous. It’s like a bus that, after dropping off one passenger, can immediately pick up another passenger to maximize its occupancy rate. Continuous batching, also called in-flight batching, is visualized in Figure 9-16.
 
-![](./figures/10/8705b16c50e6a166f14b2e8472a8bca6b954db3f12c88fa6fba05eefdef4f0ea.jpg)  
+![](../figures/10/8705b16c50e6a166f14b2e8472a8bca6b954db3f12c88fa6fba05eefdef4f0ea.jpg)  
 Figure 9-16. With continuous batching, completed responses can be returned immediately to users, and new requests can be processed in their place.
 
 ### Decoupling prefill and decode
@@ -676,7 +676,7 @@ Prompt caching is useful for queries that involve long documents. For example, i
 
 A prompt cache is visualized in Figure 9-17. It’s also called a context cache or prefix cache.
 
-![](./figures/10/6749a820d764182014eaa0e9f3cf68003df7c74aa7a4ff48a14d0d3412e6a58e.jpg)  
+![](../figures/10/6749a820d764182014eaa0e9f3cf68003df7c74aa7a4ff48a14d0d3412e6a58e.jpg)  
 Figure 9-17. With a prompt cache, overlapping segments in different prompts can be cached and reused.
 
 For applications with long system prompts, prompt caching can significantly reduce both latency and cost. If your system prompt is 1,000 tokens, and your application generates one million model API calls daily, a prompt cache will save you from processing approximately one billion repetitive input tokens a day! However, this isn’t entirely free. Like the KV cache, prompt cache size can be quite large and take up memory space. Unless you use a model API with this functionality, implementing prompt caching can require significant engineering effort.
@@ -707,12 +707,12 @@ There are several ways to split a model. The most common approach for inference 
 
 Tensor parallelism provides two benefits. First, it makes it possible to serve large models that don’t fit on single machines. Second, it reduces latency. The latency benefit, however, might be reduced due to extra communication overhead.
 
-![](./figures/10/69753936d8f5de0b3c32629f8c5cd7fcd7cff538e0be4a259d63fa55933d63a6.jpg)  
+![](../figures/10/69753936d8f5de0b3c32629f8c5cd7fcd7cff538e0be4a259d63fa55933d63a6.jpg)  
 Figure 9-18. Tensor parallelism for matrix multiplication.
 
 Another way to split a model is pipeline parallelism, which involves dividing a model’s computation into distinct stages and assigning each stage to a different device. As data flows through the model, each stage processes one part while others process subsequent parts, enabling overlapping computations. Figure 9-19 shows what pipeline parallelism looks like on four machines.
 
-![](./figures/10/ca32ab2617e231b7d98f14aab5e7605cbca300e1dc21e44bba22dd424d75b832.jpg)  
+![](../figures/10/ca32ab2617e231b7d98f14aab5e7605cbca300e1dc21e44bba22dd424d75b832.jpg)  
 Figure 9-19. Pipeline parallelism enables model splits to be executed in parallel.
 
 Figure 9-19 shows a batch can be split into smaller micro-batches. After a micro-batch is processed on one machine, its output is passed onto the next part of the model on the next machine.

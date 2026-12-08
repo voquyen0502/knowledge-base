@@ -156,7 +156,7 @@ This brings up a question: How do we decide on the right data mix? A simple appr
 
 To evaluate the impact of data diversity and quality, Zhou et al. (2023) carried out an interesting experiment where they trained a 7B-parameter language model on three datasets of the same size—2,000 examples—but with different characteristics. The first is high-quality but not diverse. The second is diverse but low-quality. The third is both diverse and high-quality. Figure 8-1 shows the generation quality of the three resulting models.
 
-![](./figures/09/80427dd28868d1187785f903c2c4c9c8c24ccf0b2d2ee263648dc486a5ce03e3.jpg)  
+![](../figures/09/80427dd28868d1187785f903c2c4c9c8c24ccf0b2d2ee263648dc486a5ce03e3.jpg)  
 Figure 8-1. A 7B-parameter model, finetuned on a dataset that is both high-quality and diverse, outperforms that same model finetuned on a dataset that is either diverse or high-quality. Image from Zhou et al. (2023). The image is licensed under CC BY 4.0.
 
 ### Data Quantity
@@ -185,9 +185,9 @@ The closer the base model is to the desirable performance, the fewer examples ar
 
 OpenAI’s finetuning guide shows that if you have fewer examples (100), more advanced models give you better finetuning performance. This is likely because the more advanced models already perform better out of the box. However, after finetuning on a lot of examples (550,000), all five models in the experiment performed similarly, as illustrated in Figure 8-2.
 
-![](./figures/09/3ffa8ecd96bff33300c253a9aa9c2f1189725ed7e5f457496a57afb6e0d41a29.jpg)
+![](../figures/09/3ffa8ecd96bff33300c253a9aa9c2f1189725ed7e5f457496a57afb6e0d41a29.jpg)
 
-![](./figures/09/902d625b8fe49629ffd86475f4e314fde990dfac7f187aea80968831793b13e9.jpg)  
+![](../figures/09/902d625b8fe49629ffd86475f4e314fde990dfac7f187aea80968831793b13e9.jpg)  
 Figure 8-2. With 100 examples, more advanced models give much better performance after finetuning. With 550,000 examples, all models give similar performance after finetuning. Experiments done by Stanford Natural Language Inference (SNLI) Corpus.
 
 In short, if you have a small amount of data, you might want to use PEFT methods on more advanced models. If you have a large amount of data, use full finetuning with smaller models.
@@ -216,7 +216,7 @@ Experimenting with a small dataset can help you estimate how much more data you�
 
 doubling your data. A plateau slope means that doubling your data will give only a small improvement. Figure 8-3 shows an example of this plot.
 
-![](./figures/09/afe39923abccf32949cc5fa7b055cecd439bbf5f241ab0de6a44c24b02e54a67.jpg)  
+![](../figures/09/afe39923abccf32949cc5fa7b055cecd439bbf5f241ab0de6a44c24b02e54a67.jpg)  
 Figure 8-3. The performance gain curve with different dataset sizes can help you estimate the impact of additional training examples on your model’s performance.
 
 The performance gain curve shown in Figure 8-3 is fairly typical. In most cases, additional training examples yield diminishing returns: the same number of examples typically gives a lower performance boost as the dataset grows. For example, the first 1,000 examples might improve a model’s accuracy by ten percentage points, but the next 1,000 examples might only improve it by five.
@@ -227,7 +227,7 @@ Instruction-Finetuned Language Models” (Chung et al., 2022) shows that model p
 
 The diversity of data can be reflected in task types (such as summarization and question answering), topic diversity (such as fashion, finance, and technology), and the expected output formats (such as JSON outputs or yesor-no answers).
 
-![](./figures/09/0ac2b7aec948c0be95cdbcd53087566472bd0c1efb186a2ee9f780614b39b3ef.jpg)  
+![](../figures/09/0ac2b7aec948c0be95cdbcd53087566472bd0c1efb186a2ee9f780614b39b3ef.jpg)  
 Figure 8-4. Diversity in finetuning number, measured by the number of tasks, can impact model performance. Image from “Scaling Instruction-Finetuned Language Models” (Chung et al., 2022). The image is licensed under CC BY 4.0.
 
 How much data to use for finetuning is determined not just by what you need but also by what you can afford. If you budget \$10,000 for data annotation and each example costs \$2 to annotate, you can have at most 5,000 examples. You might also need to balance the budget for data and compute. Spending more money on data leaves you less money for compute, and vice versa.
@@ -458,7 +458,7 @@ For instance, to create UltraChat (Ding et al., 2023), a multi-turn dialogue dat
 
 Similarly, to train Alpaca (Taori et al., 2023), Stanford researchers began with 175 (instruction, response) examples from the Self-Instruct seed dataset (Wang et al., 2022). These examples were originally written to cover a diverse and interesting range of uses. Alpaca authors then used a GPT-3 model, text-davinci-003, to generate 52,000 (instruction, response) pairs that mirrored these seed examples, as shown in Figure 8-5.
 
-![](./figures/09/5c22d938a8d879747fa30dbc964d6f526fcb43b80b151da1f72190a535266391.jpg)  
+![](../figures/09/5c22d938a8d879747fa30dbc964d6f526fcb43b80b151da1f72190a535266391.jpg)  
 Figure 8-5. A seed task and a generated task used to train Alpaca.
 
 There are also many creative ways to synthesize instruction data with certain characteristics. For example, just like it’s harder for humans to write longer content than shorter content, it’s harder for AI to generate highquality long responses than short instructions. The longer the response, the more chance AI has to hallucinate. What if we use human-generated responses with AI-generated instructions? Some researchers, such as Köksal et al. (2023), Li et al. (2023), and Chen et al. (2023), follow the reverse instruction approach: take existing long-form, high-quality content like stories, books, and Wikipedia articles and use AI to generate prompts that would elicit such content. This yields higher-quality instruction data, avoiding AI-generated hallucinations in the responses.
@@ -629,11 +629,11 @@ Plot the distribution of tokens (to see what tokens are common), input lengths, 
 
 You can be creative in the statistics to use to understand your data. For example, a group of Microsoft researchers (2023) used the distribution of (verb, direct object, noun) pairs and response length to compare the difference between GPT-3’s and GPT-4’s generations for the same set of instructions, as shown in Figure 8-6 and Figure 8-7. This type of analysis is helpful not only to evaluate data but also to evaluate models.
 
-![](./figures/09/7d7a83d0763dcc434fa379760670a3258c3310f87e2badcec3906625ea8e6c7d.jpg)  
+![](../figures/09/7d7a83d0763dcc434fa379760670a3258c3310f87e2badcec3906625ea8e6c7d.jpg)  
 (c) Frequencies of top 25 verb-noun pairs
 
 Figure 8-6. One statistic you can use is the distribution of (verb, direct object noun) in your data. Image from “Instruction Tuning with GPT-4” (Peng et al., 2023).  
-![](./figures/09/e669e31a57e5b6ae17bed2ba1c6fc7bf4b83572b278c76525a5be7242e5d4803.jpg)  
+![](../figures/09/e669e31a57e5b6ae17bed2ba1c6fc7bf4b83572b278c76525a5be7242e5d4803.jpg)  
 Figure 8-7. The distribution of response length for GPT-4 and GPT-3. Image from “Instruction Tuning with GPT-4” (Peng et al., 2023).
 
 GPT-4 seems to have a broader and more diverse range of verb-noun pairings and tends to generate longer responses.

@@ -18,7 +18,7 @@ A full-fledged AI architecture can be complex. This section follows the process 
 
 In its simplest form, your application receives a query and sends it to the model. The model generates a response, which is returned to the user, as shown in Figure 10-1. There is no context augmentation, no guardrails, and no optimization. The Model API box refers to both third-party APIs (e.g., OpenAI, Google, Anthropic) and self-hosted models. Building an inference server for self-hosted models is discussed in Chapter 9.
 
-![](./figures/11/b4b2f36b5b5b0937aef873c9dcae45744b11fd52db5003eb5ee64034b2947f92.jpg)  
+![](../figures/11/b4b2f36b5b5b0937aef873c9dcae45744b11fd52db5003eb5ee64034b2947f92.jpg)  
 Figure 10-1. The simplest architecture for running an AI application.
 
 From this simple architecture, you can add more components as needs arise. The process might look as follows:
@@ -47,7 +47,7 @@ However, just like models differ in their capabilities, these providers differ i
 
 With context construction, the architecture now looks like Figure 10-2.
 
-![](./figures/11/a43a12b30e780140124eab5b346cba662adc75449c882e4abf3a7939574c8eee.jpg)  
+![](../figures/11/a43a12b30e780140124eab5b346cba662adc75449c882e4abf3a7939574c8eee.jpg)  
 Figure 10-2. A platform architecture with context construction.
 
 ### Step 2. Put in Guardrails
@@ -78,7 +78,7 @@ Many sensitive data detection tools use AI to identify potentially sensitive inf
 
 block the entire query or remove the sensitive information from it. For instance, you can mask a user’s phone number with the placeholder [PHONE NUMBER]. If the generated response contains this placeholder, use a PII reverse dictionary that maps this placeholder to the original information so that you can unmask it, as shown in Figure 10-3.
 
-![](./figures/11/3af560c4ebada5f33589d86019bd1b4e84d458449186eb8982fe3d4cd4b5fc36.jpg)  
+![](../figures/11/3af560c4ebada5f33589d86019bd1b4e84d458449186eb8982fe3d4cd4b5fc36.jpg)  
 Figure 10-3. An example of masking and unmasking PII information using a reverse PII map to avoid sending it to external APIs.
 
 ### Output guardrails
@@ -133,7 +133,7 @@ Guardrails can also implemented by application developers. Many techniques are d
 
 With guardrails, the architecture looks like Figure 10-4. I put scorers under model APIs since scorers are often AI-powered, even if scorers are typically smaller and faster than generative models. However, scorers can also be placed in the output guardrails box.
 
-![](./figures/11/3201cfb953ac8b64e2fa56a619e736b12290c54c4d6ecfb3570848da6187399f.jpg)  
+![](../figures/11/3201cfb953ac8b64e2fa56a619e736b12290c54c4d6ecfb3570848da6187399f.jpg)  
 Figure 10-4. Application architecture with the addition of input and output guardrails.
 
 ### Step 3. Add Model Router and Gateway
@@ -166,14 +166,14 @@ Because routing is usually done by models, I put routing inside the Model API bo
 
 Grouping routers together with other models makes models easier to manage. However, it’s important to note that routing often happens before retrieval. For example, before retrieval, a router can help determine if a query is in-scope and, if yes, if it needs retrieval. Routing can happen after retrieval, too, such as determining if a query should be routed to a human operator. However, routing - retrieval - generation - scoring is a much more common AI application pattern.
 
-![](./figures/11/beee5293c9c7635013cbff400a3bf48de674acd4be2bb3cd85a7c1c65e3d5dee.jpg)  
+![](../figures/11/beee5293c9c7635013cbff400a3bf48de674acd4be2bb3cd85a7c1c65e3d5dee.jpg)  
 Figure 10-5. Routing helps the system use the optimal solution for each query.
 
 ### Gateway
 
 A model gateway is an intermediate layer that allows your organization to interface with different models in a unified and secure manner. The most basic functionality of a model gateway is to provide a unified interface to different models, including self-hosted models and models behind commercial APIs. A model gateway makes it easier to maintain your code. If a model API changes, you only need to update the gateway instead of updating all applications that depend on this API. Figure 10-6 shows a highlevel visualization of a model gateway.
 
-![](./figures/11/389b5302ebfcdda02e5eba94e0f5f3837335b25e5e6df8e553c8f13d076034ed.jpg)  
+![](../figures/11/389b5302ebfcdda02e5eba94e0f5f3837335b25e5e6df8e553c8f13d076034ed.jpg)  
 Figure 10-6. A model gateway provides a unified interface to work with different models.
 
 In its simplest form, a model gateway is a unified wrapper. The following code example gives you an idea of how a model gateway might be implemented. It’s not meant to be functional, as it doesn’t contain any error checking or optimization:
@@ -222,7 +222,7 @@ Given that gateways are relatively straightforward to implement, there are many 
 
 In our architecture, the gateway now replaces the model API box, as shown in Figure 10-7.
 
-![](./figures/11/96736cb20d9ed09a151f7f0a067e511060da1165529271fec0dd0c29269cbd0d.jpg)  
+![](../figures/11/96736cb20d9ed09a151f7f0a067e511060da1165529271fec0dd0c29269cbd0d.jpg)  
 Figure 10-7. The architecture with the added routing and gateway modules.
 
 ### NOTE
@@ -275,7 +275,7 @@ With the added cache systems, the platform looks like Figure 10-8. A KV cache an
 
 Model API box. There’s a new arrow to add generated responses to the cache.
 
-![](./figures/11/d20d4c7306c2daa8976b9fd715ee9a3597e1646c20f412b8db24975c0de43473.jpg)  
+![](../figures/11/d20d4c7306c2daa8976b9fd715ee9a3597e1646c20f412b8db24975c0de43473.jpg)  
 Figure 10-8. An AI application architecture with the added caches.
 
 ### Step 5. Add Agent Patterns
@@ -284,14 +284,14 @@ The applications discussed so far are still fairly simple. Each query follows a 
 
 perform another retrieval to gather more information. The original response, together with the newly retrieved context, is passed into the same model or a different one. This creates a loop, as shown in Figure 10-9.
 
-![](./figures/11/1c6d9b62728e29815bda0323f22e4320bcf5a44e6d21a927915722386a7ad244.jpg)  
+![](../figures/11/1c6d9b62728e29815bda0323f22e4320bcf5a44e6d21a927915722386a7ad244.jpg)  
 Figure 10-9. The yellow arrow allows the generated response to be fed back into the system, allowing more complex application patterns.
 
 A model’s outputs also can be used to invoke write actions, such as composing an email, placing an order, or initializing a bank transfer. Write actions allow a system to make changes to its environment directly. As discussed in Chapter 6, write actions can make a system vastly more capable but also expose it to significantly more risks. Giving a model access to write actions should be done with the utmost care. With added write actions, the architecture looks like Figure 10-10.
 
 If you’ve followed all the steps so far, your architecture has likely grown quite complex. While complex systems can solve more tasks, they also introduce more failure modes, making them harder to debug due to the many potential points of failure. The next section will cover best practices for improving system observability.
 
-![](./figures/11/424a732e3e6d7b18d3b820ce16886492a92825f37dc0799007436516182fdcb9.jpg)  
+![](../figures/11/424a732e3e6d7b18d3b820ce16886492a92825f37dc0799007436516182fdcb9.jpg)  
 Figure 10-10. An application architecture that enables the system to perform write actions.
 
 ### Monitoring and Observability
@@ -392,7 +392,7 @@ If logs are a series of disjointed events, traces are reconstructed by linking r
 
 Ideally, you should be able to trace each query’s transformation step-by-step through the system. If a query fails, you should be able to pinpoint the exact step where it went wrong: whether it was incorrectly processed, the retrieved context was irrelevant, or the model generated a wrong response.
 
-![](./figures/11/72dec015b9daebd5186374cad8fb017aa1e21144274ab96971c75cd2b7619d14.jpg)  
+![](../figures/11/72dec015b9daebd5186374cad8fb017aa1e21144274ab96971c75cd2b7619d14.jpg)  
 Figure 10-11. A request trace visualized by LangSmith.
 
 ### Drift detection
@@ -533,7 +533,7 @@ To correct errors, users might try to rephrase their requests. Figure 10-12 show
 
 ### misunderstanding. Rephrase attempts can be detected using heuristics or ML models.
 
-![](./figures/11/34b9cb8886f0c2ed4e4282eab476e5f34fc657985e21d30f6c62d90d2424fc99.jpg)  
+![](../figures/11/34b9cb8886f0c2ed4e4282eab476e5f34fc657985e21d30f6c62d90d2424fc99.jpg)  
 Figure 10-12. Because the user both terminates the generation early and rephrases the question, it can be inferred that the model misunderstood the intent of the original request.
 
 Users can also point out specific things the model should’ve done differently. For example, if a user asks the model to summarize a story and the model confuses a character, this user can give feedback such as: “Bill is the suspect, not the victim.” The model should be able to take this feedback and revise the summary.
@@ -582,7 +582,7 @@ Personally, I often choose regeneration for complex requests to ensure the model
 
 After regeneration, some applications might explicitly ask to compare the new response with the previous one, as shown in Figure 10-13. This better or worse data, again, can be used for preference finetuning.
 
-![](./figures/11/6db8bb3527567062b5e0dfc439539e65795cbfd68814be5fd4261d984ade7e9d.jpg)
+![](../figures/11/6db8bb3527567062b5e0dfc439539e65795cbfd68814be5fd4261d984ade7e9d.jpg)
 
 Was this response better or worse?
 
@@ -638,34 +638,34 @@ support bots offer to transfer users to human agents if the conversation drags o
 
 An example of human–AI collaboration is the inpainting functionality for 9 image generation. If a generated image isn’t exactly what the user needs, they can select a region of the image and describe with a prompt how to make it better. Figure 10-14 shows an example of inpainting with DALL-E (OpenAI, 2021). This feature allows users to get better results while giving developers high-quality feedback.
 
-![](./figures/11/6f0c843da07701a37b154fb895915f2bb83029a216ba055a57728fb81d055937.jpg)  
+![](../figures/11/6f0c843da07701a37b154fb895915f2bb83029a216ba055a57728fb81d055937.jpg)  
 Figure 10-14. An example of how inpainting works in DALL-E. Image by OpenAI.
 
 ### When the model has low confidence
 
 When a model is uncertain about an action, you can ask the user for feedback to increase its confidence. For example, given a request to summarize a paper, if the model is uncertain whether the user would prefer a short, high-level summary or a detailed section-by-section summary, the model can output both summaries side by side, assuming that generating two summaries doesn’t increase the latency for the user. The user can choose which one they prefer. Comparative signals like this can be used for preference finetuning. An example of comparative evaluation in production is shown in Figure 10-15.
 
-![](./figures/11/3c2e4c7d13b351b732322e3a491fd53b24a9667e029f0beabd971c574ad26be1.jpg)  
+![](../figures/11/3c2e4c7d13b351b732322e3a491fd53b24a9667e029f0beabd971c574ad26be1.jpg)  
 Figure 10-15. Side-by-side comparison of two ChatGPT responses.
 
 Showing two full responses for the user to choose means asking that user for explicit feedback. Users might not have time to read two full responses or care enough to give thoughtful feedback. This can result in noisy votes. Some applications, like Google Gemini, show only the beginning of each response, as shown in Figure 10-16. Users can click to expand the response they want to read. It’s unclear, however, whether showing full or partial 10 responses side by side gives more reliable feedback.
 
-![](./figures/11/98b5750f80c5940eaaa8ac6868e1ef15b6f6f767a9c10342854b5b1743cffc1c.jpg)  
+![](../figures/11/98b5750f80c5940eaaa8ac6868e1ef15b6f6f767a9c10342854b5b1743cffc1c.jpg)  
 Figure 10-16. Google Gemini shows partial responses side by side for comparative feedback. Users have to click on the response they want to read more about, which gives feedback about which response they find more promising.
 
 Another example is a photo organization application that automatically tags your photos, so that it can respond to queries like “Show me all the photos of X”. When unsure if two people are the same, it can ask you for feedback, as Google Photos does in Figure 10-17.
 
-![](./figures/11/f06aae8782d69003933de3223cb0aad0a06b8c280340b3b739fe3d9e7c1e4576.jpg)
+![](../figures/11/f06aae8782d69003933de3223cb0aad0a06b8c280340b3b739fe3d9e7c1e4576.jpg)
 
 ## Same or different person?
 
-![](./figures/11/641756ffc3dc9a0a65b19e6d3b9fcd6e07a5b68b0dda9b92f8a02dc202a0c8f3.jpg)
+![](../figures/11/641756ffc3dc9a0a65b19e6d3b9fcd6e07a5b68b0dda9b92f8a02dc202a0c8f3.jpg)
 
-![](./figures/11/7bdd3fe8cad19d4e06d3085dd9ae73ccdeb3574486c4765a3bc252bf2eea6723.jpg)
+![](../figures/11/7bdd3fe8cad19d4e06d3085dd9ae73ccdeb3574486c4765a3bc252bf2eea6723.jpg)
 
-![](./figures/11/3cbc7ad7c36febbfe2363833a9d9129fbb64915a7a412b2a256ed7b36e3d3b58.jpg)
+![](../figures/11/3cbc7ad7c36febbfe2363833a9d9129fbb64915a7a412b2a256ed7b36e3d3b58.jpg)
 
-![](./figures/11/3ba7186dc20d0dfbc5ce41fce1d93a3bf252b26e33926ef187f2ffd1b7c9d1ee.jpg)
+![](../figures/11/3ba7186dc20d0dfbc5ce41fce1d93a3bf252b26e33926ef187f2ffd1b7c9d1ee.jpg)
 
 Same
 
@@ -697,7 +697,7 @@ All these options give Midjourney different signals. Options 1 and 2 tell Midjou
 
 A close up picture of a grinning, winking llama in police uniform in Zootopia style that makes you want to go on an adventure with - @chiphuyen (fast)
 
-![](./figures/11/ee3ce203f4d1f51f9513de97ec5e6a360b724b4edb8255f3677d5d98bc4ea619.jpg)  
+![](../figures/11/ee3ce203f4d1f51f9513de97ec5e6a360b724b4edb8255f3677d5d98bc4ea619.jpg)  
 Figure 10-18. Midjourney’s workflow allows the app to collect implicit feedback.
 
 Code assistants like GitHub Copilot might show their drafts in lighter colors than the final texts, as shown in Figure 10-19. Users can use the Tab key to accept a suggestion or simply continue typing to ignore the suggestion, both providing feedback.
@@ -730,14 +730,14 @@ Explaining to users how their feedback is used can motivate them to give more an
 
 Don’t ask users to do the impossible. For example, if you collect comparative signals from users, don’t ask them to choose between two options they don’t understand. For example, I was once stumped when ChatGPT asked me to choose between two possible answers to a statistical question, as shown in Figure 10-20. I wish there was an option for me to say, “I don’t know”.
 
-![](./figures/11/405b62fed2095ac301d514a54d5b3d537dd8570c571e6c0025d393c7496cb002.jpg)  
+![](../figures/11/405b62fed2095ac301d514a54d5b3d537dd8570c571e6c0025d393c7496cb002.jpg)  
 Figure 10-20. An example of ChatGPT asking a user to select the response the user prefers. However, for mathematical questions like this, the right answer shouldn’t be a matter of preference.
 
 Add icons and tooltips to an option if they help people understand it. Avoid a design that can confuse users. Ambiguous instructions can lead to noisy feedback. I once hosted a GPU optimization workshop, using Luma to collect feedback. When I was reading the negative feedback, I was confused. Even though the responses were positive, the star ratings were 1/5. When I dug deeper, I realized that Luma used emojis to represent numbers in their feedback collection form, but the angry emoji, corresponding to a one-star rating, was put where the five-star rating should be, as shown in Figure 10-21.
 
 Be mindful of whether you want users’ feedback to be private or public. For example, if a user likes something, do you want this information shown to other users? In its early days, Midjourney’s feedback—someone choosing to upscale an image, generate variations, or regenerate another batch of images—was public.
 
-![](./figures/11/171422289a1b3d3fb81cb1ef6132943520f72bde22559d041a69fac4ee9b0156.jpg)  
+![](../figures/11/171422289a1b3d3fb81cb1ef6132943520f72bde22559d041a69fac4ee9b0156.jpg)  
 Figure 10-21. Because Luma put the angry emoji, corresponding to a one-star rating, where a fivestar rating should’ve been, some users mistakenly picked it for positive reviews.
 
 The visibility of a signal can profoundly impact user behavior, user experience, and the quality of the feedback. Users tend to be more candid in 11 private—there’s a lower chance of their activities being judged —which can result in higher-quality signals. In 2024, X (formerly Twitter) made “likes” private. Elon Musk, the owner of X, claimed a significant uptick in the number of likes after this change.

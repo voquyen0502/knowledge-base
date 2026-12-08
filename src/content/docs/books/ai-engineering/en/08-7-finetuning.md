@@ -66,7 +66,7 @@ Figure 7-1 shows the making of different Code Llama models (Rozière et al., 202
 
 Finetuning can be done by both model developers and application developers. Model developers typically post-train a model with different finetuning techniques before releasing it. A model developer might also release different model versions, each finetuned to a different extent, so that application developers can choose the version that works best for them.
 
-![](./figures/08/355edc710aea2d5cde8f6248301d14a8b9407cf73afe6f344063148436e2f79f.jpg)  
+![](../figures/08/355edc710aea2d5cde8f6248301d14a8b9407cf73afe6f344063148436e2f79f.jpg)  
 Figure 7-1. Different finetuning techniques used to make different Code Llama models. Image from the Rozière et al. (2024). Adapted from an original image licensed under CC BY 4.0.
 
 As an application developer, you might finetune a pre-trained model, but most likely, you’ll finetune a model that has been post-trained. The more refined a model is and the more relevant its knowledge is to your task, the less work you’ll have to do to adapt it.
@@ -143,7 +143,7 @@ One benefit of finetuning, before prompt caching was introduced, was that it can
 
 With prompt caching, where repetitive prompt segments can be cached for reuse, this is no longer a strong benefit. Prompt caching is discussed further in Chapter 9. However, the number of examples you can use with a prompt is still limited by the maximum context length. With finetuning, there’s no limit to how many examples you can use.
 
-![](./figures/08/ef7a25dcf97c7ae8483ae052baadf0a1836799cd46c5d95c72ebee1525176e1d.jpg)  
+![](../figures/08/ef7a25dcf97c7ae8483ae052baadf0a1836799cd46c5d95c72ebee1525176e1d.jpg)  
 Figure 7-2. Instead of including examples in each prompt, which increases cost and latency, you finetune a model on these examples.
 
 ### Finetuning and RAG
@@ -182,7 +182,7 @@ However, RAG and finetuning aren’t mutually exclusive. They can sometimes be u
 
 There’s no universal workflow for all applications. Figure 7-3 shows some paths an application development process might follow over time. The arrow indicates what next step you might try. This figure is inspired by an example workflow shown by OpenAI (2023).
 
-![](./figures/08/882e38907fe7d38aa8ca8ee98af4f894fe46d6cfd1032e85b0dc5bc7cab0902a.jpg)  
+![](../figures/08/882e38907fe7d38aa8ca8ee98af4f894fe46d6cfd1032e85b0dc5bc7cab0902a.jpg)  
 Figure 7-3. Example application development flows. After simple retrieval (such as term-based retrieval), whether to experiment with more complex retrieval (such as hybrid search) or finetuning depends on each application and its failure modes.
 
 So the workflow to adapt a model to a task might work as follows. Note that before any of the adaptation steps, you should define your evaluation criteria and design your evaluation pipeline, as discussed in Chapter 4. This evaluation pipeline is what you’ll use to benchmark your progress as you develop your application. Evaluation doesn’t happen only in the beginning. It should be present during every step of the process:
@@ -245,7 +245,7 @@ During inference, only the forward pass is executed. During training, both passe
 
 The forward and backward pass for a hypothetical neural network with three parameters and one nonlinear activation function is visualized in Figure 7-4. I use this dummy neural network to simplify the visualization.
 
-![](./figures/08/30dfa796061fe04786a4acf54d2f89d133c7b41bf64888f0fc518a8178919707.jpg)  
+![](../figures/08/30dfa796061fe04786a4acf54d2f89d133c7b41bf64888f0fc518a8178919707.jpg)  
 Figure 7-4. The forward and backward pass of a simple neural network.
 
 During the backward pass, each trainable parameter comes with additional values, its gradient, and its optimizer states. Therefore, the more trainable parameters there are, the more memory is needed to store these additional values.
@@ -312,7 +312,7 @@ One important thing to note is that in the previous formula, I assumed that the 
 
 One way to reduce the memory needed for activations is not to store them. Instead of storing activations for reuse, you recompute activations when necessary. This technique is called gradient checkpointing or activation recomputation. While this reduces the memory requirements, it increases 10 the time needed for training due to the recomputation.
 
-![](./figures/08/94c8834711b742c5e3d25b4b7463799a4bb3a01c8501d03a8fe400320e242436.jpg)  
+![](../figures/08/94c8834711b742c5e3d25b4b7463799a4bb3a01c8501d03a8fe400320e242436.jpg)  
 Figure 7-5. The memory needed for activations can dwarf the memory needed for the model’s weights. Image from Korthikanti et al., 2022.
 
 ### Numerical Representations
@@ -342,7 +342,7 @@ The number of range bits determines the range of values the format can represent
 The number of precision bits determines how precisely a number can be represented. Reducing the number of precision bits makes a number less precise. For example, if you convert 10.1234 to a format that can support only two decimal digits, this value becomes 10.12, which is less precise than the original value.
 
 Figure 7-6 shows different floating point formats along with their range and 14 precision bits.  
-![](./figures/08/5c30c9b341876708a18132273e329fff2b96cc2f1b25faed4efb81babdda78a7.jpg)  
+![](../figures/08/5c30c9b341876708a18132273e329fff2b96cc2f1b25faed4efb81babdda78a7.jpg)  
 Figure 7-6. Different numerical formats with their range and precision.
 
 Formats with more bits are considered higher precision. Converting a number with a high-precision format into a low-precision format (e.g., from FP32 to FP16) means reducing its precision. Reducing precision can cause a value to change or result in errors. Table 7-3 shows how FP32 values can be converted into FP16, BF16, and TF32.
@@ -459,14 +459,14 @@ We also haven’t touched on the fact that full finetuning, especially supervise
 
 While partial finetuning can reduce the memory footprint, it’s parameterinefficient. Partial finetuning requires many trainable parameters to achieve performance close to that of full finetuning. A study by Houlsby et al. (2019) shows that with BERT large (Devlin et al., 2018), you’d need to update approximately 25% of the parameters to achieve performance comparable to that of full finetuning on the GLUE benchmark (Wang et al., 2018). Figure 7-7 shows the performance curve of partial finetuning with different numbers of trainable parameters.
 
-![](./figures/08/341dd13950cfcdc6b29d0c65df5ba841e0c4e61635b61f1e3ce620fb74475474.jpg)  
+![](../figures/08/341dd13950cfcdc6b29d0c65df5ba841e0c4e61635b61f1e3ce620fb74475474.jpg)  
 Figure 7-7. The blue line shows that partial finetuning requires many trainable parameters to achieve a performance comparable to full finetuning. Image from Houlsby et al. (2019).
 
 This brings up the question: How to achieve performance close to that of full finetuning while using significantly fewer trainable parameters? Finetuning techniques resulting from this quest are parameter-efficient. There’s no clear threshold that a finetuning method has to pass to be considered parameter-efficient. However, in general, a technique is considered parameter-efficient if it can achieve performance close to that of full finetuning while using several orders of magnitude fewer trainable parameters.
 
 The idea of PEFT (parameter-efficient finetuning) was introduced by Houlsby et al. (2019). The authors showed that by inserting additional parameters into the model in the right places, you can achieve strong finetuning performance using a small number of trainable parameters. They inserted two adapter modules into each transformer block of a BERT model, as shown in Figure 7-8.
 
-![](./figures/08/002a38d006ec4a12ab5c7b7891b8d001ff034775ab701f703b19f1da8d9c2864.jpg)  
+![](../figures/08/002a38d006ec4a12ab5c7b7891b8d001ff034775ab701f703b19f1da8d9c2864.jpg)  
 Figure 7-8. By inserting two adapter modules into each transformer layer for a BERT model and updating only the adapters, Houlsby et al. (2019) were able to achieve strong finetuning performance using a small number of trainable parameters.
 
 During finetuning, they kept the model’s original parameters unchanged and only updated the adapters. The number of trainable parameters is the number of parameters in the adapters. On the GLUE benchmark, they achieved a performance within 0.4% of full finetuning using only 3% of the number of trainable parameters. The orange line in Figure 7-7 shows the performance delta between full finetuning and finetuning using different adapter sizes.
@@ -495,7 +495,7 @@ Hard prompts are static and not trainable, whereas soft prompts can be optimized
 
 Some people describe soft prompting as a crossover between prompt engineering and finetuning. Figure 7-9 visualizes how you can use soft prompts together with hard prompts to guide a model’s behaviors.
 
-![](./figures/08/7c838a71cb348076daac03cd6cc3d7fc93ad771b354a54d1d0e18a8dc158fbde.jpg)  
+![](../figures/08/7c838a71cb348076daac03cd6cc3d7fc93ad771b354a54d1d0e18a8dc158fbde.jpg)  
 Figure 7-9. Hard prompts and soft prompts can be combined to change a model’s behaviors.
 
 Soft prompt tuning as a subfield is characterized by a series of similarsounding techniques that can be confusing, such as prefix-tuning (Li and Liang, 2021), P-Tuning (Liu et al., 2021), and prompt tuning (Lester et al., 23 2021). They differ mainly on the locations where the soft prompts are inserted. For example, prefix tuning prepends soft prompt tokens to the input at every transformer layer, whereas prompt tuning prepends soft prompt tokens to only the embedded input. If you want to use any of them, many PEFT frameworks will implement them out of the box for you.
@@ -505,7 +505,7 @@ To get a sense of what PEFT methods are being used, I analyzed over 1,000 open i
 Tuning”, I searched for keywords “p\_tuning” and “p tuning” to account for different spellings.
 
 huggingface/peft issues mentioning specific PEFT methods  
-![](./figures/08/767d7ca4485fb61a13e17197e795eacdee9a0aa1283b134f0a565b5dad9e70b2.jpg)  
+![](../figures/08/767d7ca4485fb61a13e17197e795eacdee9a0aa1283b134f0a565b5dad9e70b2.jpg)  
 Figure 7-10. The number of issues corresponding to different finetuning techniques from the GitHub repository huggingface/peft. This is a proxy to estimate the popularity of each technique.
 
 From this analysis, it’s clear that LoRA dominates. Soft prompts are less common, but there seems to be growing interest from those who want more customization than what is afforded by prompt engineering but who don’t want to invest in finetuning.
@@ -529,7 +529,7 @@ hyperparameter ɑ to determine how much $W _ { A B }$ should contribute to the n
 3. During finetuning, update only the parameters in A and B. W is kept intact.
 
 Figure 7-11 visualizes this process.  
-![](./figures/08/3677b18d1aca134351fb9d3e966f05ae51e86668dd1ecf0b0085843bee44d36e.jpg)  
+![](../figures/08/3677b18d1aca134351fb9d3e966f05ae51e86668dd1ecf0b0085843bee44d36e.jpg)  
 Figure 7-11. To apply LoRA to a weight matrix W, decompose it into the product of two matrices A and B. During finetuning, only A and B are updated. W is kept intact.
 
 ### NOTE
@@ -610,7 +610,7 @@ In general, there are two ways to serve a LoRA-finetuned model:
 
 The first option is generally better if you have only one LoRA model to serve, whereas the second is generally better for multi-LoRA serving— serving multiple LoRA models that share the same base model. Figure 7-12 visualizes multi-LoRA serving if you keep the LoRA adapters separate.
 
-![](./figures/08/b77549bdf0e14687b4f4230b8eecbc35365457a2ee4838e036b5cd34a3a86679.jpg)  
+![](../figures/08/b77549bdf0e14687b4f4230b8eecbc35365457a2ee4838e036b5cd34a3a86679.jpg)  
 Figure 7-12. Keeping LoRA adapters separate allows reuse of the same full-rank matrix W in multi-LoRA serving.
 
 For multi-LoRA serving, while option 2 adds latency overhead, it significantly reduces the storage needed. Consider the scenario in which you finetune a model for each of your customers using LoRA. With 100 customers, you end up with 100 finetuned models, all sharing the same base model. With option 1, you have to store 100 full-rank matrices $W ^ { \prime }$ . With option 2, you only have to store one full-rank matrix W, and 100 sets of smaller matrices (A, B).
@@ -685,14 +685,14 @@ For example, in ensembling, given a query, you might use three models to generat
 
 Figure 7-13 compares ensembling and model merging. Just like model ensembles used to dominate leaderboards, many models on top of the Hugging Face’s Open LLM Leaderboard are merged models.
 
-![](./figures/08/8ec0a5c4b659858306357a36216e8554d54b7d29129cadfc514e33646e0d2408.jpg)  
+![](../figures/08/8ec0a5c4b659858306357a36216e8554d54b7d29129cadfc514e33646e0d2408.jpg)  
 Figure 7-13. How ensembling and model merging work.
 
 Many model-merging techniques are experimental and might become outdated as the community gains a better understanding of the underlying theory. For this reason, I’ll focus on the high-level merging approaches instead of any individual technique.
 
 Model merging approaches differ in how the constituent parameters are combined. Three approaches covered here are summing, layer stacking, and concatenation. Figure 7-14 shows their high-level differences.
 
-![](./figures/08/b2ee3ca4790ac4bea26246c8faa1610ea9e84ca2b0435797a04f89d42cf20813.jpg)  
+![](../figures/08/b2ee3ca4790ac4bea26246c8faa1610ea9e84ca2b0435797a04f89d42cf20813.jpg)  
 Figure 7-14. Three main approaches to model merging: summing, layer stacking, and concatenation.
 
 You can mix these approaches when merging models, e.g., summing some layers and stacking others. Let’s explore each of these approaches.
@@ -709,7 +709,7 @@ Merge $\begin{array} { r } { ( \mathbf { A } , \mathbf { B } ) = \frac { W _ { A
 
 Figure 7-15 shows how to linearly combine two layers when $w _ { A } = w _ { B } = 1$
 
-![](./figures/08/9c31f192e42f5dce93dd43e5dc3d2a183a5b4f84952353acc595250a3c5a3707.jpg)  
+![](../figures/08/9c31f192e42f5dce93dd43e5dc3d2a183a5b4f84952353acc595250a3c5a3707.jpg)  
 Figure 7-15. Merging parameters by averaging them.
 
 Linear combination works surprisingly well, given how simple it is. The idea that multiple models can be linearly combined to create a better one was studied as early as the early 1990s (Perrone, 1993). Linear combination is often used in federated learning (Wang et al., 2020).
@@ -738,7 +738,7 @@ Because the formula for SLERP is mathy, and model-merging tools typically implem
 
 SLERP, as a mathematical operation, is defined with only two vectors, which means that you can merge only two vectors at a time. If you want to merge more than two vectors, you can potentially do SLERP sequentially, i.e., merging A with B, and then merging that result with C.
 
-![](./figures/08/28200e11d6a0cf1ce25579bef2dd1711d3a261d9c514b362b53c15cfe580fb93.jpg)  
+![](../figures/08/28200e11d6a0cf1ce25579bef2dd1711d3a261d9c514b362b53c15cfe580fb93.jpg)  
 Figure 7-16. How SLERP works for two vectors t1 and t2. The red line is their shortest path on the spherical surface. Depending on the interpolation, the merged vector can be any point along this path. The blue vector is the resulting merged vector when the interpolation factor is 0.5.
 
 ### Pruning redundant task-specific parameters
@@ -747,7 +747,7 @@ During finetuning, many models’ parameters are adjusted. However, most of thes
 
 In the paper “TIES-Merging: Resolving Interference When Merging Models”, Yadav et al. (2023) showed that you can reset a large portion of task vector parameters with minimal performance degradation, as shown in Figure 7-17. Resetting means changing the finetuned parameter to its original value in the base model, effectively setting the corresponding task vector parameter to zero. (Recall that the task vector can be obtained by subtracting the base model from the finetuned model.)
 
-![](./figures/08/81487b00fbb559b170e28eec19cdec30e45929b1ebedf3721122215e046fe53d.jpg)  
+![](../figures/08/81487b00fbb559b170e28eec19cdec30e45929b1ebedf3721122215e046fe53d.jpg)  
 Figure 7-17. In Yadav et al.’s experiments, keeping the top 20% of the task vector parameters gives comparable performance to keeping 100% of the parameters.
 
 These redundant parameters, while not harmful to one model, might be harmful to the merged model. Merging techniques such as TIES (Yadav et al., 2023) and DARE (Yu et al., 2023) first prune the redundant parameters 32 from task vectors before merging them. Both papers showed that this practice can significantly improve the quality of the final merged models. The more models there are to merge, the more important pruning is because there are more opportunities for redundant parameters in one task to 33 interfere with other tasks.
@@ -762,7 +762,7 @@ Layer stacking can be used to train mixture-of-experts (MoE) models, as introduc
 
 Komatsuzaki et al. showed that layer stacking can produce models that outperform MoE models trained from scratch. Using this approach, Together AI mixed six weaker open source models together to create Mixture-of-Agents, which achieved comparable performance to OpenAI’s GPT-4o in some benchmarks (Wang et al., 2024).
 
-![](./figures/08/b714ed9d46a40d5297a54fc447334378d3963096de0c9122528a1d60516f895b.jpg)  
+![](../figures/08/b714ed9d46a40d5297a54fc447334378d3963096de0c9122528a1d60516f895b.jpg)  
 Figure 7-18. You can create an MoE model from a pre-trained model. Image adapted from Komatsuzaki et al. (2022).
 
 An interesting use case of layer stacking is model upscaling. Model upscaling is the study of how to create larger models using fewer resources. Sometimes, you might want a bigger model than what you already have, presumably because bigger models give better performance. For example, your team might have originally trained a model to fit on your 40 GB GPU. However, you obtained a new machine with 80 GB, which allows you to serve a bigger model. Instead of training a new model from scratch, you can use layer stacking to create a larger model from the existing model.
@@ -777,14 +777,14 @@ One approach to layer upscaling is depthwise scaling. Kim et al. (2023) used thi
 
 Figure 7-19 illustrates this process.
 
-![](./figures/08/f374f813609472e23671e2fefd0b20748cafb8589b324f365a229173f300c2de.jpg)  
+![](../figures/08/f374f813609472e23671e2fefd0b20748cafb8589b324f365a229173f300c2de.jpg)  
 Figure 7-19. Use depthwise scaling to create a 48-layer model from a 32-layer model. The image is licensed under CC BY 4.0 and was slightly modified for readability.
 
 ### Concatenation
 
 Instead of adding the parameters of the constituent models together in different manners, you can also concatenate them. The merged component’s number of parameters will be the sum of the number of parameters from all constituent components. If you merge two LoRA adapters of ranks $r _ { 1 }$ and $r _ { 2 } ,$ the merged adapter’s rank will be $r _ { 1 } + r _ { 2 } ,$ , as shown in Figure 7-20.
 
-![](./figures/08/e5790d2cfbf414c66eb54c9f20b4caf9373409cee90786c35ba1d8f1e5b3a83b.jpg)  
+![](../figures/08/e5790d2cfbf414c66eb54c9f20b4caf9373409cee90786c35ba1d8f1e5b3a83b.jpg)  
 Figure 7-20. If you merge two LoRA adapters using concatenation, the rank of the merged adapter will be the sum of both adapters’ ranks.
 
 Concatenation isn’t recommended because it doesn’t reduce the memory footprint compared to serving different models separately. Concatenation might give better performance, but the incremental performance might not 34 be worth the number of extra parameters.

@@ -22,7 +22,7 @@ RAG is a technique that enhances a model’s generation by retrieving the releva
 
 The retrieve-then-generate pattern was first introduced in “Reading Wikipedia to Answer Open-Domain Questions” (Chen et al., 2017). In this work, the system first retrieves five Wikipedia pages most relevant to a question, then a model uses, or reads, the information from these pages to generate an answer, as visualized in Figure 6-1.
 
-![](./figures/07/0b5cceffc124a1e7a8b7dd22f6092de1ad6f36934002be376a5dc8a20633c315.jpg)  
+![](../figures/07/0b5cceffc124a1e7a8b7dd22f6092de1ad6f36934002be376a5dc8a20633c315.jpg)  
 Figure 6-1. The retrieve-then-generate pattern. The model was referred to as the document reader.
 
 The term retrieval-augmented generation was coined in “Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks” (Lewis et al., 2020). The paper proposed RAG as a solution for knowledge-intensive tasks where all the available knowledge can’t be input into the model directly. With RAG, only the information most relevant to the query, as determined by the retriever, is retrieved and input into the model. Lewis et al. found that having access to relevant information can help the model 2 generate more detailed responses while reducing hallucinations.
@@ -49,7 +49,7 @@ Anthropic suggested that for Claude models, if “your knowledge base is smaller
 
 A RAG system has two components: a retriever that retrieves information from external memory sources and a generator that generates a response based on the retrieved information. Figure 6-2 shows a high-level architecture of a RAG system.
 
-![](./figures/07/30a69520c04e8362649936eb10046cf6296492ffd021d0c4e7c81d7b79b1f833.jpg)  
+![](../figures/07/30a69520c04e8362649936eb10046cf6296492ffd021d0c4e7c81d7b79b1f833.jpg)  
 Figure 6-2. A basic RAG architecture.
 
 In the original RAG paper, Lewis et al. trained the retriever and the generative model together. In today’s RAG systems, these two components are often trained separately, and many teams build their RAG systems using off-the-shelf retrievers and models. However, finetuning the whole RAG system end-to-end can improve its performance significantly.
@@ -130,7 +130,7 @@ With embedding-based retrieval, indexing has an extra function: converting the o
 
 2. Retriever: fetch k data chunks whose embeddings are closest to the query embedding, as determined by the retriever. The number of data chunks to fetch, k, depends on the use case, the generative model, and the query.
 
-![](./figures/07/8a3c8af4ea8397bb109719dc054752d53ec8698bddd119f4a6733af0160833e5.jpg)  
+![](../figures/07/8a3c8af4ea8397bb109719dc054752d53ec8698bddd119f4a6733af0160833e5.jpg)  
 Figure 6-3. A high-level view of how an embedding-based, or semantic, retriever works.
 
 The embedding-based retrieval workflow shown here is simplified. Realworld semantic retrieval systems might contain other components, such as a 8 reranker to rerank all retrieved candidates, and caches to reduce latency.
@@ -331,7 +331,7 @@ The last question, “How about Emily Doe?”, is ambiguous without context. If 
 
 While I put query rewriting in $\stackrel { 6 6 } { \mathrm { R A G } } ^ { 9 9 }$ , query rewriting isn’t unique to RAG. In traditional search engines, query rewriting is often done using heuristics. In AI applications, query rewriting can also be done using other AI models, using a prompt similar to “Given the following conversation, rewrite the last user input to reflect what the user is actually asking”. Figure 6-4 shows how ChatGPT rewrote the query using this prompt.
 
-![](./figures/07/80c24cab64969fcf9d153512c7747ff88319037104ac9b3c0238f62dac360253.jpg)  
+![](../figures/07/80c24cab64969fcf9d153512c7747ff88319037104ac9b3c0238f62dac360253.jpg)  
 When was the last time Emily Doe bought something from us?  
 Figure 6-4. You can use other generative models to rewrite queries.
 
@@ -367,7 +367,7 @@ Please give a short succinct context to situate this chunk within the overall do
 
 The generated context for each chunk is prepended to each chunk, and the augmented chunk is then indexed by the retrieval algorithm. Figure 6-5 visualizes the process that Anthropic follows.
 
-![](./figures/07/518a722f53949905d628921c8296a7de4bc0509f12f2d917d5d72103478e54a2.jpg)  
+![](../figures/07/518a722f53949905d628921c8296a7de4bc0509f12f2d917d5d72103478e54a2.jpg)  
 Figure 6-5. Anthropic augments each chunk with a short context that situates this chunk within the original document, making it easier for the retriever to find the relevant chunks given a query. Image from “Introducing Contextual Retrieval” (Anthropic, 2024).
 
 ### EVALUATING RETRIEVAL SOLUTIONS
@@ -398,7 +398,7 @@ multimodal and tabular data.
 
 If your generator is multimodal, its contexts might be augmented not only with text documents but also with images, videos, audio, etc., from external sources. I’ll use images in the examples to keep the writing concise, but you can replace images with any other modality. Given a query, the retriever fetches both texts and images relevant to it. For example, given “What’s the color of the house in the Pixar movie Up?” the retriever can fetch a picture of the house in Up to help the model answer, as shown in Figure 6-6.
 
-![](./figures/07/ced2f7e623989cd2eb02e5a577c0a98087c4e14a41df09fb557ed2ea8a82e40c.jpg)  
+![](../figures/07/ced2f7e623989cd2eb02e5a577c0a98087c4e14a41df09fb557ed2ea8a82e40c.jpg)  
 Figure 6-6. Multimodal RAG can augment a query with both text and images. (\*The real image from Up is not used, for copyright reasons.)
 
 If the images have metadata—such as titles, tags, and captions—they can be retrieved using the metadata. For example, an image is retrieved if its caption is considered relevant to the query.
@@ -440,7 +440,7 @@ The workflow is as follows, visualized in Figure 6-7. To run this workflow, your
 
 <table><tr><td>Timestamp</td><td>Product ID</td><td>Product name</td><td>Price/unit ($)</td><td>Units</td><td>Total</td></tr><tr><td>...</td><td>2044</td><td>Meow Mix Seasoning</td><td>10.99</td><td>1</td><td>10.99</td></tr><tr><td>...</td><td>3492</td><td>Purr &amp; Shake</td><td>25</td><td>2</td><td>50</td></tr><tr><td>...</td><td>2045</td><td>Fruity Fedora</td><td>18</td><td>1</td><td>18</td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr></table>
 
-![](./figures/07/4b48204cf12d4d8488c6f1f6267a2255185f2b831f111c07db6c741842b2eaeb.jpg)  
+![](../figures/07/4b48204cf12d4d8488c6f1f6267a2255185f2b831f111c07db6c741842b2eaeb.jpg)  
 Figure 6-7. A RAG system that augments context with tabular data.
 
 For the text-to-SQL step, if there are many available tables whose schemas can’t all fit into the model context, you might need an intermediate step to predict what tables to use for each query. Text-to-SQL can be done by the same generator that generates the final response or a specialized text-to-SQL model.
@@ -479,7 +479,7 @@ Figure 6-8 shows a visualization of SWE-agent (Yang et al., 2024), an agent buil
 
 and the file system. Its set of actions include navigate repo, search files, view files, and edit lines.
 
-![](./figures/07/457074344588e743ef0e1b731a9579ab28d675832133149e69ce7830b89e2dab.jpg)  
+![](../figures/07/457074344588e743ef0e1b731a9579ab28d675832133149e69ce7830b89e2dab.jpg)  
 Figure 6-8. SWE-agent (Yang et al., 2024) is a coding agent whose environment is the computer and whose actions include navigation, search, and editing. Adapted from an original image licensed under CC BY 4.0.
 
 An AI agent is meant to accomplish tasks typically provided by the users in the inputs. In an AI agent, AI is the brain that processes the information it receives, including the task and feedback from the environment, plans a sequence of actions to achieve this task, and determines whether the task has been accomplished.
@@ -592,7 +592,7 @@ To avoid fruitless execution, planning should be decoupled from execution. You a
 
 If the generated plan is evaluated to be bad, you can ask the planner to generate another plan. If the generated plan is good, execute it. If the plan consists of external tools, function calling will be invoked. Outputs from executing this plan will then again need to be evaluated. Note that the generated plan doesn’t have to be an end-to-end plan for the whole task. It can be a small plan for a subtask. The whole process looks like Figure 6-9.
 
-![](./figures/07/1f16af4f256ccb6cb2e53571c508d5943808f2be2ad255792d346dddd70d9cd1.jpg)  
+![](../figures/07/1f16af4f256ccb6cb2e53571c508d5943808f2be2ad255792d346dddd70d9cd1.jpg)  
 Figure 6-9. Decoupling planning and execution so that only validated plans are executed.
 
 Your system now has three components: one to generate plans, one to validate plans, and another to execute plans. If you consider each 12 component an agent, this is a multi-agent system.
@@ -770,7 +770,7 @@ The model decides which tools to use.
 
 Function calling is illustrated in Figure 6-10. This is written in pseudocode to make it representative of multiple APIs. To use a specific API, please refer to its documentation.
 
-![](./figures/07/4b5dbb4002a3e47f8307be0167547bd366d2250585af79fdfb6b20c7fc527d71.jpg)  
+![](../figures/07/4b5dbb4002a3e47f8307be0167547bd366d2250585af79fdfb6b20c7fc527d71.jpg)  
 Figure 6-10. An example of a model using two simple tools.
 
 Given a query, an agent defined as in Figure 6-10 will automatically generate what tools to use and their parameters. Some function calling APIs will make sure that only valid functions are generated, though they won’t be able to guarantee the correct parameter values.
@@ -847,7 +847,7 @@ Repeat executing task A until a specific condition is met. For example, keep on 
 
 These different control flows are visualized in Figure 6-11.
 
-![](./figures/07/cd3e43479a5f26b1e5649a001cdc8ee3c7da6b7b9fda269b974dee08671dd621.jpg)  
+![](../figures/07/cd3e43479a5f26b1e5649a001cdc8ee3c7da6b7b9fda269b974dee08671dd621.jpg)  
 Figure 6-11. Examples of different orders in which a plan can be executed.
 
 In traditional software engineering, conditions for control flows are exact. With AI-powered agents, AI models determine control flows. Plans with non-sequential control flows are more difficult to both generate and translate into executable commands.
@@ -889,14 +889,14 @@ You can implement reflection in a multi-agent setting: one agent plans and takes
 
 If the agent’s response failed to accomplish the task, you can prompt the agent to reflect on why it failed and how to improve. Based on this suggestion, the agent generates a new plan. This allows agents to learn from their mistakes. For example, given a coding generation task, an evaluator might evaluate that the generated code fails ⅓ of test cases. The agent then reflects the reason it failed is because it didn’t take into account arrays where all numbers are negative. The actor then generates new code, taking into account all-negative arrays.
 
-![](./figures/07/7e3ff2d634879ccc46e1749e46d3db2bc581a535da36537c16fda4729dd03d49.jpg)  
+![](../figures/07/7e3ff2d634879ccc46e1749e46d3db2bc581a535da36537c16fda4729dd03d49.jpg)  
 Figure 6-12. A ReAct agent in action. Image from the ReAct paper (Yao et al., 2022). The image is licensed under CC BY 4.0.
 
 This is the approach that Reflexion (Shinn et al., 2023) took. In this framework, reflection is separated into two modules: an evaluator that evaluates the outcome and a self-reflection module that analyzes what went wrong. Figure 6-13 shows examples of Reflexion agents in action. The authors used the term “trajectory” to refer to a plan. At each step, after evaluation and self-reflection, the agent proposes a new trajectory.
 
 Compared to plan generation, reflection is relatively easy to implement and can bring surprisingly good performance improvement. The downside of this approach is latency and cost. Thoughts, observations, and sometimes actions can take a lot of tokens to generate, which increases cost and userperceived latency, especially for tasks with many intermediate steps. To nudge their agents to follow the format, both ReAct and Reflexion authors used plenty of examples in their prompts. This increases the cost of computing input tokens and reduces the context space available for other information.
 
-![](./figures/07/1bd0c605d9f1306cca751a7ed9ebf48795e71677501b1447f0d768e298117a49.jpg)  
+![](../figures/07/1bd0c605d9f1306cca751a7ed9ebf48795e71677501b1447f0d768e298117a49.jpg)  
 Figure 6-13. Examples of how Reflexion agents work. Images from the Reflexion GitHub repo.
 
 ### Tool selection
@@ -919,7 +919,7 @@ Look for tools that the agent frequently makes mistakes on. If a tool proves too
 
 Plot the distribution of tool calls to see what tools are most used and what tools are least used. Figure 6-14 shows the differences in tool use patterns of GPT-4 and ChatGPT in Chameleon (Lu et al., 2023).
 
-![](./figures/07/d74ab30f8517992031884b6e1470d6aa81995f78263d5e3808e8764cc5eb7f20.jpg)  
+![](../figures/07/d74ab30f8517992031884b6e1470d6aa81995f78263d5e3808e8764cc5eb7f20.jpg)  
 Figure 6-14. Different models and tasks express different tool use patterns. Image from Lu et al. (2023). Adapted from an original image licensed under CC BY 4.0.
 
 Experiments by Lu et al. (2023) also demonstrate two points:
@@ -928,7 +928,7 @@ Experiments by Lu et al. (2023) also demonstrate two points:
 
 2. Different models have different tool preferences. For example, GPT-4 seems to select a wider set of tools than ChatGPT. ChatGPT seems to favor image captioning, while GPT-4 seems to favor knowledge retrieval.
 
-![](./figures/07/34d41e406e28854eaf1d7eca8d8c66db34369aed08e95caa0ee4a6246adde62d.jpg)  
+![](../figures/07/34d41e406e28854eaf1d7eca8d8c66db34369aed08e95caa0ee4a6246adde62d.jpg)  
 Figure 6-15. A tool transition tree by Lu et al. (2023). Adapted from an original image licensed under
 
 Vogager (Wang et al., 2023) proposes a skill manager to keep track of new skills (tools) that an agent acquires for later reuse. Each skill is a coding program. When the skill manager determines a newly created skill is to be useful (e.g., because it’s successfully helped an agent accomplish a task), it adds this skill to the skill library (conceptually similar to the tool inventory). This skill can be retrieved later to use for other tasks.
@@ -1029,7 +1029,7 @@ Humans have access to similar memory mechanisms. How to breathe is your internal
 
 Which memory mechanism to use for your data depends on its frequency of use. Information essential for all tasks should be incorporated into the model’s internal knowledge via training or finetuning. Information that is rarely needed should reside in its long-term memory. Short-term memory is reserved for immediate, context-specific information. These three memory mechanisms are illustrated in Figure 6-16.
 
-![](./figures/07/e5dfd31d821dbd9a4a3bb9f84da8684a41f35b6ef814ac845bf9d6683a70448c.jpg)  
+![](../figures/07/e5dfd31d821dbd9a4a3bb9f84da8684a41f35b6ef814ac845bf9d6683a70448c.jpg)  
 Figure 6-16. The hierarchy of information for an agent.
 
 Memory is essential for humans to operate. As AI applications have evolved, developers have quickly realized that memory is important for AI models, too. Many memory management tools for AI models have been developed, and many model providers have incorporated external memory. Augmenting an AI model with a memory system has many benefits. Here are just a few of them:

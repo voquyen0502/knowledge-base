@@ -65,12 +65,12 @@ A world population of eight billion was used for this calculation.<sup>a</sup>
 Given the dominance of English in the internet data, it’s not surprising that general-purpose models work much better for English than other languages, according to multiple studies. For example, on the MMLU benchmark, a suite of 14,000 multiple-choice problems spanning 57 subjects, GPT-4 performed much better in English than under-represented languages like Telugu, as shown in Figure 2-1 (OpenAI, 2023).
 
 GPT-4 3-shot accuracy on MMLU across languages  
-![](./figures/03/45619995455dcb16fedd258fd6684ecfa7ebdf0c6181ad21acc48fdc29b16421.jpg)  
+![](../figures/03/45619995455dcb16fedd258fd6684ecfa7ebdf0c6181ad21acc48fdc29b16421.jpg)  
 Figure 2-1. On the MMLU benchmark, GPT-4 performs better in English than in any other language. To obtain MMLU in other languages, OpenAI translated the questions using Azure AI Translator.
 
 Similarly, when tested on six math problems on Project Euler, Yennie Jun found that GPT-4 was able to solve problems in English more than three times as often compared to Armenian or Farsi. GPT-4 failed in all six questions for Burmese and Amharic, as shown in Figure 2-2.
 
-![](./figures/03/145f83526529394eda4f812deb25de657c0060fd79e41624483e6690a66a03d1.jpg)  
+![](../figures/03/145f83526529394eda4f812deb25de657c0060fd79e41624483e6690a66a03d1.jpg)  
 Figure 2-2. GPT-4 is much better at math in English than in other languages.
 
 Under-representation is a big reason for this underperformance. The three languages that have the worst performance on GPT-4’s MMLU benchmarks —Telugu, Marathi, and Punjabi—are also among the languages that are most under-represented in Common Crawl. However, under-representation isn’t the only reason. A language’s structure and the culture it embodies can also make a language harder for a model to learn.
@@ -90,7 +90,7 @@ To address this, many models have been trained to focus on non-English languages
 General-purpose models like Gemini, GPTs, and Llamas can perform incredibly well on a wide range of domains, including but not limited to coding, law, science, business, sports, and environmental science. This is largely thanks to the inclusion of these domains in their training data. Figure 2-3 shows the distribution of domains present in Common Crawl 3 according to the Washington Post’s 2023 analysis.
 
 Distribution of domains in the C4 dataset  
-![](./figures/03/4354acc73a919277d5c461ef6551225fd3d06270d386568d636e57dcf604d945.jpg)  
+![](../figures/03/4354acc73a919277d5c461ef6551225fd3d06270d386568d636e57dcf604d945.jpg)  
 Figure 2-3. Distribution of domains in the C4 dataset. Reproduced from the statistics from the Washington Post. One caveat of this analysis is that it only shows the categories that are included, not the categories missing.
 
 As of this writing, there haven’t been many analyses of domain distribution in vision data. This might be because images are harder to categorize than 4 texts. However, you can infer a model’s domains from its benchmark performance. Table 2-3 shows how two models, CLIP and Open CLIP, perform on different benchmarks. These benchmarks show how well these two models do on birds, flowers, cars, and a few more categories, but the world is so much bigger and more complex than these few categories.
@@ -117,7 +117,7 @@ To understand the transformer, let’s look at the problem it was created to sol
 
 At a high level, seq2seq contains an encoder that processes inputs and a decoder that generates outputs. Both inputs and outputs are sequences of tokens, hence the name. Seq2seq uses RNNs (recurrent neural networks) as its encoder and decoder. In its most basic form, the encoder processes the input tokens sequentially, outputting the final hidden state that represents the input. The decoder then generates output tokens sequentially, conditioned on both the final hidden state of the input and the previously generated token. A visualization of the seq2seq architecture is shown in the top half of Figure 2-4.
 
-![](./figures/03/66ddf2e5b2c9eb335e49ad5fe6aa588a851980367abc396860f04577a56f086f.jpg)  
+![](../figures/03/66ddf2e5b2c9eb335e49ad5fe6aa588a851980367abc396860f04577a56f086f.jpg)  
 Figure 2-4. Seq2seq architecture versus transformer architecture. For the transformer architecture, the arrows show the tokens that the decoder attends to when generating each output token.
 
 There are two problems with seq2seq that Vaswani et al. (2017) addresses. First, the vanilla seq2seq decoder generates output tokens using only the final hidden state of the input. Intuitively, this is like generating answers about a book using the book summary. This limits the quality of the generated outputs. Second, the RNN encoder and decoder mean that both input processing and output generation are done sequentially, making it slow for long sequences. If an input is 200 tokens long, seq2seq has to wait 6 for each input token to finish processing before moving on to the next.
@@ -154,7 +154,7 @@ Each value vector (V) represents the actual value of a previous token, as learne
 
 The attention mechanism computes how much attention to give an input token by performing a dot product between the query vector and its key vector. A high score means that the model will use more of that page’s content (its value vector) when generating the book’s summary. A visualization of the attention mechanism with the key, value, and query vectors is shown in Figure 2-5. In this visualization, the query vector is seeking information from the previous tokens How, are, you, ?, ¿ to generate the next token.
 
-![](./figures/03/94f73931ce8c9cc5423c77b0c7c75dde19039cfcae2d33dc099a2ac19ac5617d.jpg)  
+![](../figures/03/94f73931ce8c9cc5423c77b0c7c75dde19039cfcae2d33dc099a2ac19ac5617d.jpg)  
 Figure 2-5. An example of the attention mechanism in action next to its high-level visualization from the famous transformer paper, “Attention Is All You Need” (Vaswani et al., 2017).
 
 Because each previous token has a corresponding key and value vector, the longer the sequence, the more key and value vectors need to be computed and stored. This is one reason why it’s so hard to extend context length for transformer models. How to efficiently compute and store key and value vectors comes up again in Chapters 7 and 9.
@@ -219,7 +219,7 @@ The dimension of the feedforward layer.
 
 The vocabulary size.
 
-![](./figures/03/c34bca9019469ba0d6541d5802bb418e204f3e2441da2995a5569df3890edcfb.jpg)  
+![](../figures/03/c34bca9019469ba0d6541d5802bb418e204f3e2441da2995a5569df3890edcfb.jpg)  
 Figure 2-6. A visualization of the weight composition of a transformer model.
 
 Larger dimension values result in larger model sizes. Table 2-4 shows these dimension values for different Llama 2 (Touvron et al., 2023) and Llama 3 (Dubey et al., 2024) models. Note that while the increased context length impacts the model’s memory footprint, it doesn’t impact the model’s total number of parameters.
@@ -254,7 +254,7 @@ Figure 2-7 visualizes the transformer, Mamba, and Jamba blocks.
 
 While it’s challenging to develop an architecture that outperforms the transformer, given its many limitations, there are a lot of incentives to do so. If another architecture does indeed overtake the transformer, some of the model adaptation techniques discussed in this book might change. However, just as the shift from ML engineering to AI engineering has kept many things unchanged, changing the underlying model architecture won’t alter the fundamental approaches.
 
-![](./figures/03/21ad16ec64802efb31e324ccee694e9474eb18d94fdeb493ff4c7df8b6633768.jpg)  
+![](../figures/03/21ad16ec64802efb31e324ccee694e9474eb18d94fdeb493ff4c7df8b6633768.jpg)  
 Figure 2-7. A visualization of the transformer, Mamba, and Jamba layers. Image adapted from “Jamba: A Hybrid Transformer–Mamba Language Model” (Lieber et al., 2024).
 
 ### Model Size
@@ -367,11 +367,11 @@ We’ve come a long way from when the training process was treated like alchemy.
 
 This compute-optimal calculation assumes that the cost of acquiring data is much cheaper than the cost of compute. The same Chinchilla paper proposes another calculation for when the cost of training data is nontrivial.
 
-![](./figures/03/2059f00d1a0e725468f6962098dc76f6f0f72476df60064cf07e4e9cba31902b.jpg)
+![](../figures/03/2059f00d1a0e725468f6962098dc76f6f0f72476df60064cf07e4e9cba31902b.jpg)
 
-![](./figures/03/0c42790f236a7b01dea1b2cf1ca928b90b08b402284fd8b108876658105f2971.jpg)
+![](../figures/03/0c42790f236a7b01dea1b2cf1ca928b90b08b402284fd8b108876658105f2971.jpg)
 
-![](./figures/03/fdde0163541fb868e67a4e9710434b470cd8debfd18ec70c7b78263f61aa50a7.jpg)  
+![](../figures/03/fdde0163541fb868e67a4e9710434b470cd8debfd18ec70c7b78263f61aa50a7.jpg)  
 Figure 2-8. Graphs that depict the relationships between training loss, a model’s number of parameters, FLOPs, and number of training tokens. Source: “Training Compute-Optional Large Language Models” (DeepMind, 2022).
 
 The scaling law was developed for dense models trained on predominantly human-generated data. Adapting this calculation for sparse models, such as mixture-of-expert models, and synthetic data is an active research area.
@@ -408,7 +408,7 @@ How many more orders of magnitude can model sizes grow? Would there be a point w
 
 Foundation models use so much data that there’s a realistic concern we’ll run out of internet data in the next few years. The rate of training dataset size growth is much faster than the rate of new data being generated (Villalobos et al., 2022), as illustrated in Figure 2-9. If you’ve ever put anything on the internet, you should assume that it already is or will be included in the training data for some language models, whether you consent or not. This is similar to how, if you post something on the internet, you should expect it to be indexed by Google.
 
-![](./figures/03/712bc351b16a791221d5ee9ac9f5546f36b242e07813bf6db762de22463f0390.jpg)  
+![](../figures/03/712bc351b16a791221d5ee9ac9f5546f36b242e07813bf6db762de22463f0390.jpg)  
 Figure 2-9. Projection of historical trend of training dataset sizes and available data stock. Source: Villalobos et al., 2024.
 
 Some people are leveraging this fact to inject data they want into the training data of future models. They do this simply by publishing the text they want on the internet, hoping it will influence future models to generate the responses they desire. Bad actors can also leverage this approach for prompt injection attacks, as discussed in Chapter 5.
@@ -449,7 +449,7 @@ As post-training consumes a small portion of resources compared to pretraining (
 
 Figure 2-10 shows the overall workflow of pre-training, SFT, and preference finetuning, assuming you use RLHF for the last step. You can approximate how well a model aligns with human preference by determining what steps the model creators have taken.
 
-![](./figures/03/1258f5747f6310d623039fe2de4afdbb5f0ab232f8d5d55bc2877796066d6c40.jpg)  
+![](../figures/03/1258f5747f6310d623039fe2de4afdbb5f0ab232f8d5d55bc2877796066d6c40.jpg)  
 Figure 2-10. The overall training workflow with pre-training, SFT, and RLHF.
 
 If you squint, Figure 2-10 looks very similar to the meme depicting the monster Shoggoth with a smiley face in Figure 2-11:
@@ -460,7 +460,7 @@ If you squint, Figure 2-10 looks very similar to the meme depicting the monster 
 
 3. This finetuned model is further polished using preference finetuning to make it customer-appropriate, which is like giving it a smiley face.
 
-![](./figures/03/bf4d52ae0800c4feb891290ab7fa954f5348ccb0cc79cea882faf25e509b1938.jpg)  
+![](../figures/03/bf4d52ae0800c4feb891290ab7fa954f5348ccb0cc79cea882faf25e509b1938.jpg)  
 Figure 2-11. Shoggoth with a smiley face. Adapted from an original image shared by anthrupad.
 
 Note that a combination of pre-training, SFT, and preference finetuning is the popular solution for building foundation models today, but it’s not the only solution. You can skip any of the steps, as you’ll see shortly.
@@ -483,7 +483,7 @@ Since different types of requests require different types of responses, your dem
 
 model to handle, such as question answering, summarization, and translation. Figure 2-12 shows a distribution of types of tasks OpenAI used to finetune their model InstructGPT. Note that this distribution doesn’t contain multimodal tasks, as InstructGPT is a text-only model.
 
-![](./figures/03/87d65dd12eac7dfbba8577da239ca0c156db48a657fc906bbe3002b385f711f5.jpg)  
+![](../figures/03/87d65dd12eac7dfbba8577da239ca0c156db48a657fc906bbe3002b385f711f5.jpg)  
 Figure 2-12. The distribution of prompts used to finetune InstructGPT. The graph is created based on the numbers from the OpenAI paper.
 
 Good teachers are important for humans to learn. Similarly, good labelers are important for AIs to learn how to conduct intelligent conversations.
@@ -546,7 +546,7 @@ Scialom shared that each comparison cost them \$3.50. This is still much cheaper
 
 Figure 2-13 shows the UI that OpenAI’s labelers used to create comparison data for the reward model of InstructGPT. Labelers give concrete scores from 1 to 7 as well as rank the responses in the order of their preference, but only the ranking is used to train the reward model. Their inter-labeler agreement is around 73%, which means if they ask 10 people to rank the same two responses, approximately 7 of them will have the same ranking. To speed up the labeling process, each annotator can rank multiple responses at the same time. A set of three ranked responses $( \mathrm { A } > \mathrm { B } > \mathrm { C } )$ will produce three ranked pairs: $( \mathsf { A } > \mathsf { B } ) , ( \mathsf { A } > \mathsf { C } )$ , and $\left( \mathbb { B } > \mathbb { C } \right)$
 
-![](./figures/03/c88a436c34f542227efc8754e13c0e5e39fc2d0369b43694693e8b8578da2f59.jpg)  
+![](../figures/03/c88a436c34f542227efc8754e13c0e5e39fc2d0369b43694693e8b8578da2f59.jpg)  
 (b)  
 Figure 2-13. The interface labelers used to generate comparison data for OpenAI’s InstructGPT.
 
@@ -600,7 +600,7 @@ Given an input, a neural network produces an output by first computing the proba
 
 For a language model, to generate the next token, the model first computes the probability distribution over all tokens in the vocabulary, which looks like Figure 2-14.
 
-![](./figures/03/1554dc1d0855a13c5fadab39f13144de37db6dd1be15a732fc0bdb302144dc89.jpg)  
+![](../figures/03/1554dc1d0855a13c5fadab39f13144de37db6dd1be15a732fc0bdb302144dc89.jpg)  
 Figure 2-14. To generate the next token, the language model first computes the probability distribution over all tokens in the vocabulary.
 
 When working with possible outcomes of different probabilities, a common strategy is to pick the outcome with the highest probability. Always picking the most likely outcome = is called greedy sampling. This often works for classification tasks. For example, if the model thinks that an email is more likely to be spam than not spam, it makes sense to mark it as spam. However, for a language model, greedy sampling creates boring outputs. Imagine a model that, for whatever question you ask, always responds with the most common words.
@@ -609,7 +609,7 @@ Instead of always picking the next most likely token, the model can sample the n
 
 How does a model compute these probabilities? Given an input, a neural network outputs a logit vector. Each logit corresponds to one possible value. In the case of a language model, each logit corresponds to one token in the model’s vocabulary. The logit vector size is the size of the vocabulary. A visualization of the logits vector is shown in Figure 2-15.
 
-![](./figures/03/ade3c2f72542d00c2b7b0c42e9ac699b7f3f96de48c1e034f85fa30cf9b08b14.jpg)  
+![](../figures/03/ade3c2f72542d00c2b7b0c42e9ac699b7f3f96de48c1e034f85fa30cf9b08b14.jpg)  
 Figure 2-15. For each input, a language model produces a logit vector. Each logit corresponds to a token in the vocabulary.
 
 While larger logits correspond to higher probabilities, logits don’t represent probabilities. Logits don’t sum up to one. Logits can even be negative, while probabilities have to be non-negative. To convert logits to
@@ -645,7 +645,7 @@ The higher the temperature, the less likely it is that the model is going to pic
 Figure 2-16 shows the softmax probabilities for tokens A and B at different temperatures. As the temperature gets closer to 0, the probability that the model picks token B becomes closer to 1. In our example, for a temperature below 0.1, the model almost always outputs B. As the temperature increases, the probability that token A is picked increases while the probability that token B is picked decreases. Model providers typically limit the temperature to be between 0 and 2. If you own your model, you can use any non-negative temperature. A temperature of 0.7 is often recommended for creative use cases, as it balances creativity and predictability, but you should experiment and find the temperature that works best for you.
 
 Softmax Probability of A and B at Different Temperatures. Logits corresponding to A and B are [1, 2].  
-![](./figures/03/adfb0c638eca86e2baa1b99aafd1f4c78439034f1f8f45e55bf2df318b6167ae.jpg)  
+![](../figures/03/adfb0c638eca86e2baa1b99aafd1f4c78439034f1f8f45e55bf2df318b6167ae.jpg)  
 Figure 2-16. The softmax probabilities for tokens A and B at different temperatures, given their logits being [1, 2]. Without setting the temperature value, which is equivalent to using the temperature of 1, the softmax probability of B would be 73%.
 
 It’s common practice to set the temperature to 0 for the model’s outputs to be more consistent. Technically, temperature can never be 0—logits can’t be divided by 0. In practice, when we set the temperature to 0, the model 25 just picks the token with the largest logit, without doing logit adjustment and softmax calculation.
@@ -654,7 +654,7 @@ Many model providers return probabilities generated by their models as logprobs.
 
 Figure 2-17 shows the workflow of how logits, probabilities, and logprobs are computed.
 
-![](./figures/03/a5582448dee93b28a98675197a86a47fe55ecd890b9de11403f95c542107171e.jpg)  
+![](../figures/03/a5582448dee93b28a98675197a86a47fe55ecd890b9de11403f95c542107171e.jpg)  
 Figure 2-17. How logits, probabilities, and logprobs are computed.
 
 As you’ll see throughout the book, logprobs are useful for building applications (especially for classification), evaluating applications, and understanding how models work under the hood. However, as of this writing, many model providers don’t expose their models’ logprobs, or if they do, the logprobs API is limited. The limited logprobs API is likely due to security reasons as a model’s exposed logprobs make it easier for others to replicate the model.
@@ -669,7 +669,7 @@ To avoid this problem, after the model has computed the logits, we pick the top-
 
 In top-k sampling, the number of values considered is fixed to k. However, this number should change depending on the situation. For example, given the prompt “Do you like music? Answer with only yes or no.” the number of values considered should be two: yes and no. Given the prompt “What’s the meaning of life?” the number of values considered should be much larger. Top-p, also known as nucleus sampling, allows for a more dynamic selection of values to be sampled from. In top-p sampling, the model sums the probabilities of the most likely next values in descending order and stops when the sum reaches p. Only the values within this cumulative probability are considered. Common values for top-p (nucleus) sampling in language models typically range from 0.9 to 0.95. A top-p value of 0.9, for example, means that the model will consider the smallest set of values whose cumulative probability exceeds 90%. Let’s say the probabilities of all tokens are as shown in Figure 2-18. If top-p is 90%, only “yes” and “maybe” will be considered, as their cumulative probability is greater than 90%. If top-p is 99%, then “yes”, “maybe”, and “no” are considered.
 
-![](./figures/03/bc4a8e3b580a3000e2f34cd6685ff86b813dff80d99a9c789237093ac5cb4d4d.jpg)  
+![](../figures/03/bc4a8e3b580a3000e2f34cd6685ff86b813dff80d99a9c789237093ac5cb4d4d.jpg)  
 Figure 2-18. Example token probabilities.
 
 Unlike top-k, top-p doesn’t necessarily reduce the softmax computation load. Its benefit is that because it focuses only on the set of most relevant values for each context, it allows outputs to be more contextually appropriate. In theory, there don’t seem to be a lot of benefits to top-p sampling. However, in practice, top-p sampling has proven to work well, causing its popularity to rise.
@@ -726,7 +726,7 @@ DeepMind further proves the value of test time compute, arguing that scaling tes
 
 In OpenAI’s experiment, sampling more outputs led to better performance, but only up to a certain point. In this experiment, that point was 400 outputs. Beyond this point, performance decreases, as shown in Figure 2- 19. They hypothesized that as the number of sampled outputs increases, the chance of finding adversarial outputs that can fool the verifier also increases. However, a Stanford experiment showed a different conclusion. “Monkey Business” (Brown et al., 2024) finds that the number of problems solved often increases log-linearly as the number of samples increases from 1 to 10,000. While it’s interesting to think about whether test time compute can be scaled indefinitely, I don’t believe anyone in production samples 400 or 10,000 different outputs for each input. The cost would be astronomical.
 
-![](./figures/03/d4348e7ae51e10a1a1d9373291022c46102693d33c9692f575bb0653b4d0533e.jpg)  
+![](../figures/03/d4348e7ae51e10a1a1d9373291022c46102693d33c9692f575bb0653b4d0533e.jpg)  
 Figure 2-19. OpenAI (2021) found that sampling more outputs led to better performance, but only up to 400 outputs.
 
 You can also use application-specific heuristics to select the best response. For example, if your application benefits from shorter responses, you can pick the shortest candidate. If your application converts natural language to
@@ -785,7 +785,7 @@ Frameworks that support structured outputs include guidance, outlines, instructo
 
 Figure 2-20 shows two examples of using guidance to generate outputs constrained to a set of options and a regex.
 
-![](./figures/03/32efa6ed73c665dc9a5d3b253a75b059ca2bc7845eda4de275407ce87a75d9bd.jpg)  
+![](../figures/03/32efa6ed73c665dc9a5d3b253a75b059ca2bc7845eda4de275407ce87a75d9bd.jpg)  
 Figure 2-20. Using guidance to generate constrained outputs.
 
 You can guide a model to generate structured outputs at different layers of the AI stack: prompting, post-processing, test time compute, constrained sampling, and finetuning. The first three are more like bandages. They work best if the model is already pretty good at generating structured outputs and just needs a little nudge. For intensive treatment, you need constrained sampling and finetuning.
@@ -816,7 +816,7 @@ Constraint sampling is a technique for guiding the generation of text toward cer
 
 At a high level, to generate a token, the model samples among values that meet the constraints. Recall that to generate a token, your model first outputs a logit vector, each logit corresponding to one possible token. Constrained sampling filters this logit vector to keep only the tokens that meet the constraints. It then samples from these valid tokens. This process is shown in Figure 2-21
 
-![](./figures/03/40a533155930cd8807883a42a8ce83e09c00f385c7a12d1ab8deab7efd68de2b.jpg)  
+![](../figures/03/40a533155930cd8807883a42a8ce83e09c00f385c7a12d1ab8deab7efd68de2b.jpg)  
 Figure 2-21. Filter out logits that don’t meet the constraints in order to sample only among valid outputs.
 
 In the example in Figure 2-21, the constraint is straightforward to filter for. However, most cases aren’t that straightforward. You need to have a grammar that specifies what is and isn’t allowed at each step. For example, { unless it’s part of a string, as in {"key": "{{string}}"}
@@ -831,7 +831,7 @@ Finetuning a model on examples following your desirable format is the most effec
 
 For certain tasks, you can guarantee the output format by modifying the model’s architecture before finetuning. For example, for classification, you can append a classifier head to the foundation model’s architecture to make sure that the model outputs only one of the pre-specified classes. The architecture looks like Figure 2-22. This approach is also called feature-<sup>35</sup> based transfer and is discussed more with other transfer learning techniques in Chapter 7.
 
-![](./figures/03/f882437f247b6012bea688f9d2acd306c2ed6c817b05eca269a9b6fe071802f7.jpg)  
+![](../figures/03/f882437f247b6012bea688f9d2acd306c2ed6c817b05eca269a9b6fe071802f7.jpg)  
 Figure 2-22. Adding a classifier head to your base model to turn it into a classifier. In this example, the classifier works with three classes.
 
 During finetuning, you can retrain the whole model end-to-end or part of the model, such as this classifier head. End-to-end training requires more resources, but promises better performance.
@@ -860,7 +860,7 @@ Model inconsistency manifests in two scenarios:
 
 Figure 2-23 shows an example of me trying to use ChatGPT to score essays. The same prompt gave me two different scores when I ran it twice: 3/5 and 5/5.
 
-![](./figures/03/2110dc853fa2fd8f983479c7f8b5eeb02102524e6c8d0fa4958704393453adfa.jpg)  
+![](../figures/03/2110dc853fa2fd8f983479c7f8b5eeb02102524e6c8d0fa4958704393453adfa.jpg)  
 Figure 2-23. The same input can produce different outputs in the same model.
 
 Inconsistency can create a jarring user experience. In human-to-human communication, we expect a certain level of consistency. Imagine a person giving you a different name every time you see them. Similarly, users expect a certain level of consistency when communicating with AI.
@@ -890,12 +890,12 @@ Imagine that you give the model the prompt: “Who’s Chip Huyen?” and the fi
 Figure 2-24 shows an example of self-delusion by the model LLaVA-v1.5- 7B. I asked the model to identify ingredients listed on the product’s label in the image, which is a bottle of shampoo. In its response, the model convinces itself that the product in the image is a bottle of milk, then continues to include milk in the list of ingredients extracted from the product’s label.
 
 PROMPT Read the exact ingredients used in this product from the label provided  
-![](./figures/03/d329f674671f3b79962af3eb4d52d78395db68b83c86ac02ae90d54b2e480652.jpg)  
+![](../figures/03/d329f674671f3b79962af3eb4d52d78395db68b83c86ac02ae90d54b2e480652.jpg)  
 Figure 2-24. An example of self-delusion by LLaVA-v1.5-7B.
 
 Zhang et al. (2023) call this phenomenon snowballing hallucinations. After making an incorrect assumption, a model can continue hallucinating to justify the initial wrong assumption. Interestingly, the authors show that initial wrong assumptions can cause the model to make mistakes on questions it would otherwise be able to answer correctly, as shown in Figure 2-25.
 
-![](./figures/03/72ed2c6a46337151917b63a92c78d05120ae7aab6da6f8b132d2e7886231ce07.jpg)  
+![](../figures/03/72ed2c6a46337151917b63a92c78d05120ae7aab6da6f8b132d2e7886231ce07.jpg)  
 Figure 2-25. An initial incorrect assumption can cause the model to claim that 9677 is divisible by 13, even if it knows this isn’t true.
 
 The DeepMind paper showed that hallucinations can be mitigated by two techniques. The first technique comes from reinforcement learning, in which the model is made to differentiate between user-provided prompts (called observations about the world in reinforcement learning) and tokens generated by the model (called the model’s actions). The second technique leans on supervised learning, in which factual and counterfactual signals are included in the training data.

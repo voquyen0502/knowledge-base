@@ -48,7 +48,7 @@ The process of breaking the original text into tokens is called tokenization. Fo
 
 The set of all tokens a model can work with is the model’s vocabulary. You can use a small number of tokens to construct a large number of distinct words, similar to how you can use a few letters in the alphabet to construct many words. The Mixtral 8x7B model has a vocabulary size of 32,000. GPT-4’s vocabulary size is 100,256. The tokenization method and vocabulary size are decided by model developers.
 
-![](./figures/02/7b987328d547adbf1077e9a48c47aec3e9f369d2957fda2163878721a0c5b442.jpg)  
+![](../figures/02/7b987328d547adbf1077e9a48c47aec3e9f369d2957fda2163878721a0c5b442.jpg)  
 There are two main types of language models: masked language models and autoregressive language models. They differ based on what information
 
 they can use to predict a token:
@@ -66,7 +66,7 @@ An autoregressive language model is trained to predict the next token in a seque
 generation, and for this reason, they are much more popular than 4 masked language models.
 
 Figure 1-2 shows these two types of language models.  
-![](./figures/02/1ff83e1e69477ca16ff395728dc9390693d4390208cbc188f97396ccf15cb67a.jpg)  
+![](../figures/02/1ff83e1e69477ca16ff395728dc9390693d4390208cbc188f97396ccf15cb67a.jpg)  
 Figure 1-2. Autoregressive language model and masked language model.
 
 The outputs of language models are open-ended. A language model can use its fixed, finite vocabulary to construct infinite possible outputs. A model that can generate open-ended outputs is called generative, hence the term generative AI.
@@ -141,7 +141,7 @@ Foundation models mark a breakthrough from the traditional structure of AI resea
 
 A model that can work with more than one data modality is also called a multimodal model. A generative multimodal model is also called a large multimodal model (LMM). If a language model generates the next token conditioned on text-only tokens, a multimodal model generates the next token conditioned on both text and image tokens, or whichever modalities that the model supports, as shown in Figure 1-3.
 
-![](./figures/02/89b981db4909c318194b9b877c4f9a5aec38f5f84b37a0ef9e76c7a05f6b7394.jpg)  
+![](../figures/02/89b981db4909c318194b9b877c4f9a5aec38f5f84b37a0ef9e76c7a05f6b7394.jpg)  
 Figure 1-3. A multimodal model can generate the next token using information from both text and visual tokens.
 
 Just like language models, multimodal models need data to scale up. Selfsupervision works for multimodal models too. For example, OpenAI used a variant of self-supervision called natural language supervision to train their language-image model CLIP (OpenAI, 2021). Instead of manually generating labels for each image, they found (image, text) pairs that cooccurred on the internet. They were able to generate a dataset of 400 million (image, text) pairs, which was 400 times larger than ImageNet, without manual labeling cost. This dataset enabled CLIP to become the first model that could generalize to multiple image classification tasks without requiring additional training.
@@ -160,7 +160,7 @@ Figure 1-4 shows the tasks used by the Super-NaturalInstructions benchmark to ev
 
 Imagine you’re working with a retailer to build an application to generate product descriptions for their website. An out-of-the-box model might be able to generate accurate descriptions but might fail to capture the brand’s voice or highlight the brand’s messaging. The generated descriptions might even be full of marketing speech and cliches.
 
-![](./figures/02/b8081be2d3b73eed42b09e638ccd6c361804e781341db64c8c5c660631bec097.jpg)  
+![](../figures/02/b8081be2d3b73eed42b09e638ccd6c361804e781341db64c8c5c660631bec097.jpg)  
 Figure 1-4. The range of tasks in the Super-NaturalInstructions benchmark (Wang et al., 2022).
 
 There are multiple techniques you can use to get the model to generate what you want. For example, you can craft detailed instructions with examples of the desirable product descriptions. This approach is prompt engineering. You can connect the model to a database of customer reviews that the model can leverage to generate better descriptions. Using a database to
@@ -191,7 +191,7 @@ The success of ChatGPT prompted a sharp increase in investments in AI, both from
 
 Goldman Sachs Research estimated that AI investment could 9 approach \$100 billion in the US and \$200 billion globally by 2025. AI is often mentioned as a competitive advantage. FactSet found that one in three S&P 500 companies mentioned AI in their earnings calls for the second quarter of 2023, three times more than did so the year earlier. Figure 1-5 shows the number of S&P 500 companies that mentioned AI in their earning calls from 2018 to 2023.
 
-![](./figures/02/92c0bbb0505f7b39789c5def8bb6651c374a722368d465a0bf21e214b575d3ad.jpg)  
+![](../figures/02/92c0bbb0505f7b39789c5def8bb6651c374a722368d465a0bf21e214b575d3ad.jpg)  
 Figure 1-5. The number of S&P 500 companies that mention AI in their earnings calls reached a record high in 2023. Data from FactSet.
 
 According to WallStreetZen, companies that mentioned AI in their earning calls saw their stock price increase more than those that didn’t: an average of a 4.6% increase compared to 2.4%. It’s unclear whether it’s causation (AI makes these companies more successful) or correlation (companies are successful because they are quick to adapt to new technologies).
@@ -210,7 +210,7 @@ The world is quick to embrace this opportunity. AI engineering has rapidly emerg
 
 A LinkedIn survey from August 2023 shows that the number of professionals adding terms like “Generative AI,” “ChatGPT,” “Prompt Engineering,” and “Prompt Crafting” to their profile increased on average 75% each month. ComputerWorld declared that “teaching AI to behave is the fastest-growing career skill”.
 
-![](./figures/02/7b04021c134c1fe952abb2ab3522525b278589ac194b543ea7441a1f20e0382d.jpg)  
+![](../figures/02/7b04021c134c1fe952abb2ab3522525b278589ac194b543ea7441a1f20e0382d.jpg)  
 Figure 1-6. Open source AI engineering tools are growing faster than any other software engineering tools, according to their GitHub star counts.
 
 ### WHY THE TERM “AI ENGINEERING?”
@@ -255,12 +255,12 @@ Figure 1-7 shows the distribution of these use cases among the 205 open source a
 
 ### Percentage of application category (n = 205)
 
-![](./figures/02/839cb892a29864297666df925799ae65e2318154939a91762b8f7f4d3ce8045a.jpg)  
+![](../figures/02/839cb892a29864297666df925799ae65e2318154939a91762b8f7f4d3ce8045a.jpg)  
 Figure 1-7. Distribution of use cases in the 205 open source repositories on GitHub.
 
 The enterprise world generally prefers applications with lower risks. For example, a 2024 a16z Growth report showed that companies are faster to deploy internal-facing applications (internal knowledge management) than external-facing applications (customer support chatbots), as shown in Figure 1-8. Internal applications help companies develop their AI engineering expertise while minimizing the risks associated with data privacy, compliance, and potential catastrophic failures. Similarly, while foundation models are open-ended and can be used for any task, many applications built on top of them are still close-ended, such as classification. Classification tasks are easier to evaluate, which makes their risks easier to estimate.
 
-![](./figures/02/4feb17d4d57738d213000ef8d0228b5e87d7d573f6a58b2ec66b7960840fe4c4.jpg)  
+![](../figures/02/4feb17d4d57738d213000ef8d0228b5e87d7d573f6a58b2ec66b7960840fe4c4.jpg)  
 Figure 1-8. Companies are more willing to deploy internal-facing applications
 
 Even after seeing hundreds of AI applications, I still find new applications that surprise me every week. In the early days of the internet, few people foresaw that the dominating use case on the internet one day would be social media. As we learn to make the most out of AI, the use case that will eventually dominate might surprise us. With luck, the surprise will be a good one.
@@ -296,7 +296,7 @@ At the other end are many software engineers who are convinced that they will ne
 Software engineering consists of many tasks. AI is better at some than others. McKinsey researchers found that AI can help developers be twice as productive for documentation, and 25–50% more productive for code generation and code refactoring. Minimal productivity improvement was observed for highly complex tasks, as shown in Figure 1-9. In my conversations with developers of AI coding tools, many told me that they’ve noticed that AI is much better at frontend development than backend development.
 
 Average time reduction in task completion time using generative Al  
-![](./figures/02/719e8e16672fb24542d180262e63435da9329f9e59cb1c7de2b4656982120f30.jpg)  
+![](../figures/02/719e8e16672fb24542d180262e63435da9329f9e59cb1c7de2b4656982120f30.jpg)  
 Figure 1-9. AI can help developers be significantly more productive, especially for simple tasks, but this applies less for highly complex tasks. Data by McKinsey.
 
 Regardless of whether AI will replace software engineers, AI can certainly make them more productive. This means that companies can now accomplish more with fewer engineers. AI can also disrupt the outsourcing industry, as outsourced tasks tend to be simpler ones outside of a company’s core business.
@@ -337,7 +337,7 @@ read the materials out loud. Students who love animals can use AI to adapt visua
 
 AI is especially helpful for language learning, as you can ask AI to roleplay different practice scenarios. Pajak and Bicknell (Duolingo, 2022) found that out of four stages of course creation, lesson personalization is the stage that can benefit the most from AI, as shown in Figure 1-10.
 
-![](./figures/02/5b104df232879775a69087142fd102b7dbdc0461ca08aea3697ae51644fb42ef.jpg)  
+![](../figures/02/5b104df232879775a69087142fd102b7dbdc0461ca08aea3697ae51644fb42ef.jpg)  
 Figure 1-10. AI can be used throughout all four stages of course creation at Duolingo, but it’s the most helpful in the personalization stage. Image from Pajak and Bicknell (Duolingo, 2022).
 
 AI can generate quizzes, both multiple-choice and open-ended, and evaluate the answers. AI can become a debate partner as it’s much better at presenting different views on the same topic than the average human. For example, Khan Academy offers AI-powered teaching assistants to students and course assistants to teachers. An innovative teaching method I’ve seen is that teachers assign AI-generated essays for students to find and correct mistakes.
@@ -514,7 +514,7 @@ Many changes are good. For example, the limitations of many models are being add
 
 ### MMLU Performance vs. Cost Over Time (2022-2024)
 
-![](./figures/02/8c797f44dc1926e6264fde35fd23a7ebcfb0bc0336fa094415db9830228c0074.jpg)  
+![](../figures/02/8c797f44dc1926e6264fde35fd23a7ebcfb0bc0336fa094415db9830228c0074.jpg)  
 Figure 1-11. The cost of AI reasoning rapidly drops over time. Image from Katrina Nguyen (2024).
 
 However, even these good changes can cause friction in your workflows. You’ll have to constantly be on your guard and run a cost-benefit analysis of each technology investment. The best option today might turn into the worst option tomorrow. You may decide to build a model in-house because it seems cheaper than paying for model providers, only to find out after three months that model providers have dropped their prices in half, making in-house the expensive option. You might invest in a third-party solution and tailor your infrastructure around it, only for the provider to go out of business after failing to secure funding.
@@ -533,7 +533,7 @@ AI engineering’s rapid growth also induced an incredible amount of hype and FO
 
 To understand AI engineering, it’s important to recognize that AI engineering evolved out of ML engineering. When a company starts experimenting with foundation models, it’s natural that its existing ML team should lead the effort. Some companies treat AI engineering the same as ML engineering, as shown in Figure 1-12.
 
-![](./figures/02/e29fdc417d4fcf0316e4a494c8e736a343901a3494c576bef4078b85d95ceee3.jpg)  
+![](../figures/02/e29fdc417d4fcf0316e4a494c8e736a343901a3494c576bef4078b85d95ceee3.jpg)  
 Figure 1-12. Many companies put AI engineering and ML engineering under the same umbrella, as shown in the job headlines on LinkedIn from December 17, 2023.
 
 Some companies have separate job descriptions for AI engineering, as shown in Figure 1-13.
@@ -542,7 +542,7 @@ Regardless of where organizations position AI engineers and ML engineers, their 
 
 To best understand AI engineering and how it differs from traditional ML engineering, the following section breaks down different layers of the AI application building process and looks at the role each layer plays in AI engineering and ML engineering.
 
-![](./figures/02/9efea0354432771bb2eed3a1a6f07b5762578a4a2ae24b05d61ac0d6c137be17.jpg)  
+![](../figures/02/9efea0354432771bb2eed3a1a6f07b5762578a4a2ae24b05d61ac0d6c137be17.jpg)  
 Figure 1-13. Some companies have separate job descriptions for AI engineering, as shown in the job headlines on LinkedIn from December 17, 2023.
 
 ### Three Layers of the AI Stack
@@ -565,13 +565,13 @@ At the bottom is the stack is infrastructure, which includes tooling for model s
 
 These three layers and examples of responsibilities for each layer are shown in Figure 1-14.
 
-![](./figures/02/110e086ac05b407143a0e209b01d107fc66ac53d76cc87e821b4dff1b7bdc82b.jpg)  
+![](../figures/02/110e086ac05b407143a0e209b01d107fc66ac53d76cc87e821b4dff1b7bdc82b.jpg)  
 Figure 1-14. Three layers of the AI engineering stack.
 
 To get a sense of how the landscape has evolved with foundation models, in March 2024, I searched GitHub for all AI-related repositories with at least 500 stars. Given the prevalence of GitHub, I believe this data is a good proxy for understanding the ecosystem. In my analysis, I also included repositories for applications and models, which are the products of the application development and model development layers, respectively. I found a total of 920 repositories. Figure 1-15 shows the cumulative number of repositories in each category month-over-month.
 
 Cumulative count of repos by category over time  
-![](./figures/02/de2cf0d5e3c11073be88b56de7975d518989b91fcb292a6ed9b6ee69f92cd876.jpg)  
+![](../figures/02/de2cf0d5e3c11073be88b56de7975d518989b91fcb292a6ed9b6ee69f92cd876.jpg)  
 Figure 1-15. Cumulative count of repositories by category over time.
 
 The data shows a big jump in the number of AI toolings in 2023, after the introduction of Stable Diffusion and ChatGPT. In 2023, the categories that saw the highest increases were applications and application development. The infrastructure layer saw some growth, but it was much less than the growth seen in other layers. This is expected. Even though models and applications have changed, the core infrastructural needs—resource management, serving, monitoring, etc.—remain the same.

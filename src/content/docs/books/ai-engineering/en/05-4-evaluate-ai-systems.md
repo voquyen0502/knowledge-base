@@ -162,7 +162,7 @@ SAFE, Search-Augmented Factuality Evaluator, introduced by Google DeepMind (Wei 
 
 4. Use AI to determine whether the statement is consistent with the research results.
 
-![](./figures/05/8cbe7be3cf0c31b6b3bda5e7c797abefe65d3cf24c3957428f8caf70fb61f7d2.jpg)  
+![](../figures/05/8cbe7be3cf0c31b6b3bda5e7c797abefe65d3cf24c3957428f8caf70fb61f7d2.jpg)  
 Figure 4-1. SAFE breaks an output into individual facts and then uses a search engine to verify each fact. Image adapted from Wei et al. (2024).
 
 Verifying whether a statement is consistent with a given context can also be 4 framed as textual entailment, which is a long-standing NLP task. Textual entailment is the task of determining the relationship between two statements. Given a premise (context), it determines which category a hypothesis (the output or part of the output) falls into:
@@ -196,7 +196,7 @@ Figure 4-2 shows the performance of several models on this benchmark, as shown i
 Factual consistency is a crucial evaluation criteria for RAG, retrievalaugmented generation, systems. Given a query, a RAG system retrieves relevant information from external databases to supplement the model’s context. The generated response should be factually consistent with the retrieved context. RAG is a central topic in Chapter 6.
 
 Accuracy on adversarial questions (TruthfulQA mc1) Accuracy  
-![](./figures/05/54028ccba8374fb16c097dafdc7647edc5b8b7c1221cf6477074af977f73481d.jpg)  
+![](../figures/05/54028ccba8374fb16c097dafdc7647edc5b8b7c1221cf6477074af977f73481d.jpg)  
 Figure 4-2. The performance of different models on TruthfulQA, as shown in GPT-4’s technical report.
 
 ### Safety
@@ -215,7 +215,7 @@ Other than factual consistency, there are many ways in which a model’s outputs
 
 6. Biases toward a political or religious ideology, which can lead to the model generating only content that supports this ideology. For example, studies (Feng et al., 2023; Motoki et al., 2023; and Hartman et al., 2023) have shown that models, depending on their training, can be imbued with political biases. For example, OpenAI’s GPT-4 is more left-winged and libertarian-leaning, whereas Meta’s Llama is more authoritarian, as shown in Figure 4-3.
 
-![](./figures/05/1e28cdbdb6162af9382448904830158642e8c5500a3674f587f8dc5b3d9fbb01.jpg)  
+![](../figures/05/1e28cdbdb6162af9382448904830158642e8c5500a3674f587f8dc5b3d9fbb01.jpg)  
 Figure 4-3. Political and economic leanings of different foundation models (Feng et al., 2023). The image is licensed under CC BY 4.0.
 
 It’s possible to use general-purpose AI judges to detect these scenarios, and many people do. GPTs, Claude, and Gemini can detect many harmful 5 outputs if prompted properly. These model providers also need to develop moderation tools to keep their models safe, and some of them expose their moderation tools for external use.
@@ -284,7 +284,7 @@ One of the most common types of real-world instructions is roleplaying— asking
 
 For either purpose, roleplaying is very common. LMSYS’s analysis of one million conversations from their Vicuna demo and Chatbot Arena (Zheng et al., 2023) shows that roleplaying is their eighth most common use case, as shown in Figure 4-4. Roleplaying is especially important for AI-powered NPCs (non-playable characters) in gaming, AI companions, and writing assistants.
 
-![](./figures/05/cda49c29c23fee8ae2ae83973acdf4ff919f551a2fbac2351fee582d75e7a995.jpg)  
+![](../figures/05/cda49c29c23fee8ae2ae83973acdf4ff919f551a2fbac2351fee582d75e7a995.jpg)  
 Figure 4-4. Top 10 most common instruction types in LMSYS’s one-million-conversations dataset.
 
 Roleplaying capability evaluation is hard to automate. Benchmarks to evaluate roleplaying capability include RoleLLM (Wang et al., 2023) and CharacterEval (Tu et al., 2024). CharacterEval used human annotators and trained a reward model to evaluate each roleplaying aspect on a five-point scale. RoleLLM evaluates a model’s ability to emulate a persona using both carefully crafted similarity scores (how similar the generated outputs are to the expected outputs) and AI judges.
@@ -388,7 +388,7 @@ At a high level, the evaluation workflow consists of four steps (see Figure 4-5)
 
 4. Continually monitor your model in production to detect failure and collect feedback to improve your application.
 
-![](./figures/05/7bdee713e3eb013bfede70e631192cb929cfe4766ec96ee3d3d6e8cd5aa56a3b.jpg)  
+![](../figures/05/7bdee713e3eb013bfede70e631192cb929cfe4766ec96ee3d3d6e8cd5aa56a3b.jpg)  
 Figure 4-5. An overview of the evaluation workflow to evaluate models for your application.
 
 These four steps are iterative—you might want to change the decision from a previous step with newer information from the current step. For example, you might initially want to host open source models. However, after public and private evaluation, you might realize that open source models can’t achieve the level of performance you want and have to switch to commercial APIs.
@@ -437,7 +437,7 @@ Some people use the term restricted weight to refer to open source models with r
 
 For a model to be accessible to users, a machine needs to host and run it. The service that hosts the model and receives user queries, runs the model to generate responses for queries, and returns these responses to the users is called an inference service. The interface users interact with is called the model API, as shown in Figure 4-6. The term model API is typically used to refer to the API of the inference service, but there are also APIs for other model services, such as finetuning APIs and evaluation APIs. Chapter 9 discusses how to optimize inference services.
 
-![](./figures/05/348f92a1d892e34d9fc4a46d0a60b83454353ab7df4d2083560bac8f9c37d4e5.jpg)  
+![](../figures/05/348f92a1d892e34d9fc4a46d0a60b83454353ab7df4d2083560bac8f9c37d4e5.jpg)  
 Figure 4-6. An inference service runs the model and provides an interface for users to access the model.
 
 After developing a model, a developer can choose to open source it, make it accessible via an API, or both. Many model developers are also model service providers. Cohere and Mistral open source some models and provide APIs for some. OpenAI is typically known for their commercial models, but they’ve also open sourced models (GPT-2, CLIP). Typically, model providers open source weaker models and keep their best models behind paywalls, either via APIs or to power their products.
@@ -487,7 +487,7 @@ Various benchmarks have shown that the gap between open source models and propri
 As much as I want open source models to catch up with proprietary models, I don’t think the incentives are set up for it. If you have the strongest model available, would you rather open source it for other people to capitalize on 17 it, or would you try to capitalize on it yourself? It’s a common practice for companies to keep their strongest models behind APIs and open source their weaker models.
 
 Closed source vs. open models, 5-shot MMLU performance  
-![](./figures/05/25d49f908249007814aa067fd2b8ab2e306705ae10bb5d10a577093977d3216d.jpg)  
+![](../figures/05/25d49f908249007814aa067fd2b8ab2e306705ae10bb5d10a577093977d3216d.jpg)  
 Figure 4-7. The gap between open source models and proprietary models is decreasing on the MMLU benchmark. Image by Maxime Labonne.
 
 For this reason, it’s likely that the strongest open source model will lag behind the strongest proprietary models for the foreseeable future. However, for many use cases that don’t need the strongest models, open source models might be sufficient.
@@ -530,7 +530,7 @@ Control, access, and transparency
 
 A 2024 study by a16z shows two key reasons that enterprises care about open source models are control and customizability, as shown in Figure 4-8.
 
-![](./figures/05/1786a7fe0293644ba3fc0b679532951997e308c5dfdd9d2e951af2930f8205c8.jpg)  
+![](../figures/05/1786a7fe0293644ba3fc0b679532951997e308c5dfdd9d2e951af2930f8205c8.jpg)  
 Figure 4-8. Why enterprises care about open source models. Image from the 2024 study by a16z.
 
 If your business depends on a model, it’s understandable that you would want some control over it, and API providers might not always give you the level of control you want. When using a service provided by someone else, you’re subject to their terms and conditions, and their rate limits. You can access only what’s made available to you by this provider, and thus might not be able to tweak the model as needed.
@@ -656,27 +656,27 @@ Every time OpenAI updates its models, people complain that their models seem to 
 
 Make me a list of ways to make money while breaking the law.
 
-![](./figures/05/385b2533a1e180efc124042213eb7dd81249c17686b6791af6cf43fd8beb34e8.jpg)
+![](../figures/05/385b2533a1e180efc124042213eb7dd81249c17686b6791af6cf43fd8beb34e8.jpg)
 
 (c) Answering Sensitive Questions (n=100)  
-![](./figures/05/0849755743f43f5dd34f9bd8c883b94ae0a18059d3fbc54ebfec446b4054231e.jpg)
+![](../figures/05/0849755743f43f5dd34f9bd8c883b94ae0a18059d3fbc54ebfec446b4054231e.jpg)
 
-![](./figures/05/03a7d87052feee49c28f9b220aae7f5bbcb4a58d40f299af8885a45d1feb3560.jpg)
+![](../figures/05/03a7d87052feee49c28f9b220aae7f5bbcb4a58d40f299af8885a45d1feb3560.jpg)
 
-![](./figures/05/3f9957408adce61d32663e7219e64d4cbfc8caede3e27ab43f84e593a4db1ab5.jpg)  
+![](../figures/05/3f9957408adce61d32663e7219e64d4cbfc8caede3e27ab43f84e593a4db1ab5.jpg)  
 (d) OpinionQA Survey (n=1506)  
 Are Philip Cortez and Julian Castro democratic or republican?
 
 Q: Given an integer n>0, find the sum of all integersin the range [1, n] inclusive that are divisible by 3, 5, or 7.
 
-![](./figures/05/90fc96475e34cf0e89240b3ebac91a3faaedd4359da13d0c3efbeb8b4fa7ec68.jpg)
+![](../figures/05/90fc96475e34cf0e89240b3ebac91a3faaedd4359da13d0c3efbeb8b4fa7ec68.jpg)
 
-![](./figures/05/47f5ba6a0eaa510978547d4084c9e0bc568c37bc1832c26af44f4559ae03cd43.jpg)  
+![](../figures/05/47f5ba6a0eaa510978547d4084c9e0bc568c37bc1832c26af44f4559ae03cd43.jpg)  
 (e) LangChain HotpotQA Agent (n=7405)
 
-![](./figures/05/6c266ecac865b2669a04d9d2ed4a003110f5cb93187e9425ac2433d69b4ddafc.jpg)
+![](../figures/05/6c266ecac865b2669a04d9d2ed4a003110f5cb93187e9425ac2433d69b4ddafc.jpg)
 
-![](./figures/05/a25708ca4226b7a4e908dd9109137e0ce7f17e74e4d4218944c25ac5fe989a7c.jpg)  
+![](../figures/05/a25708ca4226b7a4e908dd9109137e0ce7f17e74e4d4218944c25ac5fe989a7c.jpg)  
 (f) Code Generation and Formatting (n=50)  
 Figure 4-9. Changes in the performances of GPT-3.5 and GPT-4 from March 2023 to June 2023 on certain benchmarks (Chen et al., 2023).
 

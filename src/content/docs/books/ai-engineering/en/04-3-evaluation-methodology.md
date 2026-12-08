@@ -42,7 +42,7 @@ Last but not least, the scope of evaluation has expanded for general-purpose mod
 
 The good news is that the new challenges of evaluation have prompted many new methods and benchmarks. Figure 3-1 shows that the number of published papers on LLM evaluation grew exponentially every month in the first half of 2023, from 2 papers a month to almost 35 papers a month.
 
-![](./figures/04/45dcbda978c96e7b3044bc306424f04e21d7aa5c8b9c68eeab6a4c6adc8181b3.jpg)  
+![](../figures/04/45dcbda978c96e7b3044bc306424f04e21d7aa5c8b9c68eeab6a4c6adc8181b3.jpg)  
 Figure 3-1. The trend of LLMs evaluation papers over time. Image from Chang et al. (2023).
 
 In my own analysis of the top 1,000 AI-related repositories on GitHub, as ranked by the number of stars, I found over 50 repositories dedicated to 5 evaluation (as of May 2024). When plotting the number of evaluation repositories by their creation date, the growth curve looks exponential, as shown in Figure 3-2.
@@ -52,14 +52,14 @@ The bad news is that despite the increased interest in evaluation, it lags behin
 Balduzzi et al. from DeepMind noted in their paper that “developing evaluations has received little systematic attention compared to developing algorithms.” According to the paper, experiment results are almost exclusively used to improve algorithms and are rarely used to improve evaluation. Recognizing the lack of investments in evaluation, Anthropic called on policymakers to increase government funding and grants both for developing new evaluation methodologies and analyzing the robustness of existing evaluations.
 
 Cumulative number of evaluation repositories month over month  
-![](./figures/04/3df74976f93612383b01f1cbc78427a9d46d034f5f536b8883591c3854ad2d24.jpg)  
+![](../figures/04/3df74976f93612383b01f1cbc78427a9d46d034f5f536b8883591c3854ad2d24.jpg)  
 Figure 3-2. Number of open source evaluation repositories among the 1,000 most popular AI repositories on GitHub.
 
 To further demonstrate how the investment in evaluation lags behind other areas in the AI space, the number of tools for evaluation is small compared to the number of tools for modeling and training and AI orchestration, as shown in Figure 3-3.
 
 Inadequate investment leads to inadequate infrastructure, making it hard for people to carry out systematic evaluations. When asked how they are evaluating their AI applications, many people told me that they just eyeballed the results. Many have a small set of go-to prompts that they use to evaluate models. The process of curating these prompts is ad hoc, usually based on the curator’s personal experience instead of based on the application’s needs. You might be able to get away with this ad hoc approach when getting a project off the ground, but it won’t be sufficient for application iteration. This book focuses on a systematic approach to evaluation.
 
-![](./figures/04/953774eca6c851196fb5024a7ae13a5a56f1d233e7519eeedc0e76d237744c02.jpg)  
+![](../figures/04/953774eca6c851196fb5024a7ae13a5a56f1d233e7519eeedc0e76d237744c02.jpg)  
 Figure 3-3. According to data sourced from my list of the 1,000 most popular AI repositories on GitHub, evaluation lags behind other aspects of AI engineering in terms of open source tools.
 
 ### Understanding Language Modeling Metrics
@@ -82,10 +82,10 @@ Entropy measures how much information, on average, a token carries. The higher t
 
 Let’s use a simple example to illustrate this. Imagine you want to create a language to describe positions within a square, as shown in Figure 3-4. If your language has only two tokens, shown as (a) in Figure 3-4, each token can tell you whether the position is upper or lower. Since there are only two tokens, one bit is sufficient to represent them. The entropy of this language is, therefore, 1.
 
-![](./figures/04/0fdc17477379ec323c7a67f21027e50a825f3782507887da90bd012efec7633f.jpg)  
+![](../figures/04/0fdc17477379ec323c7a67f21027e50a825f3782507887da90bd012efec7633f.jpg)  
 (a)
 
-![](./figures/04/84928d213bcf4c724bf126a031715aac7ad85db5039e26a16cddeb6a0d8a0444.jpg)  
+![](../figures/04/84928d213bcf4c724bf126a031715aac7ad85db5039e26a16cddeb6a0d8a0444.jpg)  
 (b)  
 Figure 3-4. Two languages describe positions within a square. Compared to the language on the left (a), the tokens on the right (b) carry more information, but they need more bits to represent them.
 
@@ -321,7 +321,7 @@ Not only that, but references can be wrong. For example, the organizers of the W
 
 Another drawback of this measurement is that higher lexical similarity scores don’t always mean better responses. For example, on HumanEval, a code generation benchmark, OpenAI found that BLEU scores for incorrect and correct solutions were similar. This indicates that optimizing for BLEU scores isn’t the same as optimizing for functional correctness (Chen et al., 2021).
 
-![](./figures/04/b7b88c94949665cd721c6d5a3853b0c83056693bbbd8fd0267fe423be4b28933.jpg)
+![](../figures/04/b7b88c94949665cd721c6d5a3853b0c83056693bbbd8fd0267fe423be4b28933.jpg)
 
 Fuyu's caption:"A nighttime view of Big Ben and the Houses of Parliament." Reference "A fast moving image of cars on a busy street with a tower clock in the background." captions: "Lit up night traffic is zooming by a clock tower." “A city building is brightly lit and a lot of vehicles are driving by. "A large clock tower and traffic moving near." "there is a large tower with a clock on it." CIDEr Score:0.4 (No reference caption mentions Big Ben or Parliament)
 
@@ -381,7 +381,7 @@ A new frontier is to create joint embeddings for data of different modalities. C
 
 Figure 3-6 visualizes CLIP’s architecture. CLIP is trained using (image, text) pairs. The text corresponding to an image can be the caption or a comment associated with this image. For each (image, text) pair, CLIP uses a text encoder to convert the text to a text embedding, and an image encoder to convert the image to an image embedding. It then projects both these embeddings into a joint embedding space. The training goal is to get the embedding of an image close to the embedding of the corresponding text in this joint space.
 
-![](./figures/04/1a5c385101fb4d848eece925fe68d51d11e6a05a7a7aa779f4367842b49bc70b.jpg)  
+![](../figures/04/1a5c385101fb4d848eece925fe68d51d11e6a05a7a7aa779f4367842b49bc70b.jpg)  
 Figure 3-6. CLIP’s architecture (Radford et al., 2021).
 
 A joint embedding space that can represent data of different modalities is a multimodal embedding space. In a text–image joint embedding space, the embedding of an image of a man fishing should be closer to the embedding of the text “a fisherman” than the embedding of the text “fashion show”. This joint embedding space allows embeddings of different modalities to be compared and combined. For example, this enables text-based image search. Given a text, it helps you find images closest to this text.
@@ -408,7 +408,7 @@ Not only can AI evaluate a response, but it can also explain its decision, which
 
 Its flexibility makes AI as a judge useful for a wide range of applications, and for some applications, it’s the only automatic evaluation option. Even when AI judgments aren’t as good as human judgments, they might still be good enough to guide an application’s development and provide sufficient confidence to get a project off the ground.
 
-![](./figures/04/35c4d898d01db6f35c1196e779ac328243b52e722870a17938046d7e6cd7e2c9.jpg)
+![](../figures/04/35c4d898d01db6f35c1196e779ac328243b52e722870a17938046d7e6cd7e2c9.jpg)
 
 evaluate the quality of the following paragraph. give it a score from 1 to 5, and explain your decision.
 
@@ -500,7 +500,7 @@ In this example, the generated answer contradicts the ground truth answer by sta
 This inconsistency would result in a low score of 1–2, and the reason for the low score would reflect the contradiction between the generated answer and the ground truth answer.
 
 Figure 3-8 shows an example of an AI judge that evaluates the quality of an answer when given the question.  
-![](./figures/04/21316672ca15a556e4954e89bfa88fe442ca65eb96bd631baacd06c700551cae.jpg)  
+![](../figures/04/21316672ca15a556e4954e89bfa88fe442ca65eb96bd631baacd06c700551cae.jpg)  
 Figure 3-8. An example of an AI judge that evaluates the quality of an answer given a question.
 
 An AI judge is not just a model—it’s a system that includes both a model and a prompt. Altering the model, the prompt, or the model’s sampling parameters results in a different judge.
@@ -603,7 +603,7 @@ A reference-based judge evaluates the generated response with respect to one or 
 
 A preference model takes in (prompt, response 1, response 2) as input and outputs which of the two responses is better (preferred by users) for the given prompt. This is perhaps one of the more exciting directions for specialized judges. Being able to predict human preference opens up many possibilities. As discussed in Chapter 2, preference data is essential for aligning AI models to human preference, and it’s challenging and expensive to obtain. Having a good human preference predictor can generally make evaluation easier and models safer to use. There have been many initiatives in building preference models, including PandaLM (Wang et al., 2023) and JudgeLM (Zhu et al., 2023). Figure 3-9 shows an example of how PandaLM works. It not only outputs which response is better but also explains its rationale.
 
-![](./figures/04/bd739199905a107c2940d3e5d73452d7e3ee35237b95766f4ef79a9d7b71b7ca.jpg)  
+![](../figures/04/bd739199905a107c2940d3e5d73452d7e3ee35237b95766f4ef79a9d7b71b7ca.jpg)  
 Figure 3-9. An example output of PandaLM, given a human prompt and two generated responses. Picture from Wang et al. (2023), modified slightly for readability. The original image is available under the Apache License 2.0.
 
 Despite its limitations, the AI as a judge approach is versatile and powerful. Using cheaper models as judges makes it even more useful. Many of my colleagues, who were initially skeptical, have started to rely on it more in production.
@@ -628,7 +628,7 @@ leaderboard that ranks models using scores computed from pairwise model comparis
 
 Many model providers use comparative evaluation to evaluate their models in production. Figure 3-10 shows an example of ChatGPT asking its users to compare two outputs side by side. These outputs could be generated by different models, or by the same model with different sampling variables.
 
-![](./figures/04/b30d6f0ae2d26065fa71bfca1f62673b07b1d94b03130c350d70a9de41dd0bb5.jpg)  
+![](../figures/04/b30d6f0ae2d26065fa71bfca1f62673b07b1d94b03130c350d70a9de41dd0bb5.jpg)  
 Figure 3-10. ChatGPT occasionally asks users to compare two outputs side by side.
 
 For each request, two or more models are selected to respond. An evaluator, which can be human or AI, picks the winner. Many developers allow for ties to avoid a winner being picked at random when drafts are equally good or bad.
