@@ -1,14 +1,21 @@
 // Pure part of the book model: content entries in, books out. No `astro:content` here, so it runs under `node --test`.
 // Books live in books/<slug>/: metadata from the `book` frontmatter of index.md, chapters from the other pages
 // (ordered like the sidebar), reading time from word count.
+// Layout (docs/adr/0001-bilingual-book-layout.md): chapters in books/<slug>/en/ and books/<slug>/vi/, one chapter
+// being the pages with the same file name (slug). Books not yet migrated keep the old flat layout
+// (books/<slug>/<chapter>), read as one version in the `book.lang` language.
 
 /** Reading speed (words per minute) by book language; Vietnamese words are single syllables. */
 const WORDS_PER_MINUTE = { vi: 200, en: 230 } as const;
 const DEFAULT_LANG = 'vi';
 
+export type Lang = keyof typeof WORDS_PER_MINUTE;
+const LANGS: Lang[] = ['en', 'vi'];
+
 /** The fields of the `book` frontmatter the model reads; the rest is passed through untouched. */
 export interface BookMetaBase {
-	lang?: keyof typeof WORDS_PER_MINUTE;
+	/** Only read for books in the old flat layout. */
+	lang?: Lang;
 	order?: number;
 }
 
@@ -19,12 +26,20 @@ export interface BookEntry<M extends BookMetaBase = BookMetaBase> {
 	data: { title: string; sidebar: { order?: number }; book?: M };
 }
 
-export interface Chapter {
-	/** Content collection id, e.g. books/release-it/ch01. */
+/** One language version of a chapter: one page. */
+export interface ChapterVersion {
+	/** Content collection id, e.g. books/release-it/en/ch01. */
 	id: string;
+	lang: Lang;
 	title: string;
 	href: string;
 	minutes: number;
+}
+
+export interface Chapter {
+	/** File name shared by the versions, e.g. ch01. */
+	slug: string;
+	versions: Partial<Record<Lang, ChapterVersion>>;
 }
 
 export interface Book<M extends BookMetaBase = BookMetaBase> {
@@ -32,10 +47,17 @@ export interface Book<M extends BookMetaBase = BookMetaBase> {
 	title: string;
 	href: string;
 	meta: Partial<M>;
-	lang: keyof typeof WORDS_PER_MINUTE;
+	/** Language the book is read in by default: `vi` when translated, else `en`. */
+	lang: Lang;
+	/** Languages of the chapter versions present. */
+	languages: Lang[];
 	chapters: Chapter[];
+	/** Reading time of the default versions. */
 	minutes: number;
 }
+
+/** The version a chapter opens in by default: `vi` if translated, else `en`. */
+export const defaultVersion = (chapter: Chapter): ChapterVersion => (chapter.versions.vi ?? chapter.versions.en)!;
 
 const countWords = (markdown: string) =>
 	markdown
@@ -53,26 +75,51 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 		.map((index): Book<M> => {
 			const slug = index.id.split('/')[1];
 			const meta: Partial<M> = index.data.book ?? {};
-			const lang = meta.lang ?? DEFAULT_LANG;
-			const chapters = entries
+			const flatLang = meta.lang ?? DEFAULT_LANG;
+			const chapters = new Map<string, Chapter & { order?: number }>();
+			entries
 				.filter((entry) => entry.id.startsWith(`books/${slug}/`))
 				.sort((a, b) => byOrder(a.data.sidebar.order, b.data.sidebar.order) || a.id.localeCompare(b.id))
-				.map((entry) => ({
-					id: entry.id,
-					title: entry.data.title,
-					href: `${base}/${entry.id}/`,
-					minutes: Math.max(1, Math.round(countWords(entry.body ?? '') / WORDS_PER_MINUTE[lang])),
-				}));
+				.forEach((entry) => {
+					const path = entry.id.slice(`books/${slug}/`.length).split('/');
+					const [lang, chapterSlug] =
+						path.length === 2 && LANGS.includes(path[0] as Lang) ? [path[0] as Lang, path[1]] : [flatLang, path.join('/')];
+					const chapter = chapters.get(chapterSlug) ?? { slug: chapterSlug, versions: {} };
+					// `en` (the Original) sets the chapter order; a `vi`-only chapter keeps its own.
+					if (lang === 'en' || chapter.order === undefined) chapter.order = entry.data.sidebar.order;
+					chapter.versions[lang] = {
+						id: entry.id,
+						lang,
+						title: entry.data.title,
+						href: `${base}/${entry.id}/`,
+						minutes: Math.max(1, Math.round(countWords(entry.body ?? '') / WORDS_PER_MINUTE[lang])),
+					};
+					chapters.set(chapterSlug, chapter);
+				});
+			const ordered = [...chapters.values()]
+				.sort((a, b) => byOrder(a.order, b.order) || a.slug.localeCompare(b.slug))
+				.map(({ slug, versions }) => ({ slug, versions }));
+			const languages = LANGS.filter((lang) => ordered.some((chapter) => chapter.versions[lang]));
 			if (!index.data.book) console.warn(`[books] ${slug}: no \`book\` metadata in index.md frontmatter`);
 			return {
 				slug,
 				title: index.data.title,
 				href: `${base}/${index.id}/`,
 				meta,
-				lang,
-				chapters,
-				minutes: chapters.reduce((sum, chapter) => sum + chapter.minutes, 0),
+				lang: languages.includes('vi') ? 'vi' : (languages[0] ?? flatLang),
+				languages,
+				chapters: ordered,
+				minutes: ordered.reduce((sum, chapter) => sum + defaultVersion(chapter).minutes, 0),
 			};
 		});
 	return books.sort((a, b) => byOrder(a.meta.order, b.meta.order) || a.title.localeCompare(b.title, 'vi'));
+}
+
+/** Old chapter URLs (/books/<book>/<chapter>/) that no longer hold a page, with the version they redirect to. */
+export function legacyRedirects(books: Book[]): { book: string; chapter: string; to: string }[] {
+	return books.flatMap((book) =>
+		book.chapters
+			.filter((chapter) => !Object.values(chapter.versions).some((v) => v.id === `books/${book.slug}/${chapter.slug}`))
+			.map((chapter) => ({ book: book.slug, chapter: chapter.slug, to: defaultVersion(chapter).href })),
+	);
 }

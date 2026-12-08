@@ -9,7 +9,7 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection, render } from 'astro:content';
 import BookCover from '../../../components/BookCover.astro';
-import { getBooks } from '../../../lib/books';
+import { defaultVersion, getBooks } from '../../../lib/books';
 
 export async function getStaticPaths() {
 	return (await getBooks()).map((book) => ({ params: { slug: book.slug }, props: { book } }));
@@ -26,7 +26,7 @@ const splitTitle = (title: string) => {
 const { book } = Astro.props;
 const entries = new Map((await getCollection('docs', (e) => e.id.startsWith(`books/${book.slug}/`))).map((e) => [e.id, e]));
 const chapters = await Promise.all(
-	book.chapters.map(async (chapter, i) => {
+	book.chapters.map(defaultVersion).map(async (chapter, i) => {
 		const entry = entries.get(chapter.id);
 		if (!entry) throw new Error(`[print] ${book.slug}: no entry for ${chapter.id}`);
 		return { ...chapter, ...splitTitle(chapter.title), anchor: `print-ch-${i + 1}`, Content: (await render(entry)).Content };

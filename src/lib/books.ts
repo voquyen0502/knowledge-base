@@ -3,7 +3,8 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBooks, type Book as ModelBook } from './book-model';
 
 export { formatDuration } from './format';
-export type { Chapter } from './book-model';
+export { defaultVersion, legacyRedirects } from './book-model';
+export type { Chapter, ChapterVersion, Lang } from './book-model';
 
 type BookMeta = NonNullable<CollectionEntry<'docs'>['data']['book']>;
 export type Book = ModelBook<BookMeta>;

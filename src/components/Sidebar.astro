@@ -19,10 +19,13 @@ const withBookTitles = (entries: Entry[]): Entry[] => {
 		.sort((a, b) => rankOf(a) - rankOf(b))
 		.map((entry) =>
 			entry.type === 'group'
-				? { ...entry, label: title.get(entry.label) ?? entry.label, entries: withBookTitles(entry.entries) }
+				? { ...entry, label: title.get(entry.label) ?? entry.label, entries: withBookTitles(withoutLanguageGroups(entry.entries)) }
 				: entry
 		);
 };
+// A book's chapters in books/<slug>/en/ (or vi/) come as a sub-group: list them directly under the book.
+const withoutLanguageGroups = (entries: Entry[]): Entry[] =>
+	entries.flatMap((e) => (e.type === 'group' && (e.label === 'en' || e.label === 'vi') ? e.entries : [e]));
 const sidebar = withBookTitles(Astro.locals.starlightRoute.sidebar);
 ---
 

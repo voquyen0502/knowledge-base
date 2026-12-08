@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildBooks, type BookEntry } from './book-model.ts';
+import { buildBooks, legacyRedirects, type BookEntry } from './book-model.ts';
 
 const page = (id: string, title: string, extra: Partial<BookEntry['data']> = {}, body = ''): BookEntry => ({
 	id,
@@ -39,7 +39,7 @@ test('chapters are ordered by sidebar.order, then by id; unordered chapters go l
 		'',
 	);
 	assert.deepEqual(
-		book.chapters.map((chapter) => [chapter.id, chapter.title, chapter.href]),
+		book.chapters.map(({ versions: { vi } }) => [vi?.id, vi?.title, vi?.href]),
 		[
 			['books/b/ch01', 'One', '/books/b/ch01/'],
 			['books/b/ch02', 'Two', '/books/b/ch02/'],
@@ -63,7 +63,7 @@ test('reading time uses the reading speed of the book language and skips code bl
 	);
 	assert.equal(en.lang, 'en');
 	assert.deepEqual(
-		en.chapters.map((chapter) => chapter.minutes),
+		en.chapters.map((chapter) => chapter.versions.en?.minutes),
 		[10, 1],
 	);
 	assert.equal(en.minutes, 11);
@@ -87,4 +87,46 @@ test('a book without `book` metadata is still listed, in Vietnamese, after order
 	assert.deepEqual(books[1].meta, {});
 	assert.equal(books[1].lang, 'vi');
 	assert.equal(books[1].minutes, 2);
+});
+
+test('a book in the en/ layout has chapters identified by slug, each with an `en` version', () => {
+	const [book] = buildBooks(
+		[
+			page('books/r', 'Release', { book: {} }),
+			page('books/r/en/ch02', 'Two', { sidebar: { order: 2 } }),
+			page('books/r/en/ch01', 'One', { sidebar: { order: 1 } }),
+		],
+		'/base',
+	);
+	assert.deepEqual(book.languages, ['en']);
+	assert.equal(book.lang, 'en');
+	assert.deepEqual(
+		book.chapters.map(({ slug, versions }) => [slug, Object.keys(versions), versions.en?.id, versions.en?.title, versions.en?.href]),
+		[
+			['ch01', ['en'], 'books/r/en/ch01', 'One', '/base/books/r/en/ch01/'],
+			['ch02', ['en'], 'books/r/en/ch02', 'Two', '/base/books/r/en/ch02/'],
+		],
+	);
+});
+
+test('a book in the old flat layout has one version per chapter, in its declared language, at its old URL', () => {
+	const [book] = buildBooks([page('books/m', 'Mom', { book: { lang: 'en' } }), page('books/m/ch01', 'One')], '');
+	assert.deepEqual(book.languages, ['en']);
+	assert.deepEqual(
+		book.chapters.map(({ slug, versions }) => [slug, Object.keys(versions), versions.en?.href]),
+		[['ch01', ['en'], '/books/m/ch01/']],
+	);
+});
+
+test('old chapter URLs of en/-layout books redirect to the chapter version; old-layout books need no redirect', () => {
+	const books = buildBooks(
+		[
+			page('books/r', 'Release', { book: { order: 1 } }),
+			page('books/r/en/ch01', 'One'),
+			page('books/m', 'Mom', { book: { lang: 'vi', order: 2 } }),
+			page('books/m/ch01', 'Một'),
+		],
+		'/base',
+	);
+	assert.deepEqual(legacyRedirects(books), [{ book: 'r', chapter: 'ch01', to: '/base/books/r/en/ch01/' }]);
 });

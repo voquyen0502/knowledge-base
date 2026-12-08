@@ -12,7 +12,7 @@ import BookCover from './BookCover.astro';
 import FootnotePopover from './FootnotePopover.astro';
 import ImageZoom from './ImageZoom.astro';
 import OfflineButton from './OfflineButton.astro';
-import { formatDuration, getBooks, LANGUAGE_LABELS } from '../lib/books';
+import { defaultVersion, formatDuration, getBooks, LANGUAGE_LABELS } from '../lib/books';
 
 const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
 const books = id === 'books' || id.startsWith('books/') ? await getBooks() : [];
@@ -20,10 +20,11 @@ const book = books.find((b) => `books/${b.slug}` === id);
 const isShelf = id === 'books';
 const pageBook = books.find((b) => id === `books/${b.slug}` || id.startsWith(`books/${b.slug}/`));
 // Not the book's print page (src/pages/books/[slug]/print.astro), which holds every chapter.
-const isChapter = pageBook?.chapters.some((c) => c.id === id) ?? false;
+const pageVersion = pageBook?.chapters.flatMap((c) => Object.values(c.versions)).find((v) => v.id === id);
+const isChapter = pageVersion !== undefined;
 const contentLang = pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined;
 const uiLang = contentLang ? 'vi' : undefined;
-const chapterMinutes = isChapter ? pageBook?.chapters.find((c) => c.id === id)?.minutes : undefined;
+const chapterMinutes = pageVersion?.minutes;
 // Chapter lists for the browser-side progress display (only the books shown on this page).
 const shownBooks = isShelf ? books : book ? [book] : [];
 const booksJson = JSON.stringify(
@@ -31,7 +32,7 @@ const booksJson = JSON.stringify(
 		slug: b.slug,
 		title: b.title,
 		href: b.href,
-		chapters: b.chapters.map((c) => [c.href, c.title, c.minutes]),
+		chapters: b.chapters.map(defaultVersion).map((c) => [c.href, c.title, c.minutes]),
 	}))
 ).replace(/</g, '\\u003c');
 const facts = (b: (typeof books)[number]) =>
@@ -66,7 +67,7 @@ const facts = (b: (typeof books)[number]) =>
 						<span class="progress-text" />
 					</div>
 					{book.chapters[0] && (
-						<a class="book-start" href={book.chapters[0].href} data-book-start={book.slug}>
+						<a class="book-start" href={defaultVersion(book.chapters[0]).href} data-book-start={book.slug}>
 							Bắt đầu đọc →
 						</a>
 					)}
@@ -88,7 +89,7 @@ const facts = (b: (typeof books)[number]) =>
 					Mục lục
 				</h2>
 				<ol class="chapter-list">
-					{book.chapters.map((chapter) => (
+					{book.chapters.map(defaultVersion).map((chapter) => (
 						<li>
 							<a class="chapter-link" href={chapter.href}>
 								<span class="chapter-title">{chapter.title}</span>

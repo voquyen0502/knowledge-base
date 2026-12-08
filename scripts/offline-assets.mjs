@@ -55,8 +55,11 @@ for (const slug of readdirSync(BOOKS)) {
 
 	const pages = new Set();
 	const assets = new Set();
-	// Every chapter page, but not print/ (the whole book again on one page).
-	const chapterDirs = readdirSync(bookDir).filter((d) => d !== 'print');
+	// Every chapter page (also in the en/ and vi/ folders), but not print/ (the whole book again on one page).
+	// Old-URL redirect pages name their target as canonical URL, so they add no page of their own.
+	const chapterDirs = readdirSync(bookDir)
+		.filter((d) => d !== 'print')
+		.flatMap((d) => (d === 'en' || d === 'vi' ? readdirSync(join(bookDir, d)).map((c) => join(d, c)) : [d]));
 	for (const file of [indexFile, ...chapterDirs.map((d) => join(bookDir, d, 'index.html')).filter(existsSync)]) {
 		const html = read(file);
 		pages.add(pagePath(html, file));
