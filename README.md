@@ -44,8 +44,9 @@ Tool tự đoán mọi thứ rồi hỏi lại. Bấm **Enter** để nhận gi�
 2. **Thông tin sách:** tên sách, slug, tác giả, năm và ngôn ngữ, lấy từ metadata của PDF, tên file và trang copyright.
 3. **Chuyển đổi:** các chương được chuyển bằng [MinerU](https://mineru.net/apiManage/docs), rồi tool
    dừng lại để bạn xem kết quả trong `~/.cache/knowledge-base/<slug>/`.
-4. **Import:** sách được đưa vào `src/content/docs/books/<slug>/`, kèm khối `book:` đã điền sẵn (bìa
-   lấy từ trang 1 của PDF, mô tả lấy từ phụ đề, vị trí cuối tủ sách).
+4. **Import:** sách được đưa vào `src/content/docs/books/<slug>/` (chương trong `en/`, xem mục
+   "Import" bên dưới), kèm khối `book:` đã điền sẵn (bìa lấy từ trang 1 của PDF, mô tả lấy từ phụ đề,
+   vị trí cuối tủ sách). Ngôn ngữ chỉ dùng cho OCR của MinerU; import không dịch.
 
 Sau đó chạy `npm run dev` để xem.
 
@@ -111,18 +112,34 @@ tự escape ký hiệu tiền tệ `$`, và công thức của nó (`$6 4 ,$`) s
 ```bash
 python import_book.py <thư-mục-nguồn> <slug> "<Tên sách>" --dry-run   # xem trước mọi thay đổi
 python import_book.py <thư-mục-nguồn> <slug> "<Tên sách>"             # ghi vào src/content/docs/books/<slug>/
-python import_book.py <thư-mục-nguồn> <slug> "<Tên sách>" --force     # import lại một sách đã có
+python import_book.py <thư-mục-nguồn> <slug> "<Tên sách>" --force     # import lại một sách đã có (giữ vi/)
+```
+
+Mỗi Book có bản gốc (`en/`) và bản dịch (`vi/`) là hai thư mục ngang hàng, dùng chung trang giới
+thiệu và ảnh (xem `docs/adr/0001-bilingual-book-layout.md`). Import chỉ tạo bản gốc, **không dịch**:
+
+```
+src/content/docs/books/<slug>/
+├── index.md          # trang giới thiệu Book (khối book:)
+├── en/               # các chương bản gốc, do import ghi
+│   ├── 01-preface.md
+│   └── 02-chapter-one.md
+├── vi/               # bản dịch (nếu có), import không ghi và --force không xoá
+├── figures/          # ảnh dùng chung cho en/ và vi/
+└── cover.jpg
 ```
 
 `slug` là tên trên URL, chỉ gồm chữ thường, số và dấu gạch, ví dụ `clean-architecture`.
 
-Script **không viết lại nội dung sách**. Chỉ có ba phép biến đổi:
+Script **không viết lại nội dung sách**. Chỉ có bốn phép biến đổi:
 
 1. H1 đầu file chuyển thành `title` trong frontmatter.
 2. `$` đứng trước chữ số (tiền tệ) chuyển thành `\$`, để không bị hiểu nhầm là công thức toán.
 3. Link sang chương khác dạng `ch01.md` chuyển thành `../ch01/`.
+4. Trong chương (nằm dưới `en/`, thấp hơn thư mục ảnh một cấp): link ảnh `./figures/x.png` chuyển
+   thành `../figures/x.png`, ảnh HTML `<img src="./x">` thành `../../x` (bản sao trong `public/books/<slug>/`).
 
-Sau khi ghi, script đảo ngược ba phép này và so với file gốc. Lệch bất kỳ byte nào thì dừng
+Trước khi ghi, script đảo ngược bốn phép này và so với file gốc. Lệch bất kỳ byte nào thì dừng
 với lỗi. Ảnh bị thiếu cũng làm script dừng trước khi ghi, kể cả khi chạy `--dry-run`.
 
 ### 3. Điền thông tin sách
@@ -134,7 +151,6 @@ Thêm khối `book:` vào frontmatter của `src/content/docs/books/<slug>/index
 book:
   author: "Robert C. Martin"
   year: 2017
-  lang: en                  # vi | en: thời gian đọc ước tính, ngắt chữ
   cover: ./cover.jpg        # không có thì tự tạo bìa chữ
   description: "Một câu giới thiệu hiện trên tủ sách"
   topics: ["Architecture", "Design"]
@@ -193,7 +209,7 @@ Chỉ dùng script này khi đang ở nhánh `main`.
 
 ```
 src/
-├── content/docs/books/<slug>/   # nội dung sách (index.md + các chương)
+├── content/docs/books/<slug>/   # nội dung sách (index.md, en/ và vi/ chứa các chương, ảnh dùng chung)
 ├── content.config.ts            # schema frontmatter `book:`
 ├── components/                  # các component thay thế của Starlight: Head, Sidebar, Search,
 │                                #   MarkdownContent (tủ sách, trang sách, tiến độ), ReaderSettings,

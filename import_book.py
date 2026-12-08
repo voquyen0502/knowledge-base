@@ -1,4 +1,8 @@
-"""Import a book (a folder of Markdown files) into the wiki: src/content/docs/books/<slug>/.
+"""Import a book (a folder of Markdown files) into the wiki as its Original (docs/adr/0001-bilingual-book-layout.md):
+  <source>/index.md    -> src/content/docs/books/<slug>/index.md     (book page, generated if missing)
+  <source>/<page>.md   -> src/content/docs/books/<slug>/en/<page>.md (chapters)
+  <source>/figures/... -> src/content/docs/books/<slug>/figures/...  (shared by en/ and vi/)
+Import does not translate.
 
 Book text is never rewritten. The only transforms are:
   R1  first-line H1 -> frontmatter `title` as plain text (`**`, trailing `{.unnumbered}` and outer
@@ -10,9 +14,11 @@ Book text is never rewritten. The only transforms are:
       output (scripts/pdf_to_source.py), which escapes currency itself and writes math with spaces
       between tokens (`$6 4 ,$`) that R2 would mistake for currency.
   R3  links to other `*.md` pages of the book -> directory-style relative URLs (`ch01.md` -> `../ch01/`).
-Every other file/folder next to the pages (figures/, cover.*) is copied as-is. Files referenced by raw
-HTML `<img src="./...">` are also copied into public/ so their relative URL keeps working.
-After writing, every page is inverted back (undo R1-R3) and compared with its source; any difference
+  R4  chapters only (they sit one folder below the shared images): Markdown image links `![..](./x)` ->
+      `![..](../x)`, raw HTML `<img src="./x">` -> `<img src="../../x">`. Code blocks are left as is.
+Every other file/folder next to the pages (figures/, cover.*) is copied as-is to the book folder. Files
+referenced by raw HTML `<img src="./...">` are also copied to public/books/<slug>/ (served by URL).
+Before writing, every page is inverted back (undo R1-R4) and compared with its source; any difference
 aborts with exit code 1.
 
 Image links must point at files inside the source folder (e.g. `./figures/x.png`): missing ones are
@@ -23,8 +29,8 @@ Usage:
   python import_book.py <source_dir> <slug> "<Book title>"             # write the book
   python import_book.py <source_dir> <slug> "<Book title>" --force     # replace an existing book
 The book appears in the sidebar and on the shelf automatically. Describe it in the `book:` block of
-src/content/docs/books/<slug>/index.md (author, year, lang, cover, description, topics, order; see
-src/content.config.ts); --force keeps an existing `book:` block.
+src/content/docs/books/<slug>/index.md (author, year, cover, description, topics, order; see
+src/content.config.ts); --force keeps an existing `book:` block and the Translation (vi/).
 """
 
 import argparse
@@ -44,24 +50,30 @@ FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 MD_LINK_RE = re.compile(r"\]\(([^)\s#]+\.md)(#[^)\s]*)?\)")
 DIR_LINK_RE = re.compile(r"\]\(([^)\s#:]*/)(#[^)\s]*)?\)")
 RAW_IMG_RE = re.compile(r"<img\b[^>]*\bsrc=\"(\./[^\"]+)\"")
+UP_IMG_RES = (  # R4 (chapter images one folder up) and its undo
+    (re.compile(r"(!\[[^\]]*\]\(\s*<?)\./"), r"\1../", re.compile(r"(!\[[^\]]*\]\(\s*<?)\.\./"), r"\1./"),
+    (re.compile(r"(<img\b[^>]*\bsrc=\")\./"), r"\1../../", re.compile(r"(<img\b[^>]*\bsrc=\")\.\./\.\./"), r"\1./"),
+)
 MD_IMG_RE = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)")
 DOLLAR_DIGIT_ESCAPED_RE = re.compile(r"\\\$(?=\d)")
 MATH_HINT_RE = re.compile(r"[\\^_{}=]")
 
-SRC = None  # source folder, set in main(); page paths below are "books/<slug>/<file>.md"
+SRC = None  # source folder, set in main(); page paths below are source-side "books/<slug>/<file>.md"
+LANG = "en"  # import writes the Original
+
+
+def book_nav_urls(slug, names):
+    """Source-side page path -> site URL of the written page: index.md at book level, chapters in en/."""
+    return {f"books/{slug}/{n}": f"books/{slug}/" if n == "index.md" else f"books/{slug}/{LANG}/{n[:-3]}/" for n in names}
+
+
+def dest_rel(src_rel):
+    """Source-side page path -> docs-relative path it is written to."""
+    head, name = posixpath.split(src_rel)
+    return src_rel if name == "index.md" else f"{head}/{LANG}/{name}"
 
 
 # ---------------------------------------------------------- transforms ----
-
-def page_url(rel_path):
-    """docs-relative .md path -> site-relative directory URL without leading slash."""
-    stem = rel_path[: -len(".md")]
-    if stem == "index":
-        return ""
-    if stem.endswith("/index"):
-        return stem[: -len("index")]
-    return stem + "/"
-
 
 def relative_url(from_url, to_url):
     rel = posixpath.relpath(to_url or ".", from_url or ".")
@@ -144,7 +156,7 @@ def escape_currency(line):
 def rewrite_links(line, src_rel, nav_urls):
     """R3: `foo.md` links to nav pages -> directory URLs relative to the page URL."""
     src_dir = posixpath.dirname(src_rel)
-    from_url = page_url(src_rel)
+    from_url = nav_urls[src_rel]
 
     def repl(m):
         target = posixpath.normpath(posixpath.join(src_dir, m.group(1)))
@@ -153,6 +165,32 @@ def rewrite_links(line, src_rel, nav_urls):
         return f"]({relative_url(from_url, nav_urls[target])}{m.group(2) or ''})"
 
     return MD_LINK_RE.sub(repl, line)
+
+
+def _map_prose_lines(text, fn):
+    """Apply fn to every line outside fenced code blocks."""
+    out, fence = [], None
+    for line in text.split("\n"):
+        m = FENCE_RE.match(line)
+        if fence:
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
+                fence = None
+            out.append(line)
+        elif m:
+            fence = m.group(1)
+            out.append(line)
+        else:
+            out.append(fn(line))
+    return "\n".join(out)
+
+
+def images_up(body, undo=False):
+    """R4 on a chapter body (undo=True reverses it)."""
+    def fn(line):
+        for do_re, do_sub, undo_re, undo_sub in UP_IMG_RES:
+            line = undo_re.sub(undo_sub, line) if undo else do_re.sub(do_sub, line)
+        return line
+    return _map_prose_lines(body, fn)
 
 
 def transform_body(body, src_rel, nav_urls, escape=True):
@@ -182,31 +220,43 @@ def transform_body(body, src_rel, nav_urls, escape=True):
 
 
 
+def is_chapter(src_rel):
+    return posixpath.basename(src_rel) != "index.md"
+
+
 def convert(src_path, src_rel, fallback_title, order, nav_urls, escape=True):
     text = read_source(src_path)
     if text.startswith("---\n"):
         raise SystemExit(f"[import] {src_path.name}: source frontmatter is not supported")
+    return text, convert_text(text, src_rel, fallback_title, order, nav_urls, escape)
+
+
+def convert_text(text, src_rel, fallback_title, order, nav_urls, escape=True):
+    """R1-R4 on one page's source text; returns the page as written."""
     title, body = split_h1(text)
     if title is None:
         title = fallback_title
     front = f"---\ntitle: {json.dumps(title, ensure_ascii=False)}\nsidebar:\n  order: {order}\n---\n"
-    return text, front + transform_body(body, src_rel, nav_urls, escape)
+    body = transform_body(body, src_rel, nav_urls, escape)
+    return front + (images_up(body) if is_chapter(src_rel) else body)
 
 
 def invert(output, src_rel, nav_urls, unescape=True):
-    """Undo R1-R3 on an output file; returns (title, reconstructed_body_without_h1). unescape=False
+    """Undo R1-R4 on an output file; returns (title, reconstructed_body_without_h1). unescape=False
     when R2 added no escape (the source escaped its own `$`)."""
     m = re.match(r"---\ntitle: (.*)\nsidebar:\n  order: \d+\n---\n", output)
     if not m:
         raise ValueError("unexpected frontmatter")
     title = json.loads(m.group(1))
     body = output[m.end():]
+    if is_chapter(src_rel):
+        body = images_up(body, undo=True)
     if unescape:
         body = DOLLAR_DIGIT_ESCAPED_RE.sub("$", body)
 
     url_to_rel = {url: rel for rel, url in nav_urls.items()}
     src_dir = posixpath.dirname(src_rel)
-    from_url = page_url(src_rel)
+    from_url = nav_urls[src_rel]
 
     def repl(m):
         target_url = posixpath.normpath(posixpath.join(from_url or ".", m.group(1)))
@@ -220,7 +270,7 @@ def invert(output, src_rel, nav_urls, unescape=True):
 
 
 def roundtrip_ok(src, output, src_rel, nav_urls, escape=True):
-    """Undo R1-R3 on the output and compare with the source text."""
+    """Undo R1-R4 on the output and compare with the source text."""
     # A source that already escapes `$` (e.g. MinerU) is fine if R2 added nothing to it; if it also
     # has unescaped currency, the escapes R2 added cannot be told apart from the source's own.
     pre_escaped = len(DOLLAR_DIGIT_ESCAPED_RE.findall(src))
@@ -238,14 +288,13 @@ def roundtrip_ok(src, output, src_rel, nav_urls, escape=True):
 
 def copy_raw_html_assets(src_rel, text, dry_run):
     for src in RAW_IMG_RE.findall(text):
-        asset = posixpath.normpath(posixpath.join(posixpath.dirname(src_rel), src))
-        dest_rel = posixpath.normpath(posixpath.join(page_url(src_rel), src))
-        print(f"  public {asset} -> public/{dest_rel}")
+        asset = posixpath.normpath(posixpath.join(posixpath.dirname(src_rel), src))  # shared by en/ and vi/
+        print(f"  public {asset} -> public/{asset}")
         if dry_run:
             continue
-        if not dest_rel.startswith("books/"):
+        if not asset.startswith("books/"):
             raise SystemExit(f"[convert] {src_rel}: raw asset {src} would land outside public/books/")
-        dest = ROOT / "public" / dest_rel
+        dest = ROOT / "public" / asset
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(SRC / posixpath.relpath(asset, posixpath.dirname(src_rel)), dest)
 
@@ -321,7 +370,7 @@ def main():
     # index.md first (empty book index when the source has none), then pages by file name.
     pages = [(index if index.exists() else None, "index.md", args.title)]
     pages += [(p, p.name, p.stem) for p in files]
-    nav_urls = {f"books/{args.slug}/{name}": page_url(f"books/{args.slug}/{name}") for _, name, _ in pages}
+    nav_urls = book_nav_urls(args.slug, [name for _, name, _ in pages])
 
     outputs = []
     for order, (path, name, fallback) in enumerate(pages):
@@ -346,15 +395,17 @@ def main():
         src_rel, src, output, path = outputs[0]
         outputs[0] = (src_rel, src, output.replace("\n---\n", "\n" + book_block + "---\n", 1), path)
 
-    if not args.dry_run and dest_dir.exists():
-        shutil.rmtree(dest_dir)
+    if not args.dry_run and dest_dir.exists():  # --force: replace all but the Translation
+        for entry in dest_dir.iterdir():
+            if entry.name != "vi":
+                shutil.rmtree(entry) if entry.is_dir() else entry.unlink()
     for src_rel, src, output, path in outputs:
-        print(f"page  {src_rel}{'  (generated)' if path is None else ''}")
+        print(f"page  {dest_rel(src_rel)}{'  (generated)' if path is None else ''}")
         if args.dry_run:
             if path:
                 report_changes(src_rel, src, output)
         else:
-            dest = OUT / src_rel
+            dest = OUT / dest_rel(src_rel)
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_text(output, encoding="utf-8", newline="\n")
         if path:
@@ -373,7 +424,7 @@ def main():
 
     print(f"{'dry-run' if args.dry_run else 'wrote'}: {len(outputs)} pages, round-trip check OK")
     if not args.dry_run and not book_block:
-        print(f"\nNext: add a `book:` block (author, year, lang, cover, ...) to {(dest_dir / 'index.md').relative_to(ROOT)}")
+        print(f"\nNext: add a `book:` block (author, year, cover, ...) to {(dest_dir / 'index.md').relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
