@@ -13,7 +13,9 @@ import BookCover from './BookCover.astro';
 import FootnotePopover from './FootnotePopover.astro';
 import ImageZoom from './ImageZoom.astro';
 import OfflineButton from './OfflineButton.astro';
-import { defaultVersion, formatDuration, getBooks, languagesLabel } from '../lib/books';
+import { formatDuration, getBooks, languagesLabel } from '../lib/books';
+import { chapterList } from '../lib/book-model';
+import { bookLinks } from '../lib/chapter-links';
 
 const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
 const books = id === 'books' || id.startsWith('books/') ? await getBooks() : [];
@@ -26,16 +28,14 @@ const isChapter = pageVersion !== undefined;
 const contentLang = pageVersion?.lang ?? (pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined);
 const uiLang = contentLang ? 'vi' : undefined;
 const chapterMinutes = pageVersion?.minutes;
-// Chapter lists for the browser-side progress display (only the books shown on this page).
+// Chapter lists for the browser-side progress display and the chosen language (only the books shown on this page).
 const shownBooks = isShelf ? books : book ? [book] : [];
-const booksJson = JSON.stringify(
-	shownBooks.map((b) => ({
-		slug: b.slug,
-		title: b.title,
-		href: b.href,
-		chapters: b.chapters.map(defaultVersion).map((c) => [c.href, c.title, c.minutes]),
-	}))
-).replace(/</g, '\\u003c');
+const booksJson = JSON.stringify(shownBooks.map((b) => ({ ...bookLinks(b), title: b.title, href: b.href }))).replace(
+	/</g,
+	'\\u003c'
+);
+// Rendered in the default language (vi when translated, else en); the browser switches to the chosen one.
+const chapters = book ? chapterList(book, undefined) : [];
 const facts = (b: (typeof books)[number]) =>
 	[b.meta.author, b.meta.year, languagesLabel(b.languages)].filter(Boolean).join(' · ');
 ---
@@ -67,8 +67,8 @@ const facts = (b: (typeof books)[number]) =>
 						</span>
 						<span class="progress-text" />
 					</div>
-					{book.chapters[0] && (
-						<a class="book-start" href={defaultVersion(book.chapters[0]).href} data-book-start={book.slug}>
+					{chapters[0] && (
+						<a class="book-start" href={chapters[0].version.href} data-book-start={book.slug}>
 							Bắt đầu đọc →
 						</a>
 					)}
@@ -90,12 +90,17 @@ const facts = (b: (typeof books)[number]) =>
 					Mục lục
 				</h2>
 				<ol class="chapter-list">
-					{book.chapters.map(defaultVersion).map((chapter) => (
+					{chapters.map(({ version, label }, n) => (
 						<li>
-							<a class="chapter-link" href={chapter.href}>
-								<span class="chapter-title">{chapter.title}</span>
-								<span class="chapter-state" data-chapter-state={chapter.href} />
-								<span class="chapter-time">{formatDuration(chapter.minutes)}</span>
+							<a class="chapter-link" href={version.href} data-chapter={`${book.slug}/${book.chapters[n].slug}`}>
+								<span class="chapter-title" data-chapter-title>
+									{version.title}
+								</span>
+								<span class="chapter-lang" data-lang-label hidden={!label}>
+									{label}
+								</span>
+								<span class="chapter-state" data-chapter-state={version.href} />
+								<span class="chapter-time">{formatDuration(version.minutes)}</span>
 							</a>
 						</li>
 					))}
@@ -141,6 +146,8 @@ const facts = (b: (typeof books)[number]) =>
 
 <script>
 	import { formatDuration } from '../lib/format';
+	import { chapterList } from '../lib/book-model';
+	import { relinkChapters, storedLang, type BookLinks } from '../lib/chapter-links';
 	import {
 		bookProgress,
 		continueTarget,
@@ -156,11 +163,22 @@ const facts = (b: (typeof books)[number]) =>
 	/* ── Shelf and book pages: show progress ─────────────────────────────── */
 	const dataEl = document.getElementById('books-data');
 	if (dataEl) {
-		const books: BookData[] = JSON.parse(dataEl.textContent!);
+		// Chapters in the reader's chosen language, for the chapter list and for "start"/"continue".
+		const lang = storedLang();
+		const data: (BookLinks & { title: string; href: string })[] = JSON.parse(dataEl.textContent!);
+		relinkChapters(document.querySelector('.sl-markdown-content')!, data, lang);
+		const books: BookData[] = data.map((b) => ({
+			slug: b.slug,
+			title: b.title,
+			href: b.href,
+			chapters: chapterList(b, lang).map(({ version }) => [version.href, version.title, version.minutes]),
+		}));
 		const store = loadProgress();
 		const percent = (f: number) => `${Math.round(f * 100)}%`;
 
 		for (const b of books) {
+			const start = document.querySelector<HTMLAnchorElement>(`[data-book-start="${b.slug}"]`);
+			if (start && b.chapters[0]) start.href = b.chapters[0][0];
 			const progress = bookProgress(b, store);
 			if (!progress.started) continue;
 
@@ -173,7 +191,6 @@ const facts = (b: (typeof books)[number]) =>
 			});
 
 			const target = continueTarget(b, store);
-			const start = document.querySelector<HTMLAnchorElement>(`[data-book-start="${b.slug}"]`);
 			if (start && target && !progress.finished) {
 				start.href = target.href;
 				start.textContent = `Tiếp tục: ${target.title} →`;
@@ -442,6 +459,23 @@ const facts = (b: (typeof books)[number]) =>
 	.chapter-title {
 		font-size: 0.9375rem;
 		line-height: 1.45;
+	}
+
+	/* "EN"/"VI": the chapter has no version in the listed language, so it opens in the other one. */
+	.chapter-lang {
+		flex-shrink: 0;
+		margin-inline-start: -0.5rem;
+		padding: 0 0.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 3px;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--sl-color-gray-3);
+	}
+
+	.chapter-lang[hidden] {
+		display: none;
 	}
 
 	.chapter-time {
