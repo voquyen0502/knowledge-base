@@ -4,7 +4,7 @@
 import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import SidebarList from './SidebarList.astro';
 import { getBooks } from '../lib/books';
-import { chapterList } from '../lib/book-model';
+import { chapterList, findVersion, isLang } from '../lib/book-model';
 import { bookLinks } from '../lib/chapter-links';
 
 type Entry = App.Locals['starlightRoute']['sidebar'][number];
@@ -28,23 +28,23 @@ const withBookTitles = (entries: Entry[]): Entry[] => {
 // On a chapter page, every book lists its chapters in the page's language; elsewhere in the default language
 // (vi when translated, else en), switched to the reader's chosen language in the browser (src/lib/chapter-links.ts).
 const routeId = Astro.locals.starlightRoute.id.replace(/\/$/, '');
-const pageLang = books.flatMap((b) => b.chapters.flatMap((c) => Object.values(c.versions))).find((v) => v.id === routeId)?.lang;
+const pageLang = findVersion(books, routeId)?.version.lang;
 // A book's chapters in books/<slug>/en/ and vi/ come as sub-groups: list one entry per chapter instead,
 // directly under the book.
 const withChapters = (slug: string, entries: Entry[]): Entry[] => {
 	const book = books.find((b) => b.slug === slug);
 	if (!book) return entries;
 	const chapters = chapterList(book, pageLang).map(
-		({ version, label }, n): Entry => ({
+		({ slug: chapterSlug, version, label }): Entry => ({
 			type: 'link',
 			label: version.title,
 			href: version.href,
 			isCurrent: version.id === routeId,
 			badge: label ? { text: label, variant: 'default' } : undefined,
-			attrs: { 'data-chapter': `${book.slug}/${book.chapters[n].slug}` },
+			attrs: { 'data-chapter': `${book.slug}/${chapterSlug}` },
 		})
 	);
-	return [...entries.filter((e) => !(e.type === 'group' && (e.label === 'en' || e.label === 'vi'))), ...chapters];
+	return [...entries.filter((e) => !(e.type === 'group' && isLang(e.label))), ...chapters];
 };
 const sidebar = withBookTitles(Astro.locals.starlightRoute.sidebar);
 const linksJson = pageLang ? undefined : JSON.stringify(books.map(bookLinks)).replace(/</g, '\\u003c');

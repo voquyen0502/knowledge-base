@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { bookProgress, chapterIdOf, continueTarget, migrateProgress, migrateStoredProgress } from './reading-progress.ts';
+import { bookProgress, chapterIdOf, continueTarget, migrateProgress, migrateStoredProgress, readProgress, writeChapterProgress } from './reading-progress.ts';
 
 /** In-memory stand-in for localStorage. */
 const fakeStorage = (items: Record<string, string> = {}) => ({
@@ -58,6 +58,23 @@ test('once the new key exists, the old records are not migrated again', () => {
 	});
 	migrateStoredProgress(storage, chapters);
 	assert.deepEqual(JSON.parse(storage.items['book.progress.v2']), { 'release-it/ch02': rec(0.1, 30) });
+});
+
+test('old records that cannot be migrated are not lost: saving waits, and the next page tries again', (t) => {
+	const warn = t.mock.method(console, 'warn', () => {});
+	const storage = fakeStorage({ 'book.progress.v1': '{corrupt' });
+	assert.deepEqual(readProgress(storage, chapters), {});
+	writeChapterProgress(storage, chapters, 'release-it/ch02', rec(0.2, 40));
+	assert.equal(storage.items['book.progress.v2'], undefined);
+	assert.match(String(warn.mock.calls[0].arguments[0]), /SyntaxError/);
+	assert.ok(warn.mock.calls.length >= 2);
+
+	storage.items['book.progress.v1'] = JSON.stringify({ '/knowledge-base/books/release-it/ch01/': rec(0.5, 10) });
+	writeChapterProgress(storage, chapters, 'release-it/ch02', rec(0.2, 40));
+	assert.deepEqual(JSON.parse(storage.items['book.progress.v2']), {
+		'release-it/ch01': rec(0.5, 10),
+		'release-it/ch02': rec(0.2, 40),
+	});
 });
 
 test('without old records nothing is written', () => {

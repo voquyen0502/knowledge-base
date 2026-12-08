@@ -1,7 +1,8 @@
 // EN/VI button (src/components/LanguageSwitch.astro): keeps the reading position across the versions of a
 // chapter by the index of the heading being read. Both versions have the same headings (book-model.ts).
 
-const HEADING_PARAM = 'heading';
+/** Query parameter carrying the heading index to the other version. */
+export const HEADING_PARAM = 'heading';
 
 /**
  * The chapter's own headings in the page: what the model counts (Markdown headings outside code), rendered

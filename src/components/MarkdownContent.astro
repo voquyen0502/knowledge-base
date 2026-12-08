@@ -14,7 +14,7 @@ import FootnotePopover from './FootnotePopover.astro';
 import ImageZoom from './ImageZoom.astro';
 import OfflineButton from './OfflineButton.astro';
 import { formatDuration, getBooks, languagesLabel } from '../lib/books';
-import { chapterList } from '../lib/book-model';
+import { chapterList, findVersion } from '../lib/book-model';
 import { bookLinks } from '../lib/chapter-links';
 
 const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
@@ -23,7 +23,7 @@ const book = books.find((b) => `books/${b.slug}` === id);
 const isShelf = id === 'books';
 const pageBook = books.find((b) => id === `books/${b.slug}` || id.startsWith(`books/${b.slug}/`));
 // Not the book's print page (src/pages/books/[slug]/print.astro), which holds every chapter.
-const pageVersion = pageBook?.chapters.flatMap((c) => Object.values(c.versions)).find((v) => v.id === id);
+const pageVersion = findVersion(books, id)?.version;
 const isChapter = pageVersion !== undefined;
 const contentLang = pageVersion?.lang ?? (pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined);
 const uiLang = contentLang ? 'vi' : undefined;
@@ -95,9 +95,9 @@ const facts = (b: (typeof books)[number]) =>
 					Mục lục
 				</h2>
 				<ol class="chapter-list">
-					{chapters.map(({ version, label }, n) => (
+					{chapters.map(({ slug, version, label }) => (
 						<li>
-							<a class="chapter-link" href={version.href} data-chapter={`${book.slug}/${book.chapters[n].slug}`}>
+							<a class="chapter-link" href={version.href} data-chapter={`${book.slug}/${slug}`}>
 								<span class="chapter-title" data-chapter-title>
 									{version.title}
 								</span>

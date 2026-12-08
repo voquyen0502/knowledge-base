@@ -26,49 +26,25 @@ BOOKS = ROOT / "src" / "content" / "docs" / "books"
 PUBLIC_BOOKS = ROOT / "public" / "books"
 LANGS = ("en", "vi")
 
-FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
-MD_IMG_RE = re.compile(r"(!\[[^\]]*\]\(\s*<?)\./")
-MD_IMG_UNDO_RE = re.compile(r"(!\[[^\]]*\]\(\s*<?)\.\./")
-RAW_IMG_RE = re.compile(r"(<img\b[^>]*\bsrc=\")\./([^\"]+)")
-RAW_IMG_UNDO_RE = re.compile(r"(<img\b[^>]*\bsrc=\")\.\./\.\./")
-MD_IMG_REF_RE = re.compile(r"!\[[^\]]*\]\(\s*<?([^)\s>]+)")
 LOCAL_REF_RE = re.compile(r"^(?![a-z][a-z0-9+.-]*:|/|#)", re.I)  # not remote, data: or site-absolute
 
-
-def _map_prose_lines(text, fn):
-    """Apply fn to every line outside fenced code blocks; '\\n'-split, so other bytes (\\r) are kept."""
-    out, fence = [], None
-    for line in text.split("\n"):
-        m = FENCE_RE.match(line)
-        if fence:
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = None
-            out.append(line)
-        elif m:
-            fence = m.group(1)
-            out.append(line)
-        else:
-            out.append(fn(line))
-    return "\n".join(out)
+sys.path.insert(0, str(ROOT))
+# M and H are import_book.py's R4 (images_up): the same rewrite, so both scripts agree on it.
+from import_book import MD_IMG_RE, RAW_IMG_RE, _map_prose_lines, images_up  # noqa: E402
 
 
 def rewrite_chapter(text):
     """Apply M and H. Returns (new text, [(line number, old, new)], [raw HTML image paths])."""
     raw_images = []
-
-    def rewrite(line):
-        raw_images.extend(m.group(2) for m in RAW_IMG_RE.finditer(line))
-        return MD_IMG_RE.sub(r"\1../", RAW_IMG_RE.sub(r"\1../../\2", line))
-
-    out = _map_prose_lines(text, rewrite)
+    _map_prose_lines(text, lambda line: raw_images.extend(src[2:] for src in RAW_IMG_RE.findall(line)) or line)
+    out = images_up(text)
     changed = [(n, a, b) for n, (a, b) in enumerate(zip(text.split("\n"), out.split("\n")), 1) if a != b]
     return out, changed, raw_images
 
 
 def reverse_ok(original, migrated):
     """Undo M and H on the migrated text; True when that gives back the original exactly."""
-    undone = _map_prose_lines(migrated, lambda line: MD_IMG_UNDO_RE.sub(r"\1./", RAW_IMG_UNDO_RE.sub(r"\1./", line)))
-    return undone.encode("utf-8") == original.encode("utf-8")
+    return images_up(migrated, undo=True).encode("utf-8") == original.encode("utf-8")
 
 
 def drop_book_lang(index_text):
@@ -107,7 +83,7 @@ def plan(slug, lang):
         if not reverse_ok(text, out):
             errors.append(f"{src.name}: reverse check failed (undoing the rewrite does not give the original bytes)")
         refs = []
-        _map_prose_lines(out, lambda line: refs.extend(MD_IMG_REF_RE.findall(line)) or line)
+        _map_prose_lines(out, lambda line: refs.extend(MD_IMG_RE.findall(line)) or line)
         for ref in refs:
             if LOCAL_REF_RE.match(ref) and not (dest.parent / ref).is_file():
                 errors.append(f"{src.name}: image {ref} does not resolve from {lang}/")

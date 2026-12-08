@@ -2,7 +2,7 @@
 // results can link straight to the heading. Heading slugs come from Astro's renderer, so they
 // match the ids in the rendered page.
 import { getCollection, render } from 'astro:content';
-import type { Lang } from './book-model';
+import { isLang, type Lang } from './book-model';
 
 export interface SearchIndex {
 	/** Book titles (title of each book's index page) */
@@ -49,7 +49,7 @@ export async function buildSearchIndex(base: string): Promise<SearchIndex> {
 		}
 		// Chapter versions live in books/<slug>/<en|vi>/ (docs/adr/0001-bilingual-book-layout.md).
 		const lang = entry.id.split('/')[2];
-		const pageLang = lang === 'en' || lang === 'vi' ? lang : null;
+		const pageLang = isLang(lang) ? lang : null;
 		const pageIndex = index.pages.push([entry.data.title, `${base}/${entry.id}/`, bookOf.get(bookSlug)!, pageLang]) - 1;
 		// GFM adds a hidden "Footnotes" heading after the content; it has no markdown line.
 		const headings = (await render(entry)).headings.filter(

@@ -3,19 +3,15 @@
 // other version; the script remembers the chosen language (src/lib/language-preference.ts) and adds the index
 // of the heading being read, and the other version scrolls to its heading with that index
 // (src/lib/language-switch.ts).
-import { getBooks, type Lang } from '../lib/books';
-
-const LABELS: Record<Lang, string> = { en: 'tiếng Anh', vi: 'tiếng Việt' };
+import { getBooks } from '../lib/books';
+import { findVersion, LANGUAGE_LABELS, versionsOf } from '../lib/book-model';
 
 const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
 const books = id.startsWith('books/') ? await getBooks() : [];
-const versions = books
-	.flatMap((book) => book.chapters)
-	.map((chapter) => chapter.versions)
-	.find(({ en, vi }) => en?.id === id || vi?.id === id);
-const current = versions?.en?.id === id ? versions.en : versions?.vi;
-const other = current && versions?.[current.lang === 'en' ? 'vi' : 'en'];
-const label = current && other && `Đang đọc bản ${LABELS[current.lang]}. Chuyển sang bản ${LABELS[other.lang]}`;
+const found = findVersion(books, id);
+const current = found?.version;
+const other = found && versionsOf(found.chapter.versions).find((version) => version !== current);
+const label = current && other && `Đang đọc bản ${LANGUAGE_LABELS[current.lang]}. Chuyển sang bản ${LANGUAGE_LABELS[other.lang]}`;
 ---
 
 {
@@ -29,8 +25,9 @@ const label = current && other && `Đang đọc bản ${LABELS[current.lang]}. C
 }
 
 <script>
+	import { isLang } from '../lib/book-model';
 	import { writePreferredLang } from '../lib/language-preference';
-	import { CONTENT_HEADINGS, headingFromSearch, headingIndexAt, switchHref } from '../lib/language-switch';
+	import { CONTENT_HEADINGS, HEADING_PARAM, headingFromSearch, headingIndexAt, switchHref } from '../lib/language-switch';
 
 	const link = document.querySelector<HTMLAnchorElement>('[data-lang-switch]');
 	if (link) {
@@ -40,7 +37,8 @@ const label = current && other && `Đang đọc bản ${LABELS[current.lang]}. C
 		const otherHref = link.href;
 
 		link.addEventListener('click', () => {
-			writePreferredLang(localStorage, link.dataset.langSwitch as 'en' | 'vi');
+			const lang = link.dataset.langSwitch;
+			if (isLang(lang)) writePreferredLang(localStorage, lang);
 			const index = headingIndexAt(
 				headings().map((h) => h.getBoundingClientRect().top),
 				readingLine()
@@ -51,7 +49,7 @@ const label = current && other && `Đang đọc bản ${LABELS[current.lang]}. C
 		const index = headingFromSearch(location.search);
 		if (index !== undefined) {
 			const params = new URLSearchParams(location.search);
-			params.delete('heading');
+			params.delete(HEADING_PARAM);
 			const query = params.toString();
 			history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
 			const target = headings()[index];

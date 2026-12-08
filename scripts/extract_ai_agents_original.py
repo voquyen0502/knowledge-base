@@ -24,6 +24,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -58,7 +59,9 @@ def heading_count(markdown):
 
 
 def git_show(repo, path):
+    start = time.perf_counter()
     result = subprocess.run(["git", "-C", str(repo), "show", f"HEAD:{path}"], capture_output=True, check=True)
+    print(f"[extract] git show HEAD:{path} took {time.perf_counter() - start:.2f}s")
     return result.stdout.decode("utf-8").replace("\r\n", "\n")
 
 

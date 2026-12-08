@@ -11,6 +11,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection, render } from 'astro:content';
 import BookCover from './BookCover.astro';
 import type { Book, PrintEdition } from '../lib/books';
+import { LANGUAGE_LABELS } from '../lib/book-model';
 
 interface Props {
 	book: Book;
@@ -34,12 +35,11 @@ const chapters = await Promise.all(
 		return { ...chapter, ...splitTitle(chapter.title), anchor: `print-ch-${i + 1}`, Content: (await render(entry)).Content };
 	})
 );
-const LANG_NAMES = { en: 'tiếng Anh', vi: 'tiếng Việt' } as const;
 const fallbacks = chapters.filter((chapter) => chapter.lang !== edition.lang);
 // Only for a partly translated book: a book in one language simply prints that language.
 const fallbackNote =
 	fallbacks.length && fallbacks.length < chapters.length
-		? ` ${fallbacks.length} chương chưa có bản ${LANG_NAMES[edition.lang]} được in bằng bản ${LANG_NAMES[fallbacks[0].lang]}.`
+		? ` ${fallbacks.length} chương chưa có bản ${LANGUAGE_LABELS[edition.lang]} được in bằng bản ${LANGUAGE_LABELS[fallbacks[0].lang]}.`
 		: '';
 const facts = [book.meta.author, book.meta.year].filter(Boolean).join(' · ');
 const builtOn = new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });

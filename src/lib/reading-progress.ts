@@ -42,17 +42,65 @@ export interface BookProgress {
 	last?: { href: string; title: string; pos: number; at: number };
 }
 
+const errorName = (error: unknown) => (error instanceof Error ? error.name : String(error));
+
+/** Every chapter id, from the list Sidebar.astro renders; undefined on pages without it. */
+const pageChapterIds = (): string[] | undefined => {
+	const idsEl = document.getElementById(CHAPTER_IDS_ELEMENT);
+	return idsEl ? (JSON.parse(idsEl.textContent!) as string[]) : undefined;
+};
+
+/**
+ * The saved progress, after moving the old records to STORAGE_KEY if not done yet. `migrated` is false while old
+ * records remain unmigrated (no chapter list, or they could not be read): STORAGE_KEY must then not be created,
+ * or they would never be migrated.
+ */
+function readStore(storage: KeyValueStorage, chapterIds: string[] | undefined): { store: ProgressStore; migrated: boolean } {
+	if (storage.getItem(STORAGE_KEY) === null && storage.getItem(LEGACY_KEY) !== null) {
+		if (!chapterIds) {
+			console.warn('[progress] old progress not migrated yet: no chapter list on this page');
+			return { store: {}, migrated: false };
+		}
+		try {
+			migrateStoredProgress(storage, chapterIds);
+		} catch (error) {
+			console.warn(`[progress] cannot migrate old progress (${errorName(error)}); kept to retry on the next page`);
+			return { store: {}, migrated: false };
+		}
+	}
+	try {
+		return { store: JSON.parse(storage.getItem(STORAGE_KEY) ?? '{}') as ProgressStore, migrated: true };
+	} catch (error) {
+		// Unreadable new records: start over (the next save replaces them), as before the migration existed.
+		console.warn(`[progress] cannot read saved progress (${errorName(error)}); starting over`);
+		return { store: {}, migrated: true };
+	}
+}
+
+/** The saved progress (empty while old records are not migrated). */
+export const readProgress = (storage: KeyValueStorage, chapterIds: string[] | undefined): ProgressStore =>
+	readStore(storage, chapterIds).store;
+
+/** Saves one chapter's progress; skipped, with a warning, while old records are not migrated. */
+export function writeChapterProgress(
+	storage: KeyValueStorage,
+	chapterIds: string[] | undefined,
+	chapterId: string,
+	progress: ChapterProgress,
+): void {
+	const { store, migrated } = readStore(storage, chapterIds);
+	if (!migrated) {
+		console.warn('[progress] progress not saved: old progress is not migrated yet');
+		return;
+	}
+	storage.setItem(STORAGE_KEY, JSON.stringify({ ...store, [chapterId]: progress }));
+}
+
 export function loadProgress(): ProgressStore {
 	try {
-		if (localStorage.getItem(STORAGE_KEY) === null) {
-			const idsEl = document.getElementById(CHAPTER_IDS_ELEMENT);
-			if (idsEl) migrateStoredProgress(localStorage, JSON.parse(idsEl.textContent!) as string[]);
-			else if (localStorage.getItem(LEGACY_KEY) !== null)
-				console.warn('[progress] old progress not migrated yet: no chapter list on this page');
-		}
-		return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as ProgressStore;
+		return readProgress(localStorage, pageChapterIds());
 	} catch (error) {
-		console.warn(`[progress] cannot read saved progress: ${error instanceof Error ? error.name : error}`);
+		console.warn(`[progress] cannot read saved progress: ${errorName(error)}`);
 		return {};
 	}
 }
@@ -67,12 +115,10 @@ export function migrateStoredProgress(storage: KeyValueStorage, chapterIds: stri
 }
 
 export function saveChapterProgress(chapterId: string, progress: ChapterProgress): void {
-	const store = loadProgress();
-	store[chapterId] = progress;
 	try {
-		localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+		writeChapterProgress(localStorage, pageChapterIds(), chapterId, progress);
 	} catch (error) {
-		console.warn(`[progress] cannot save progress: ${error instanceof Error ? error.name : error}`);
+		console.warn(`[progress] cannot save progress: ${errorName(error)}`);
 	}
 }
 
