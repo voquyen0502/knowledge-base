@@ -4,7 +4,7 @@
 
 **Blocked by:** 03 (Chuyển nốt các Book còn lại và bỏ hỗ trợ bố cục cũ).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Hàm chuyển bản ghi là pure function (store cũ + danh sách Chapter → store mới), có test `node:test`: khoá cũ khớp, khoá đã mới, khoá không khớp, hai khoá cũ cùng Chapter (giữ bản ghi đọc xa hơn / mới hơn)
 - [ ] Việc chuyển chạy một lần và không chạy lại khi store đã ở dạng mới
