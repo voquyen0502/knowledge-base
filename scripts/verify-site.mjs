@@ -8,6 +8,8 @@
 //     and, if it has `en` chapters, books/<slug>/en/print/ printing each chapter's `en` version, else its `vi` one.
 //  4. Every internal link (<a href>) and image (<img src>) of a chapter page points to a file of dist/. Dead links
 //     that are part of the book text are listed in scripts/verify-site-known-broken.json and only warned about.
+//  5. Every chapter with both versions has the EN/VI button on both pages, linking to the other (existing) page,
+//     and both pages have the same number of content headings; a chapter with one version has no button.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 
@@ -17,6 +19,7 @@ const LANGS = ['en', 'vi'];
 const CANONICAL = /<link rel="canonical" href="([^"]+)"/;
 const REFRESH = /<meta http-equiv="refresh" content="0;url=([^"]+)"/;
 const PRINT_CHAPTER = /<section class="print-chapter"[^>]*\blang="([a-z]+)"/g;
+const LANG_SWITCH = /<a\b[^>]*\bdata-lang-switch\b[^>]*>/;
 const REFS =/<(?:a\b[^>]*\bhref|img\b[^>]*\bsrc)="([^"]*)"/g;
 const KNOWN_BROKEN = JSON.parse(readFileSync(join('scripts', 'verify-site-known-broken.json'), 'utf8'));
 
@@ -36,11 +39,18 @@ const distFile = (path) => {
 const stems = (dir) =>
 	existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'index.md').map((f) => f.slice(0, -3)) : [];
 
+/** h1–h6 of the content area (up to </main>), less the "Footnotes" heading added by the Markdown renderer. */
+const contentHeadings = (html) => {
+	const content = html.slice(html.indexOf('class="sl-markdown-content"'), html.indexOf('</main>'));
+	return (content.match(/<h[1-6]\b(?![^>]*\bid="footnote-label")/g) ?? []).length;
+};
+
 const failures = [];
 const warnings = [];
 const chapterPages = []; // [dist file, URL path, book slug]
 let redirects = 0;
 let printPages = 0;
+let switches = 0;
 for (const slug of readdirSync(CONTENT).filter((d) => statSync(join(CONTENT, d)).isDirectory())) {
 	const versions = LANGS.flatMap((lang) => stems(join(CONTENT, slug, lang)).map((chapter) => ({ lang, chapter })));
 	for (const dir of versions.map(({ lang, chapter }) => `${slug}/${lang}/${chapter}`)) {
@@ -75,6 +85,25 @@ for (const slug of readdirSync(CONTENT).filter((d) => statSync(join(CONTENT, d))
 		if (printed !== expected) failures.push(`print page books/${dir}/ prints ${printed} chapters, expected ${expected}`);
 		else printPages++;
 	}
+	// 5. EN/VI button: on chapters with both versions only, linking to the other version, whose page has as many
+	//    content headings (what the button counts to keep the reading position; src/lib/language-switch.ts).
+	for (const chapter of new Set(versions.map((v) => v.chapter))) {
+		const langs = LANGS.filter((lang) => versions.some((v) => v.chapter === chapter && v.lang === lang));
+		const pages = langs.map((lang) => [lang, pageFile(`${slug}/${lang}/${chapter}`)]).filter(([, f]) => existsSync(f));
+		for (const [lang, file] of pages) {
+			const html = read(file);
+			const button = html.match(LANG_SWITCH);
+			const other = langs.length === 2 ? `${base}books/${slug}/${LANGS.find((l) => l !== lang)}/${chapter}/` : undefined;
+			const href = button?.[0].match(/\bhref="([^"]+)"/)?.[1];
+			if (href !== other) failures.push(`books/${slug}/${lang}/${chapter}/ EN/VI button links to ${href ?? 'nothing'}, not ${other ?? 'nothing'}`);
+			else if (other && !existsSync(distFile(other))) failures.push(`books/${slug}/${lang}/${chapter}/ EN/VI button links to a missing page ${other}`);
+			else if (other) switches++;
+		}
+		if (pages.length === 2) {
+			const [en, vi] = pages.map(([, f]) => contentHeadings(read(f)));
+			if (en !== vi) failures.push(`books/${slug}/*/${chapter}/ en page has ${en} content headings, vi page has ${vi}`);
+		}
+	}
 }
 
 let links = 0;
@@ -92,7 +121,7 @@ for (const [file, url, slug] of chapterPages) {
 }
 
 console.log(
-	`[verify-site] ${chapterPages.length} chapter pages, ${redirects} redirects, ${printPages} print pages, ${links} internal links checked in ${((Date.now() - start) / 1000).toFixed(1)}s`
+	`[verify-site] ${chapterPages.length} chapter pages, ${redirects} redirects, ${printPages} print pages, ${switches} EN/VI buttons, ${links} internal links checked in ${((Date.now() - start) / 1000).toFixed(1)}s`
 );
 if (warnings.length) console.warn(warnings.join('\n'));
 if (failures.length) {

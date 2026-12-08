@@ -5,6 +5,7 @@
 // preview reads the encrypted /search-index.json instead (src/lib/search-index-loader.ts).
 // Ctrl/⌘+K or "/" focuses the box.
 import { Icon } from '@astrojs/starlight/components';
+import LanguageSwitch from './LanguageSwitch.astro';
 import ReaderSettings from './ReaderSettings.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -38,6 +39,7 @@ const searchUrl = `${base}/search/`;
 	</form>
 </div>
 <!-- Lives next to search because this is the only header slot visible on phones too. -->
+<LanguageSwitch />
 <ReaderSettings />
 
 <script>
