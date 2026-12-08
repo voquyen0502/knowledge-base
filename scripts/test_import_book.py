@@ -3,12 +3,13 @@ Run: python -X utf8 -m unittest discover -s scripts -p "test_*.py"
 """
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from import_book import book_nav_urls, convert_text, roundtrip_ok  # noqa: E402
+from import_book import book_nav_urls, convert_text, roundtrip_ok, translation_order  # noqa: E402
 
 NAV = book_nav_urls("demo", ["index.md", "01-intro.md", "02-next.md"])
 CHAPTER = (
@@ -47,6 +48,16 @@ class ImportWritesEn(unittest.TestCase):
         source = "![](./figures/a.png) ![](../figures/b.png)\n"
         out = convert_text(source, "books/demo/01-intro.md", "01-intro", 1, NAV)
         self.assertFalse(roundtrip_ok(source, out, "books/demo/01-intro.md", NAV))
+
+
+class ImportKeepsTranslationOrder(unittest.TestCase):
+    def test_a_chapter_with_a_translation_takes_the_sidebar_order_of_its_vi_page(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            vi = Path(tmp) / "vi"
+            vi.mkdir()
+            (vi / "introduction.md").write_text('---\ntitle: "Mở đầu"\nsidebar:\n  order: 1\n---\n\nText\n', encoding="utf-8")
+            self.assertEqual(translation_order(Path(tmp), "introduction.md"), 1)
+            self.assertIsNone(translation_order(Path(tmp), "afterword.md"))
 
 
 if __name__ == "__main__":

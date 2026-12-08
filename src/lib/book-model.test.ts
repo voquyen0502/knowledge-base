@@ -158,3 +158,50 @@ test("a book's languages follow from the versions present, and so does its shelf
 		],
 	);
 });
+
+test('each version counts its headings, skipping code blocks', () => {
+	const [book] = buildBooks(
+		[
+			page('books/h', 'H', { book: {} }),
+			page('books/h/en/ch01', 'One', {}, '## A\ntext #not\n```\n# comment\n```\n### B\n####### seven\n#hashtag\n'),
+		],
+		'',
+	);
+	assert.equal(book.chapters[0].versions.en?.headings, 2);
+});
+
+test('a partly translated book pairs translated chapters and keeps the rest in en only', () => {
+	const [book] = buildBooks(
+		[
+			page('books/p', 'P', { book: {} }),
+			page('books/p/en/ch01', 'One', { sidebar: { order: 1 } }, '## A\n## B\n'),
+			page('books/p/vi/ch01', 'Một', { sidebar: { order: 1 } }, '## A\n## B\n'),
+			page('books/p/en/ch02', 'Two', { sidebar: { order: 2 } }, '## A\n'),
+		],
+		'',
+	);
+	assert.deepEqual(
+		book.chapters.map(({ slug, versions }) => [slug, Object.keys(versions).sort(), versions.en?.headings, versions.vi?.headings]),
+		[
+			['ch01', ['en', 'vi'], 2, 2],
+			['ch02', ['en'], 1, undefined],
+		],
+	);
+	assert.deepEqual(book.languages, ['en', 'vi']);
+	assert.equal(book.lang, 'vi');
+});
+
+test('two versions of a chapter with different heading counts fail the build', () => {
+	assert.throws(
+		() =>
+			buildBooks(
+				[
+					page('books/x', 'X', { book: {} }),
+					page('books/x/en/ch01', 'One', {}, '## A\n## B\n'),
+					page('books/x/vi/ch01', 'Một', {}, '## A\n'),
+				],
+				'',
+			),
+		/x\/ch01.*en has 2 headings.*vi has 1/,
+	);
+});

@@ -32,6 +32,8 @@ export interface ChapterVersion {
 	title: string;
 	href: string;
 	minutes: number;
+	/** Markdown headings outside code blocks; the versions of a chapter must have the same number. */
+	headings: number;
 }
 
 export interface Chapter {
@@ -62,11 +64,15 @@ export const languagesLabel = (languages: Lang[]) => languages.map((lang) => LAN
 /** The version a chapter opens in by default: `vi` if translated, else `en`. */
 export const defaultVersion = (chapter: Chapter): ChapterVersion => (chapter.versions.vi ?? chapter.versions.en)!;
 
+const CODE_BLOCK = /^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gm;
+
 const countWords = (markdown: string) =>
 	markdown
-		.replace(/^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gm, ' ') // code blocks are skimmed, not read
+		.replace(CODE_BLOCK, ' ') // code blocks are skimmed, not read
 		.split(/\s+/)
 		.filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+
+const countHeadings = (markdown: string) => (markdown.replace(CODE_BLOCK, '').match(/^ {0,3}#{1,6}(?:[ \t]|$)/gm) ?? []).length;
 
 const byOrder = (a: number | undefined, b: number | undefined) => (a ?? Infinity) - (b ?? Infinity);
 
@@ -98,9 +104,16 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 						title: entry.data.title,
 						href: `${base}/${entry.id}/`,
 						minutes: Math.max(1, Math.round(countWords(entry.body ?? '') / WORDS_PER_MINUTE[lang])),
+						headings: countHeadings(entry.body ?? ''),
 					};
 					chapters.set(chapterSlug, chapter);
 				});
+			for (const { slug: chapterSlug, versions: { en, vi } } of chapters.values()) {
+				if (en && vi && en.headings !== vi.headings)
+					throw new Error(
+						`[books] ${slug}/${chapterSlug}: en has ${en.headings} headings, vi has ${vi.headings}; the versions of a chapter must have the same headings`,
+					);
+			}
 			const ordered = [...chapters.values()]
 				.sort((a, b) => byOrder(a.order, b.order) || a.slug.localeCompare(b.slug))
 				.map(({ slug, versions }) => ({ slug, versions }));

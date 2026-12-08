@@ -7,7 +7,8 @@ Import does not translate.
 Book text is never rewritten. The only transforms are:
   R1  first-line H1 -> frontmatter `title` as plain text (`**`, trailing `{.unnumbered}` and outer
       spaces dropped; line removed); pages without H1 take the file name (index.md: the book title).
-      `sidebar.order` follows the file-name order, index.md first.
+      `sidebar.order` follows the file-name order, index.md first; a chapter that already has a
+      Translation (vi/<page>.md, same file name) takes the order of its vi page instead.
   R2  a lone `$` followed by a digit (currency, e.g. `$10,000`) -> `\\$`, so remark-math does not
       pair it into a formula. `$...$` / `$$...$$` math is left untouched. Sources that escape `$`
       themselves are kept as they are. --keep-dollars skips R2 for the whole book: use it for MinerU
@@ -342,6 +343,17 @@ def existing_book_block(index_path):
     return "".join(lines)
 
 
+def translation_order(dest_dir, name):
+    """`sidebar.order` of the Translation of chapter `name` (dest_dir/vi/<name>), or None if it has none."""
+    page = dest_dir / "vi" / name
+    if not page.exists():
+        return None
+    m = re.search(r"^sidebar:\n  order: (\d+)$", page.read_text(encoding="utf-8").split("---\n")[1], re.M)
+    if not m:
+        raise SystemExit(f"[import] {page}: no sidebar.order in its frontmatter")
+    return int(m.group(1))
+
+
 def main():
     global SRC
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -378,7 +390,8 @@ def main():
         if path is None:
             outputs.append((src_rel, "", f"---\ntitle: {json.dumps(args.title, ensure_ascii=False)}\nsidebar:\n  order: 0\n---\n", None))
             continue
-        src, output = convert(path, src_rel, fallback, order, nav_urls, not args.keep_dollars)
+        vi_order = translation_order(dest_dir, name)
+        src, output = convert(path, src_rel, fallback, order if vi_order is None else vi_order, nav_urls, not args.keep_dollars)
         outputs.append((src_rel, src, output, path))
 
     if not all(roundtrip_ok(src, out, rel, nav_urls, not args.keep_dollars) for rel, src, out, path in outputs if path):

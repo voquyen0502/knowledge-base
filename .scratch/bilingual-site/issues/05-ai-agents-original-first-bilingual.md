@@ -4,7 +4,7 @@
 
 **Blocked by:** 03 (Chuyển nốt các Book còn lại), 04 (Import ghi vào `en/`).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Original được trích từ `ai-agent-book` bằng `git show` vào một Source folder tạm, import vào `en/` với slug Chapter trùng slug bản `vi`
 - [ ] Báo cáo ghép: mỗi Chapter ghép được hay không, số heading hai bản; Chapter lệch heading không được ghép và được liệt kê để chủ thư viện quyết định
