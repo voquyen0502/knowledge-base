@@ -145,7 +145,7 @@ const facts = (b: (typeof books)[number]) =>
 		bookProgress,
 		continueTarget,
 		loadProgress,
-		pathOf,
+		chapterIdOf,
 		saveChapterProgress,
 		type BookData,
 	} from '../lib/reading-progress';
@@ -182,7 +182,7 @@ const facts = (b: (typeof books)[number]) =>
 
 		// Chapter list of a book page: ✓ when done, % when started.
 		document.querySelectorAll<HTMLElement>('[data-chapter-state]').forEach((el) => {
-			const chapter = store[pathOf(el.dataset.chapterState!)];
+			const chapter = store[chapterIdOf(el.dataset.chapterState!)!];
 			if (!chapter) return;
 			el.textContent = chapter.done ? '✓' : percent(chapter.max);
 			el.classList.toggle('is-done', chapter.done);
@@ -225,9 +225,9 @@ const facts = (b: (typeof books)[number]) =>
 
 	/* ── Chapter pages: track position, offer to resume ──────────────────── */
 	if (document.querySelector('[data-reading-chapter]')) {
-		const path = location.pathname;
+		const chapterId = chapterIdOf(location.pathname)!;
 		const content = document.querySelector<HTMLElement>('.sl-markdown-content')!;
-		const saved = loadProgress()[path];
+		const saved = loadProgress()[chapterId];
 		let state = saved ?? { pos: 0, max: 0, done: false, at: Date.now() };
 		let dirty = false;
 		// Only a page the reader actually scrolled overwrites the saved position, so opening a chapter
@@ -247,7 +247,7 @@ const facts = (b: (typeof books)[number]) =>
 		const flush = () => {
 			if (!dirty) return;
 			dirty = false;
-			saveChapterProgress(path, state);
+			saveChapterProgress(chapterId, state);
 		};
 
 		let timer: ReturnType<typeof setTimeout> | undefined;
