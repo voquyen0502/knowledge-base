@@ -4,10 +4,10 @@ Guesses everything it can and asks to confirm (Enter keeps the value in brackets
   - chapters: from the PDF bookmarks; "Part …" bookmarks are split into their chapters, and the
     cover, contents, index and part title pages are left out;
   - title, author and year: from the PDF metadata, the file name and the copyright page;
-  - language (vi/en): from the text.
+  - language (vi/en): from the text, for MinerU's OCR.
 Then converts the chapters with MinerU (scripts/pdf_to_source.py, cached), stops so the result can
-be reviewed, imports it with import_book.py and writes the `book:` block (author, year, language,
-description, cover, shelf position) into the book's index.md.
+be reviewed, imports it with import_book.py (chapters in books/<slug>/en/, no translation) and writes
+the `book:` block (author, year, description, cover, shelf position) into the book's index.md.
 
 The work folder (converted source, MinerU cache) lives outside the repository, in
 ~/.cache/knowledge-base/<slug>/. MINERU_API_TOKEN comes from .env (see .env.example).
@@ -196,7 +196,6 @@ def main():
         {
             "author": json.dumps(author, ensure_ascii=False) if author else "",
             "year": year,
-            "lang": lang,
             "description": json.dumps(subtitle, ensure_ascii=False) if subtitle else "",
             "cover": f"./{cover}" if cover else "",
             "order": next_shelf_order(),

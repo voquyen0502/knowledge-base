@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Tracer bullet: Release It! chuyển sang bố cục `en/`).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `import_book.py` ghi Chapter vào `en/` và ảnh vào thư mục dùng chung; trang giới thiệu Book ở cấp Book
 - [ ] Kiểm tra round-trip của `import_book.py` pass với vị trí mới (bao gồm phép viết lại link ảnh)
