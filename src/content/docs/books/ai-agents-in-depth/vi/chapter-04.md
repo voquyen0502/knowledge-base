@@ -317,7 +317,7 @@ Một security Sidecar cũng cần trang bị **rejection circuit breaker**. N�
 
 **Biến security check trở nên vô hình ở UX layer.** Security check làm tăng latency. Một cách để cải thiện trải nghiệm là phân tách "display" khỏi "admission" và chạy chúng song song: khi Agent chuẩn bị thực thi một tool call, giao diện sẽ hiển thị một progress hint ("Reading `src/main.py`...") trong lúc security check chạy ngầm dưới background. Đây chính là chuẩn mực của thiết kế Harness: đảm bảo an toàn mà không đánh đổi bằng user experience.
 
-### Bảng 4-2 So sánh giữa Proposer-Reviewer Mechanism và Sidecar Mechanism
+**Bảng 4-2 So sánh giữa Proposer-Reviewer Mechanism và Sidecar Mechanism**
 
 | Dimension | Proposer-Reviewer | Sidecar |
 |--------------|-----------------------------------------|-----------------------------------------|

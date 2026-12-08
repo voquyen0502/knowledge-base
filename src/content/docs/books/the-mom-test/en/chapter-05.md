@@ -156,9 +156,7 @@ A product designer was once showing me a brilliant smartphone tripod he was desi
 
 asked him how much it would cost to buy the prototype. He laughed and said he’d gone through about a dozen prototypes already because people kept buying them. That’s a good sign. 
 
-#### **"When can you come back to talk to the rest of the** 
-
-#### **team?"** 
+#### **"When can you come back to talk to the rest of the team?"** 
 
 **Good meeting.** Bingo! If you are selling anything to companies, you’re going to have to talk to multiple people. If they won’t introduce you, then it’s a sure bet you’re at a dead end. 
 
@@ -192,9 +190,7 @@ Those rejections aren't helpful. Hard pitching gives binary feedback: you either
 
 Ask learning questions which pass The Mom Test. Then confirm by selling it. This happens over both the life of your company and during a single meeting. 
 
-## **Crazy customers and your**  
-
-## **first sale** 
+## **Crazy customers and your first sale** 
 
 It’s pretty weird that anybody buys anything from young startups. In all likelihood, before the year is up, you’re going to either go out of business, abandon the product, or sell the company. And even if you stay the course, there’s no guarantee you can actually do what you say you can do. 
 

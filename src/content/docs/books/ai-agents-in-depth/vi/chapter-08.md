@@ -94,7 +94,7 @@ Chúng ta đã dùng nhận định "SFT memorizes, RL generalizes" để đúc 
 *   **SFT maximizes the probability of the labeled response.** Maximum likelihood thúc đẩy model tái tạo lại demonstration cho từng training sample. Các demonstration đa dạng và mang tính đại diện có thể dạy cho model các generalizable features, nhưng nếu demonstration hoặc prompt bị hạn chế, nó cũng có thể dẫn đến overfitting vào các surface patterns hoặc shortcuts. Trong GeneralPoints, các demonstration bị giới hạn đã mặc định xem J/Q/K là 10, và performance đã sụt giảm nghiêm trọng khi các giá trị này thay đổi ở test time.
 *   **RL maximizes expected reward.** Model tiến hành explore các path và gia tăng xác suất của những path đạt high reward. Khi reward phản ánh trung thực objective và quá trình exploration đủ sâu, model có thể khám phá ra các transferable strategies vốn không hề xuất hiện trong demonstrations. Trong GeneralPoints, việc recompute lại kết quả khi giá trị thay đổi đã mang lại out-of-distribution performance tốt hơn. Ngược lại, một reward hoặc environment bị biased cũng có thể khiến RL bị overfit vào các shortcuts.
 
-### Bảng 8-2: So sánh cốt lõi giữa SFT và RL
+**Bảng 8-2: So sánh cốt lõi giữa SFT và RL**
 
 | Dimension | SFT (Supervised Fine-Tuning) | RL (Reinforcement Learning) |
 |---|---|---|
