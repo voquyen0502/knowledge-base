@@ -12,7 +12,7 @@ Security, availability, capacity, status, communication
 
 System monitoring, deployment, anomaly detection, features
 
-![](./figures/15/845049fb52a80e688eac498a6fb5ccc0899d000053cf85b0f5daf4c07570882c.jpg)
+![](../figures/15/845049fb52a80e688eac498a6fb5ccc0899d000053cf85b0f5daf4c07570882c.jpg)
 
 Routing, load balancing, failover, trafic management
 
@@ -52,7 +52,7 @@ DNS round-robin load balancing is one of the oldest techniques—dating back to 
 
 DNS round-robin simply associates several IP addresses with the service name. So instead of finding a single IP address for “shipping.example.com,” a client would get one of several addresses. Each IP address points to a single server. The client therefore connects to one out of a pool of servers, as shown in the figure on page 174.
 
-![](./figures/15/4a332557d7b04529fde0f896e8ba828615997f55881d6cf4c213c678491676e6.jpg)
+![](../figures/15/4a332557d7b04529fde0f896e8ba828615997f55881d6cf4c213c678491676e6.jpg)
 
 Although this serves the basic purpose of distributing work across a group of machines, it does poorly on other fronts. For one thing, all the instances in the pool must be directly “routable” from callers. They may sit behind a firewall, but their front-end IP addresses are visible and reachable from clients.
 
@@ -66,13 +66,13 @@ DNS has enough limitations when it comes to load balancing across instances that
 
 GSLB tries to route clients across multiple geographic locations (see the figure that follows). This can be for physical data centers of your own or for multiple regions in a cloud infrastructure. We see this most in the context of external clients routing across the public Internet. Clients will get the best performance by routing to a nearby location—bearing in mind that “nearby” in network terms doesn’t always match physical geography the way you’d expect.
 
-![](./figures/15/519109f7fc76ecfa7dffa55c28e282ee795aa3bbadcd508ad5f0809e9c4c5383.jpg)
+![](../figures/15/519109f7fc76ecfa7dffa55c28e282ee795aa3bbadcd508ad5f0809e9c4c5383.jpg)
 
 Each location has one or more pools of load-balanced instances for the service, as shown in the previous illustration. Each pool has an IP address that goes to the load balancer. (See Migratory Virtual IP Addresses, on page 189, for load balancing with virtual IPs.) The job of GSLB is just to get the request to the virtual IP address for a particular pool. GSLB works via specialized DNS servers at each location. Where an ordinary DNS server just has a static database of names and addresses, a GSLB server keeps track of the health and responsiveness of the pools. It offers up the underlying address only if it passes health checks. If the pool is offline, or doesn’t have any healthy instance to serve the request, the GSLB server won’t even give out the IP address of the pool.
 
 The second trick is that different GSLB servers may give back different IP addresses for the same request. This can be to balance across several local pools, or to provide the closest point of presence for the client. The following figure illustrates this process.
 
-![](./figures/15/fff132a581262a97267e69ae15f9403a823a754f06e7368832360b8330f5d564.jpg)  
+![](../figures/15/fff132a581262a97267e69ae15f9403a823a754f06e7368832360b8330f5d564.jpg)  
 1. First the caller queries DNS for the address related to “price.example.com.”
 
 2. Both GSLB servers might respond. Each one returns a different address for “price.example.com.” The European server returns 184.72.248.171, while the North American server returns 151.101.116.113.
@@ -111,7 +111,7 @@ We covered a lot of ground in this section. It’s worth summarizing the uses an
 
 Almost everything we build today uses horizontally scalable farms of instances that implement request/reply semantics. Horizontal scaling helps with overall capacity and resilience, but it introduces the need for load balancing. Load balancing is all about distributing requests across a pool of instances to serve all requests correctly in the shortest feasible time. In the previous section we looked at DNS round-robin as a means of load balancing. In this section we will consider active load balancing. This involves a piece of hardware or software inline between the caller and provider instances, as illustrated in the figure on page 178.
 
-![](./figures/15/8659a62d938bb6473d45388166234935a40e659cb02cd386245b82abe34a9169.jpg)
+![](../figures/15/8659a62d938bb6473d45388166234935a40e659cb02cd386245b82abe34a9169.jpg)
 
 All types of active load balancers listen on one or more sockets across one or more IP addresses. These IP addresses are commonly called “virtual IPs” or “VIPs.” A single physical network port on a load balancer may have dozens of VIPs bound to it, as shown above. Each of these VIPs maps to one or more “pools.” A pool defines the IP addresses of the underlying instances along with a lot of policy information:
 
@@ -133,7 +133,7 @@ Load balancers can be implemented in software or with hardware. Each has its adv
 
 Software load balancing is the low-cost approach. It uses an application to listen for requests and dole them out across the pool of instances. This application is basically a reverse proxy server, as shown in the figure on page 179.
 
-![](./figures/15/803e1aa0e95e6132f4b3665e36404c018a0232ac53d70cc6a6de8ac2fdd8a653.jpg)
+![](../figures/15/803e1aa0e95e6132f4b3665e36404c018a0232ac53d70cc6a6de8ac2fdd8a653.jpg)
 
 A normal proxy multiplexes many outgoing calls into a single source IP address. A reverse proxy server does the opposite: it demultiplexes calls coming into a single IP address and fans them out to multiple addresses. Squid,<sup>1</sup> HAProxy, 2 Apache httpd,<sup>3</sup> and nginx<sup>4</sup> all make great reverse proxy load balancers.
 
@@ -149,7 +149,7 @@ Because the reverse proxy server is involved in every request, it can get burden
 
 Hardware load balancers are specialized network devices that serve a similar role to the reverse proxy server. These devices, such as F5’s Big-IP products, provide the same kind of interception and redirection capabilities as the reverse proxy software. Because they operate closer to the network, hardware load balancers provide better capacity and throughput, as illustrated in the following figure.
 
-![](./figures/15/d000c788e255cee4d19d75ac63533c602b3109ca3780d8e96518e21e482ec797.jpg)
+![](../figures/15/d000c788e255cee4d19d75ac63533c602b3109ca3780d8e96518e21e482ec797.jpg)
 
 Hardware load balancers are application-aware and can provide switching at layers 4 through 7 of the OSI stack. In practice, this means they can loadbalance any connection-oriented protocol, not just HTTP or FTP. I’ve seen these successfully employed to load-balance a group of search servers that didn’t have their own load managers. They can also hand off traffic from one entire site to another, which is particularly useful for diverting traffic to a failover site for disaster recovery. This works well in conjunction with global server load balancing (see Global Server Load Balancing with DNS, on page 175).
 
@@ -297,9 +297,9 @@ Unfortunately, the term virtual IP is overloaded. Generally speaking, it means a
 
 This kind of virtual IP address is just an IP address that can be moved from one NIC to another as needed. At any given time, exactly one server claims the IP address. When the address needs to be moved, the cluster server and the operating systems collaborate to do some funny stuff in the lower layers of the TCP/IP stack. They associate the IP address with a new MAC address (hardware address) and advertise the new route (ARP). The following figure depicts a virtual IP address before and after the active node fails.
 
-![](./figures/15/156b5d9de1d76b00538f0800095eb767ffb722964a70e88462c6df1d747da9ef.jpg)
+![](../figures/15/156b5d9de1d76b00538f0800095eb767ffb722964a70e88462c6df1d747da9ef.jpg)
 
-![](./figures/15/f348e4f5578b9c79700069b0a78ed28aa11614d50b8bdb0dbffb9eb374cbb426.jpg)  
+![](../figures/15/f348e4f5578b9c79700069b0a78ed28aa11614d50b8bdb0dbffb9eb374cbb426.jpg)  
 This kind of migratory IP address is often used for active/passive database clusters. Clients connect only using the DNS name for the virtual IP address, not to the hostnames of either node in the cluster. That way, no matter which node currently holds the IP address, the client can connect to the same name.
 
 Of course, this approach cannot migrate the in-memory state of the application. As a result, any nonpersistent state about interactions will be lost. For databases, this includes uncommitted transactions. Some database drivers —such as Oracle’s JDBC and ODBC drivers—will automatically reexecute queries that are aborted because of a failover. Updates, inserts, or stored procedure calls cannot be automatically repeated. Therefore, any application calling a database through a virtual IP should be prepared to get a SQLException when such a failover occurs.

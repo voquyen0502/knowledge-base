@@ -76,7 +76,7 @@ You can apply the same technique to software by wrapping dangerous operations wi
 
 In the normal “closed” state, the circuit breaker executes operations as usual. These can be calls out to another system, or they can be internal operations that are subject to timeout or other execution failure. If the call succeeds, nothing extraordinary happens. If it fails, however, the circuit breaker makes a note of the failure. Once the number of failures (or the frequency of failures, in more sophisticated cases) exceeds a threshold, the circuit breaker trips and “opens” the circuit, as shown in the following figure.
 
-![](./figures/10/10e563aacaec12b1bc7376f2d0de9d4f0ca7fc8afb2ad60dd3be8cb43dd3fc7d.jpg)
+![](../figures/10/10e563aacaec12b1bc7376f2d0de9d4f0ca7fc8afb2ad60dd3be8cb43dd3fc7d.jpg)
 
 When the circuit is “open,” calls to the circuit breaker fail immediately, without any attempt to execute the real operation. After a suitable amount of time, the circuit breaker decides that the operation has a chance of succeeding, so it goes into the “half-open” state. In this state, the next call to the circuit breaker is allowed to execute the dangerous operation. Should the call succeed, the circuit breaker resets and returns to the “closed” state, ready for more routine operation. If this trial call fails, however, the circuit breaker returns to the open state until another timeout elapses.
 
@@ -124,13 +124,13 @@ In the cloud, you should run instances in different divisions of the service (e.
 
 In the figure that follows, Foo and Bar both use the enterprise service Baz. Because both depend on a common service, each system has some vulnerability to the other. If Foo suddenly gets crushed under user load, goes rogue because of some defect, or triggers a bug in Baz, Bar—and its users—also suffer. This kind of unseen coupling makes diagnosing problems (particularly performance problems) in Bar very difficult. Scheduling maintenance windows for Baz also requires coordination with both Foo and Bar, and it may be difficult to find a window that works for both clients.
 
-![](./figures/10/7516daefb8649080afa57e1aac120b50bdeb49fc404801cb10aca65929e4238e.jpg)
+![](../figures/10/7516daefb8649080afa57e1aac120b50bdeb49fc404801cb10aca65929e4238e.jpg)
 
 Assuming both Foo and Bar are critical systems with strict SLAs, it’d be safer to partition Baz, as shown in this revised figure on page 100. Dedicating some capacity to each critical client removes most of the hidden linkage. They probably still share a database and are, therefore, subject to deadlocks across instances, but that’s another antipattern.
 
 Of course, it would be better to preserve all capabilities. Assuming that failures will occur, however, you must consider how to minimize the damage caused by a failure. It is not an easy effort, and one rule cannot apply in every case. Instead, you must examine the impact to the business of each loss of capability and cross-reference those impacts against the architecture of the systems. The goal is to identify the natural boundaries that let you partition the system in a way that is both technically feasible and financially beneficial. The boundaries of this partitioning may be aligned with the callers, with functionality, or with the topology of the system.
 
-![](./figures/10/5a9f657ab490a70f3234865897e452a451749bec3a237000ee7d112d4bfc49cc.jpg)
+![](../figures/10/5a9f657ab490a70f3234865897e452a451749bec3a237000ee7d112d4bfc49cc.jpg)
 
 With cloud-based systems and software-defined load balancers, bulkheads do not need to be permanent. With a bit of automation, a cluster of VMs can be carved out and the load balancer can direct traffic from a particular consumer to that cluster. This is similar to A/B testing, but as a protective measure rather than an experiment. Dynamic partitions can be made and destroyed as traffic patterns change.
 
@@ -474,7 +474,7 @@ Any kind of synchronous call-and-response or request/reply method forces the cal
 
 Less tightly coupled forms of middleware allow the calling and receiving systems to process messages in different places and at different times. The venerable IBM MQseries and any queue-based or publish/subscribe messaging systems fall into this category, as does system-to-system messaging via SMTP or SMS. (These latter two protocols frequently have message brokers implemented with carbon, hydrogen, oxygen, and nitrogen rather than silicon. Latency also tends to be high.) The following figure depicts the spectrum of coupling exhibited by different middleware technologies.
 
-![](./figures/10/f8abf59f54483b7b37cdee00b446b1cdb56793d6295c04f5a18433635c42034a.jpg)
+![](../figures/10/f8abf59f54483b7b37cdee00b446b1cdb56793d6295c04f5a18433635c42034a.jpg)
 
 Message-oriented middleware decouples the endpoints in both space and time. Because the requesting system doesn’t just sit around waiting for a reply, this form of middleware cannot produce a cascading failure. Messaging systems used to be some of the most expensive infrastructure you would buy. These days, we have very solid open source tools as well.
 

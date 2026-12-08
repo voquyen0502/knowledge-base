@@ -76,13 +76,13 @@ Counting concurrent users is a misleading way of judging the capacity of the sys
 
 You can’t measure the concurrent users. There’s no long-standing connection, just a series of discrete impulses as requests arrive. The servers receive this sequence of requests that they tie together by some identifier. As shown in the following figure, this series of requests gets identified with a session—an abstraction to make programming applications easier.
 
-![](./figures/23/8fe52bab4504ef12d67d9e8a8c458617706f505f2d3a3cdcf1b0a91bf245984b.jpg)
+![](../figures/23/8fe52bab4504ef12d67d9e8a8c458617706f505f2d3a3cdcf1b0a91bf245984b.jpg)
 
 Notice that the user actually goes away at the start of the dead time. The server can’t tell the difference between a user who is never going to click again and one who just hasn’t clicked yet. Therefore, the server applies a timeout.
 
 It keeps the session alive for some number of minutes after the user last clicked. That means the session is absolutely guaranteed to last longer than the user. Counting sessions overestimates the number of users, as demonstrated in the next figure.
 
-![](./figures/23/f0b031abc4778d086a5a429613d6a9f1c1d82f4227b3777dbcdb40aa53d27e11.jpg)
+![](../figures/23/f0b031abc4778d086a5a429613d6a9f1c1d82f4227b3777dbcdb40aa53d27e11.jpg)
 
 When you look at all of the active sessions, some of them are destined to expire without another request. The number of active sessions is one of the most important measurements about a web system, but don’t confuse it with counting users.
 

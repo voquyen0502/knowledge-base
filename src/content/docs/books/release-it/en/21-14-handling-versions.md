@@ -76,7 +76,7 @@ A similar situation arises when a caller passes acceptable input but the service
 
 Even with these cautions, you should still publish the message formats via something like Swagger/OpenAPI. That allows other services to consume yours by coding to the specification. It also allows you to apply generated tests that will push the boundaries of the specification. That can help you find those two key classes of gaps: between what your spec says and what you think it says, and between what the spec says and what your implementation does. This is “inbound” testing, as shown in the following figure, where you exercise your API to make sure it does what you think it does.
 
-![](./figures/21/ffaa7b9e27f629b1b1a79e32435ba63e9bdbb984cfc187ffc79918d7b258d7d3.jpg)
+![](../figures/21/ffaa7b9e27f629b1b1a79e32435ba63e9bdbb984cfc187ffc79918d7b258d7d3.jpg)
 
 Those gaps can be large, even when you think you have a strong specification. I also recommend running randomized, generative tests against services you consume. Use their specifications but your own tests to see if your understanding of the spec is correct. This is “outbound” testing, in which you exercise your dependencies to make them act the way you think they do.
 
@@ -84,7 +84,7 @@ One project of mine had a shared data format used by two geographically separate
 
 This style of test is shown in the figure that follows. Some people call these “contract tests” because they exercise those parts of the provider’s contract that the consumer cares about. As the figure illustrates, such tests are owned by the calling service, so they act as an early warning system if the provider changes.
 
-![](./figures/21/8b11c50e9e6192f497149cb5da273144f061be5a661ba51f8ab54f249495da3d.jpg)
+![](../figures/21/8b11c50e9e6192f497149cb5da273144f061be5a661ba51f8ab54f249495da3d.jpg)
 
 After exhausting all other options, you may still find that a breaking change is required. Next we’ll look at how to help others when you must do something drastic.
 
@@ -142,7 +142,7 @@ A parallel problem exists with calls that your service sends out to other servic
 
 These problems are another reason I like the contract testing approach from Help Others Handle Your Versions, on page 263. A common failing in integration tests is the desire to overspecify the call to the provider. As shown in the figure, the test does too much. It sets up a request, issues the request, then makes assertions about the response based on the data in the original request. That verifies how the end-to-end loop works right now, but it doesn’t verify that the caller correctly conforms to the contract, nor that the caller can handle any response the supplier is allowed to send. Consequently, some new release in the provider can change the response in an allowed but unexpected way, and the consumer will break.
 
-![](./figures/21/5199f78d88a58192c4877c5a532eb0aeec2ea68aed92994e5277f4a2a3eb0fc0.jpg)
+![](../figures/21/5199f78d88a58192c4877c5a532eb0aeec2ea68aed92994e5277f4a2a3eb0fc0.jpg)
 
 In this style of testing, it can be hard to provoke the provider into giving back error responses too. We often need to resort to special flags that mean “always throw an exception when I give you this parameter.” You just know that, sooner or later, that test code will reach production.
 
@@ -150,7 +150,7 @@ I prefer a style of testing that has each side check its own conformance to the 
 
 The first part just checks that requests are created according to the provider’s requirements. The second part checks that the caller is prepared to handle responses from the provider. Notice that neither of these parts invokes the external service. They are strictly about testing how well our code adheres to the contract. We exercised the contract test before with explicit contract tests that ensure the provider does what it claims to do. Separating the tests into these parts helps isolate breakdowns in communication. It also makes our code more robust because we no longer make unjustified assumptions about how the other party behaves.
 
-![](./figures/21/5fa4c6290daebeeb7f5919ed58453a22e232a119b06b1ef6f348b6e080212e13.jpg)
+![](../figures/21/5fa4c6290daebeeb7f5919ed58453a22e232a119b06b1ef6f348b6e080212e13.jpg)
 
 As always, your software should remain cynical. Even if your most trusted service provider claims to do zero-downtime deployments every time, don’t forget to protect your service. Refer to Chapter 5, Stability Patterns, on page 91, for self-defense techniques.
 

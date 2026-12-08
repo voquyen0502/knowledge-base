@@ -30,7 +30,7 @@ Our goal in this chapter is to learn how we need to design our applications so t
 
 The first tool of interest is the build pipeline. It picks up after someone commits a change to version control. (Some teams like to build every commit to master; others require a particular tag to trigger a build.) In some ways, the build pipeline is an overgrown continuous integration (CI) server. (In fact, build pipelines are often implemented with CI servers.) The pipeline spans both development and operations activities. It starts exactly like CI with steps that cover development concerns like unit tests, static code analysis, and compilation. See the figure that follows. Where CI would stop after publishing a test report and an archive, the build pipeline goes on to run a series of steps that culminate in a production deployment. This includes steps to deploy code into a trial environment (either real or virtual, maybe a brand-new virtual environment), run migration scripts, and perform integration tests.
 
-![](./figures/20/17df05e358481a214cb3c17fe5af3ae7d24dec1bc2df0f605d3e68950b6ab8b2.jpg)  
+![](../figures/20/17df05e358481a214cb3c17fe5af3ae7d24dec1bc2df0f605d3e68950b6ab8b2.jpg)  
 We call it a build pipeline, but it’s more like a build funnel. Each stage of a build pipeline is looking for reasons to reject the build. Tests failed? Reject it. Lint complains? Reject it. Build fails integration tests in staging? Reject it. Finished archive smells funny? Reject it.
 
 This figure lumps steps together for clarity. In a real pipeline, you’ll probably have a larger number of smaller steps. For example, “deploy trial” will usually encompass the preparation, rollout, and cleanup phases that we’ll see later in this chapter.
@@ -41,11 +41,11 @@ At the tail end of the build pipeline, we see the build server interacting with 
 
 Configuration management also means mapping a specific configuration onto a host or virtual machine. This mapping can be done manually by an operator or automatically by the system itself. With manual assignment, the operator tells the tool what each host or virtual machine must do. The tool then lays down the configurations for that role on that host. Refer to the figure that follows.
 
-![](./figures/20/933a43b6a89612f78be01ec5a2533b85eeb85b20287fe80d27fd421089062ff2.jpg)
+![](../figures/20/933a43b6a89612f78be01ec5a2533b85eeb85b20287fe80d27fd421089062ff2.jpg)
 
 Automatic role assignment means that the operator doesn’t pick roles for specific machines. Instead, the operator supplies a configuration that says, “Service X should be running with Y replicas across these locations.” This style goes hand-in-hand with a platform-as-a-service infrastructure, as shown in the figure on page 245. It must then deliver on that promise by running the correct number of instances of the service, but the operator doesn’t care which machines handle which services. The platform combines the requested capacity with constraints. It finds hosts with enough CPU, RAM, and disk, but avoids co-locating instances on hosts. Because the services can be running on any number of different machines with different IP addresses, the platform must also configure the network for load balancing and traffic routing.
 
-![](./figures/20/7492f42eba9d11b5d22381be4252876304909b8fbecb91f991e5ad0721a6b001.jpg)
+![](../figures/20/7492f42eba9d11b5d22381be4252876304909b8fbecb91f991e5ad0721a6b001.jpg)
 
 Along with role mapping, there are also different strategies for packaging and delivering the machines. One approach does all the installation after booting up a minimal image. A set of reusable, parameterizable scripts installs OS packages, creates users, makes directories, and writes files from templates. These scripts also install the designated application build. In this case, the scripts are a deliverable and the packaged application is a deliverable.
 
@@ -67,7 +67,7 @@ A vicious cycle is at play between deployment size and risk, too. Look at the fi
 
 There’s only one way to break out of this cycle: internalize the motto, “If it hurts, do it more often.” In the limit, that statement means, “Do everything continuously.” For deployments, it means run the full build pipeline on every commit.
 
-![](./figures/20/e63783026ab9d5dfd768ef697ad43b15c0e7488a0a4da4de180b453f7cdb1f0c.jpg)
+![](../figures/20/e63783026ab9d5dfd768ef697ad43b15c0e7488a0a4da4de180b453f7cdb1f0c.jpg)
 
 A place where we see variations is at the very final stages of the build pipeline. Some teams trigger the final production deployment automatically. Others have a “pause” stage, where some human must provide positive affirmation that “yes, this build is good.” (Worded another way, it says, “Yes, you may fire me if this fails.”) Either approach is valid, and the one you choose depends greatly on your organization’s context: if the cost of moving slower exceeds the cost of an error in deployment, then you’ll lean toward automatic deployment to production. On the other hand, in a safety-critical or highly regulated environment, the cost of an error may be much larger than the cost of moving slowly relative to the competition. In that case, you’ll lean toward a human check before hitting production. You just need to be sure that an authorized button-pusher is available whenever a change needs to happen, even if that’s an emergency code change at 2 a.m.
 
@@ -89,7 +89,7 @@ We can relate that grain size to the time needed to update a single machine. The
 
 As we roll out a new version, both the macroscopic and microscopic time scales come into play. The microscopic time scale applies to a single instance (host, virtual machine, or container). The macroscopic scale applies to the whole rollout. This nesting gives us the structure shown here: one large-scale process with many individual processes nested inside (see the diagram on page 249).
 
-![](./figures/20/cbbc613208484558f4593ae9b89560d38cd8f39a370627900a4cac910bda8b73.jpg)  
+![](../figures/20/cbbc613208484558f4593ae9b89560d38cd8f39a370627900a4cac910bda8b73.jpg)  
 Prep Drain Update Startup
 
 At the microscopic level, it’s important to understand four time spans. First, how long does it take to prepare for the switchover? For mutable infrastructure, this is copying files into place so you can quickly update a symbolic link or directory reference. For immutable infrastructure, this is the time needed to deploy a new image.
@@ -132,7 +132,7 @@ All of these involve adding things, so I refer to this as the expansion phase of
 
 We don’t see triggers very often in modern application architecture. The main reason I bring them up is because they allow us to create “shims.” In carpentry, a shim is a thin piece of wood that fills a gap where two structures meet. In deployments, a shim is a bit of code that helps join the old and new versions of the application. For instance, suppose you have decided to split a table. As shown in the figure that follows, in the preparation phase, you add the new table. Once the rollout begins, some instances will be reading and writing the new table. Others will still be using the old table. This means it’s possible for an instance to write data into the old table just before it’s shut down. Whatever you copied into the new table during preparation won’t include that new entity, so it gets lost.
 
-![](./figures/20/31de465d27f0e9ac8ed1dac894e6706f38729e6f3fb8ead8584f792de7f494f4.jpg)
+![](../figures/20/31de465d27f0e9ac8ed1dac894e6706f38729e6f3fb8ead8584f792de7f494f4.jpg)
 
 Shims help solve this by bridging between the old and new structures. For instance, an INSERT trigger on the old table can extract the proper fields and also insert them into the new table. Similarly, an UPDATE trigger on the new table can issue an update to the old table as well. You typically need shims to handle insert, update, and delete in both directions. Just be careful not to create an infinite loop, where inserting into the old table triggers an insert into the new table, which triggers an insert into the old table, and so on.
 
@@ -156,9 +156,9 @@ There are three ways to deal with this. First, write your application so it can 
 
 In this example, the top-level reader has detected a document written in version 2 of the document schema. It needs to be brought up-to-date, which is why the version 2 reader is configured to inject the document into the pipeline via the “version 2 to version 3 translator.” Each translator feeds into the next until the document is completely current. One wrinkle: If the document format has been split at some point in the past, then the pipeline must split as well, as shown in the figure that follows. It must either produce multiple documents in response to the caller, or it must write all the documents back to the database and then reissue the read. The second read will detect the current version and need zero translations.
 
-![](./figures/20/52f9547c17d066082e90d9fe3d0d1546a6cb39859ca903f37701328549cb7a59.jpg)
+![](../figures/20/52f9547c17d066082e90d9fe3d0d1546a6cb39859ca903f37701328549cb7a59.jpg)
 
-![](./figures/20/3d52ca417c164214d478d5950310c09de99db3e5551e486bac3962d7fef2a229.jpg)
+![](../figures/20/3d52ca417c164214d478d5950310c09de99db3e5551e486bac3962d7fef2a229.jpg)
 
 If this sounds like a lot of work, it is. All the version permutations must be covered by tests, which means keeping old documents around as seed data for tests. Also, there’s the problem of linearly increasing translation time as the pipeline gets deep.
 
@@ -182,7 +182,7 @@ What about the documents that don’t get touched for a long time? That’s wher
 
 This approach delivers the best of both worlds. It allows rapid rollout of the new application version, without downtime for data migration. It takes advantage of our ability to deploy code without disruption so that we can remove the migration test once it’s no longer needed. The main restriction is that you really shouldn’t have two different, overlapping trickle migrations going against the same document type. That might mean you need to break up some larger design changes into multiple releases.
 
-![](./figures/20/1dffdd59d9c7a538ce4c66b6853272729c1c8bea6ae7141e0c4311e6d420cfec.jpg)
+![](../figures/20/1dffdd59d9c7a538ce4c66b6853272729c1c8bea6ae7141e0c4311e6d420cfec.jpg)
 
 It should be evident that “trickle, then batch” isn’t limited to schemaless databases. You can use it for any big migration that would normally take too long to execute during a deployment.
 
@@ -254,11 +254,11 @@ In our example, when the Charlie group is being updated, Alpha and Bravo will be
 
 Let’s now consider an “immutable” infrastructure. To roll code out here, we don’t change the old machines. Instead we spin up new machines on the new version of the code. Our key decision is whether to spin them up in the existing cluster or to start a new cluster and switch over. If we start them up in the existing cluster, then we have the situation illustrated in the figure. As the new machines come up and get healthy, they will start taking load. This means that you need session stickiness, or else a single caller could bounce back and forth from the old version on different requests.
 
-![](./figures/20/a818c7dc1e909f7b3071e152258995e277992cd67af838e70f831af4dcc2ecf8.jpg)
+![](../figures/20/a818c7dc1e909f7b3071e152258995e277992cd67af838e70f831af4dcc2ecf8.jpg)
 
 Starting a new cluster is more like the next figure. Here the new machines can be checked for health and well-being before switching the IP address over to the new pool. In this case, we’re less worried about session stickiness, but the moment of switching the IP address may be traumatic to unfinished requests.
 
-![](./figures/20/8eaa824c1ad280a16a062e5127e82731297b10b3d58a3b54fe0f2b7b6def036f.jpg)
+![](../figures/20/8eaa824c1ad280a16a062e5127e82731297b10b3d58a3b54fe0f2b7b6def036f.jpg)
 
 With very frequent deployments, you are better off starting new machines in the existing cluster. That avoids interrupting open connections. It’s also the more palatable choice in a virtualized corporate data center, where the network is not as easy to reconfigure as in a cloud environment.
 

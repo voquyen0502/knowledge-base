@@ -24,13 +24,13 @@ Deployment The act of creating an installation on a machine. Should be automated
 
 To make this more concrete, take a look at the “Loan Request” service shown in the following deployment illustration.
 
-![](./figures/14/1c66e591eb31c10c298292cdf066b7af59fc8bb3f6931bca890679d9b20fdd3b.jpg)
+![](../figures/14/1c66e591eb31c10c298292cdf066b7af59fc8bb3f6931bca890679d9b20fdd3b.jpg)
 
 In the deployment view, we’re concerned about transforming sources into binaries and binaries into deployments. This involves moving files around. The build process compiles the source code into binary executables that go into the package repository. As a build progresses through the deployment pipeline, various stages tag the build as having passed. If the build makes it all the way through the pipeline, the very same tagged binary gets laid down as an installation on each machine. All these files are inert during deployment. Now let’s look at the runtime view, shown in the figure on page 157.
 
 In the runtime view, we’re more concerned with the processes running on the machines. (By the way, a lot of architectural confusion stems from attempts to cram both static and dynamic views into the same figure.) Each machine runs an instance of the same binary: our compiled service. Those instances all sit behind an HAProxy load balancer with the address 10.10.128.19 bound to the DNS name loanrequest.example.com.
 
-![](./figures/14/d88020b22a3828d79e85677ab93b8367470e27978d7dd0e20c914e4fee480be2.jpg)
+![](../figures/14/d88020b22a3828d79e85677ab93b8367470e27978d7dd0e20c914e4fee480be2.jpg)
 
 These definitions may seem persnickety, but teams have been bitten when different people use the same word for different things. Precise communication is especially important when dealing with operations. If you tell someone to “reboot the server,” you might not know which server they’re about to bounce, and you can’t be sure whether they’re going to kill a single process or the whole machine.
 
@@ -60,7 +60,7 @@ Configuration management tools like Chef, Puppet, and Ansible are all about appl
 
 The “layers of stucco” approach has two big challenges. First, it’s easy for side effects to creep in that are the result of, but not described by, the recipes. For example, suppose a Chef recipe uses RPM to install version 12.04 of a thirdparty package. That package has a post-install script that changes some TCP tuning parameters. A month later, Chef installs a newer version of the RPM, but the new RPM’s post-install changes a subset of the original parameters. Now the machine has a state that cannot be re-created by either the original or the new recipes. That state is the result of the history of the changes.
 
-![](./figures/14/5b4942e12e13e8067119f25c96afe2ed300f454b15a80fd098c8ace70d9b158c.jpg)
+![](../figures/14/5b4942e12e13e8067119f25c96afe2ed300f454b15a80fd098c8ace70d9b158c.jpg)
 
 The second challenge comes from broken machines or scripts that only partially worked. These leave the machine in an undefined state. The configuration management tools put a lot of effort into converging unknown machine states into known machine states, but they aren’t always successful.
 
@@ -68,7 +68,7 @@ The DevOps and cloud community say that it’s more reliable to always start fro
 
 This is often described as “immutable infrastructure.” Machines don’t change once they’ve been deployed. Take a container as an example. The container’s “file system” is a binary image from a repository. It holds the code that runs on the instance. When it’s time to deploy new code, we don’t patch up the container; we just build a new one instead. We launch it and throw away the old one.
 
-![](./figures/14/d5f5a75cedaa07ca0f70793cdef217cd9377924dbd59d83bdafb2c038580ef01.jpg)
+![](../figures/14/d5f5a75cedaa07ca0f70793cdef217cd9377924dbd59d83bdafb2c038580ef01.jpg)
 
 That notion of disposability puts the emphasis in the right place. The important part is that we can throw away the environment, piece by piece or as a whole, and start over.
 

@@ -12,7 +12,7 @@ The next few chapters cover those key ingredients, leading us to a concept of �
 
 In the next several chapters, we will work through layers of concerns. As you can see in the figure on page 142, everything starts with the physical infrastructure. We’ll discuss that in this chapter. The next chapters each zoom out one step at a time to encompass wider, more distributed concerns as we go.
 
-![](./figures/13/0a77e10b47016929306f930cea570995948af8453f1d67dc5d0d82e44eebe282.jpg)
+![](../figures/13/0a77e10b47016929306f930cea570995948af8453f1d67dc5d0d82e44eebe282.jpg)
 
 You may notice that the words “as a service” don’t appear anywhere in the diagram above. The distinctions between “Infrastructure as a Service” and “Platform as a Service” were never strong to begin with. As vendors have sliced, diced, and triangulated their way across the landscape, those classifications have broken down completely. It’s more useful to look at different technology platforms in terms of those layers of responsibility: Which layers do they drive/does the platform drive completely by API? Which responsibilities move from operations to developers, and in which layers? What responsibilities remain applicationlevel concerns and what is moved behind software-driven abstractions?
 
@@ -38,7 +38,7 @@ Data center machines are multihomed for different purposes. They enforce securit
 
 As shown in the following figure, this single server has four different network interfaces. The Unix convention is to use the driver type followed by a digit. In Linux, these would be eth0 through eth3. For Solaris, they could be ce0 through ce3 or qfe0 through qfe3, depending on the network card and driver version. Windows would give the interfaces incredibly long and unwieldy names by default.
 
-![](./figures/13/0a7224f86d6f36263afd7b6af4c6e8e25ef1d9560553bdffa3cf3329522d32d7.jpg)
+![](../figures/13/0a7224f86d6f36263afd7b6af4c6e8e25ef1d9560553bdffa3cf3329522d32d7.jpg)
 
 Of the four interfaces, two of them are dedicated to “production” traffic. These handle the application’s functionality. If the server is a web server, then these handle the incoming requests and send the replies back. In this example, both interfaces are for production traffic. Because these are running to different switches, the server appears to be configured for high availability. These two interfaces might be load balanced, or they might be set up as a failover pair. As shown, two different IP addresses will get packets to this server. That means there are probably DNS entries for both addresses. In other words, this machine has more than one name! It has its own internal hostname— the string returned by the hostname command—but from the outside, more than one name reaches this host.
 

@@ -4,7 +4,7 @@
 
 **Blocked by:** 01 (Tách phần logic của mô hình Book).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Script chuyển dữ liệu (Python) nhận slug Book và ngôn ngữ đích; `--dry-run` liệt kê mọi file di chuyển và mọi link ảnh viết lại
 - [ ] Script kiểm tra đảo ngược: nội dung mỗi Chapter sau khi đảo ngược phép viết lại link ảnh giống từng byte bản trước khi chuyển; lệch thì exit 1

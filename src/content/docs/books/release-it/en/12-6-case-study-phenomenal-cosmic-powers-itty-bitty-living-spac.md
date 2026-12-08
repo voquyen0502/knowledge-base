@@ -62,7 +62,7 @@ Of course, I wouldn’t be telling this story if things didn’t go horribly wro
 
 In the terse code we’ve evolved in our hundreds of calls, Daniel was telling me that the site was down, and down hard. SiteScope simulates real customers, as shown in the figure. When SiteScope goes red, we know that customers aren’t able to shop and we’re losing revenue. In an ATG site,<sup>1</sup> page requests are handled by instances that do nothing but serve pages. The web server calls the application server via the Dynamo Request Protocol (DRP), so it’s common to refer to the requesthandling instances as DRPs. A red DRP indi-
 
-![](./figures/12/a7421931f5b3b0cb9d798d3ae1e9cc77e2f2a4f2b3d5dfc5088b9e6ef360cbb3.jpg)
+![](../figures/12/a7421931f5b3b0cb9d798d3ae1e9cc77e2f2a4f2b3d5dfc5088b9e6ef360cbb3.jpg)
 
 cates that one of those request-handling instances stopped responding to page requests. “All DRPs red” meant the site was down, losing orders at a rate of about a million dollars an hour. “Rolling restart” meant they were shutting down and restarting the application servers as fast as possible. It takes about ten minutes to bring up all the application servers on a single host. You can do up to four or five hosts at a time, but more than that and the database response time starts to suffer, which makes the start-up process take longer. All together, it meant they were trying to tread water but were still sinking.
 
@@ -106,7 +106,7 @@ The thread dumps on the front-end application servers revealed a similar pattern
 
 Attention swung to the order management system. Thread dumps on that system revealed that some of its 450 threads were occupied making calls to an external integration point, as shown in the following figure. As you probably have guessed, all other threads were blocked waiting to make calls to that external integration point. That system handles scheduling for home delivery. We immediately paged the operations team for that system. (It’s managed by a different group that does not have 24/7 support staff. They pass a pager around on rotation.)
 
-![](./figures/12/3babf4b10c9ace62f2b74ec7ca685680b54f31baed7259c72f0384c677614397.jpg)
+![](../figures/12/3babf4b10c9ace62f2b74ec7ca685680b54f31baed7259c72f0384c677614397.jpg)
 
 I think it was about this time that my wife brought me a plate of leftover turkey and stuffing for dinner. Between status reports, I muted the phone to take quick bites. By that point, I had used up the battery on my cell phone and was close to draining the cordless phone. (I couldn’t use a regular phone because none of them took my headset plug.) I crossed my fingers that my cell phone would get enough of a charge before the cordless phone ran out.
 
@@ -116,7 +116,7 @@ It felt like half of forever (but was probably only half an hour) when the suppo
 
 That left us with a huge imbalance in the sizes of the systems, as shown in the following figure. The sole scheduling server that remained could handle up to twenty-five concurrent requests before it started to slow down and hang. We estimated that right then the order management system was probably sending it ninety requests. Sure enough, when the on-call engineer checked the lone scheduling server, it was stuck at 100 percent CPU. He had gotten paged a few times about the high CPU condition but had not responded, since that group routinely gets paged for transient spikes in CPU usage that turn out to be false alarms. All the false positives had quite effectively trained them to ignore high CPU conditions.
 
-![](./figures/12/57c8e72eda7d83f3dc7b9c7e3fffbcccb699fd6312ee9c2c482354673bae94eb.jpg)
+![](../figures/12/57c8e72eda7d83f3dc7b9c7e3fffbcccb699fd6312ee9c2c482354673bae94eb.jpg)
 
 On the conference call, our business sponsor gravely informed us that marketing had prepared a new insert that hit newspapers Friday morning. The ad offered free home delivery for all online orders placed before Monday. The entire line, with fifteen people in a conference room on speakerphone and a dozen more dialed in from their desks, went silent for the first time in four hours.
 

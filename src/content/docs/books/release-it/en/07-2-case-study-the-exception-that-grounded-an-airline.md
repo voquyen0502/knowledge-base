@@ -28,7 +28,7 @@ I will say that this was back in the day when “planned downtime” was a norma
 
 Veritas Cluster Server was orchestrating the failover. In the space of one minute, it could shut down the Oracle server on database 1, unmount the filesystems from the RAID array, remount them on database 2, start Oracle there, and reassign the virtual IP address to database 2. The application servers couldn’t even tell that anything had changed, because they were configured to connect to the virtual IP address only.
 
-![](./figures/07/28911c2388c6e88268eaf8cf19ad027e500a11981912618ae80c53a2d034c51e.jpg)
+![](../figures/07/28911c2388c6e88268eaf8cf19ad027e500a11981912618ae80c53a2d034c51e.jpg)
 
 The client scheduled this particular change for a Thursday evening around 11 p.m. Pacific time. One of the engineers from the local team worked with the operations center to execute the change. All went exactly as planned. They migrated the active database from database 1 to database 2 and then updated database 1. After double-checking that database 1 was updated correctly, they migrated the database back to database 1 and applied the same change to database 2. The whole time, routine site monitoring showed that the applications were continuously available. No downtime was planned for this change, and none occurred. At about 12:30 a.m., the crew marked the change as “Completed, Success” and signed off. The local engineer headed for bed, after working a 22-hour shift. There’s only so long you can run on double espressos, after all.
 
@@ -46,7 +46,7 @@ Hundreds of diseases can cause fevers. To distinguish between possible causes, y
 
 In this case, the team was facing two separate sets of applications that were both completely hung. It happened at almost the same time, close enough that the difference could just be latency in the separate monitoring tools that the kiosks and IVR applications used. The most obvious hypothesis was that both sets of applications depended on some third entity that was in trouble. As you can see from the dependency diagram on page 13, that was a big finger pointing at CF, the only common dependency shared by the kiosks and the IVR system. The fact that CF had a database failover three hours before this problem also made it highly suspect. Monitoring hadn’t reported any trouble with CF, though. Log file scraping didn’t reveal any problems, and neither did URL probing. As it turns out, the monitoring application was only hitting a status page, so it did not really say much about the real health of the CF application servers. We made a note to fix that error through normal channels later.
 
-![](./figures/07/cc927213e6b9ebec2f4e7962cbef3929547db552f00f8dc2776f13cc0362c3d6.jpg)
+![](../figures/07/cc927213e6b9ebec2f4e7962cbef3929547db552f00f8dc2776f13cc0362c3d6.jpg)
 
 Remember, restoring service was the first priority. This outage was approaching the one-hour SLA limit, so the team decided to restart each of the CF application servers. As soon as they restarted the first CF application server, the IVR systems began recovering. Once all CF servers were restarted, IVR was green but the kiosks still showed red. On a hunch, the lead engineer decided to restart the kiosks’ own application servers. That did the trick; the kiosks and IVR systems were all showing green on the board.
 

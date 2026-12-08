@@ -22,7 +22,7 @@ Why all the emphasis on the full system? Many problems only reveal themselves in
 
 We can’t simulate these in a nonproduction environment because of the scale problem. We also can’t gain confidence by testing components in isolation. It turns out that like concurrency, safety is not a composable property. Two services may each be safe on their own, but the composition of them isn’t necessarily safe. For example, consider the system in the following figure. The client enforces a 50-millisecond timeout on its calls. Each of the providers has the response time distribution shown: an average of 20 milliseconds, but an observed 99.9 percentile of 30 milliseconds.
 
-![](./figures/25/b45f5a16ede9f39ccef177155e2bee6fe5106ea55a80e33c9173f48ed3e94c2a.jpg)
+![](../figures/25/b45f5a16ede9f39ccef177155e2bee6fe5106ea55a80e33c9173f48ed3e94c2a.jpg)
 
 The client can call either of the services with high confidence. But suppose it needs to call both of them in sequence. On average, the two calls will still meet the 50-millisecond time budget. A sizable percentage of calls are going to break that window, though. The client now looks unreliable. This is why chaos engineering emphasizes the whole-system perspective. It deals with emergent properties that can’t be observed in the individual components.
 
@@ -32,7 +32,7 @@ Chaos engineering draws from many other fields related to safety, reliability, a
 
 In Drift into Failure [Sid11] Sidney Dekker, one of the pioneers in resilience engineering, talks about “drift” as a phenomenon. A system exists in a realm with three key boundaries, as shown in the figure. (In this context, when Dekker talks about systems, he means the whole collection of people, technology, and processes, not just the information systems.) Over time, there’s pressure to increase the economic return of the system. Human nature also
 
-![](./figures/25/e1fabf8d4330d867f47ce32877ae8a7c7a4644ad1f25c481317aa2a601bc9a6c.jpg)
+![](../figures/25/e1fabf8d4330d867f47ce32877ae8a7c7a4644ad1f25c481317aa2a601bc9a6c.jpg)
 
 means people don’t want to work at the upper limit of possible productivity. Those forces combine to create a gradient that pushes the whole system closer to the safety boundary and the barriers we create to prevent disasters.
 

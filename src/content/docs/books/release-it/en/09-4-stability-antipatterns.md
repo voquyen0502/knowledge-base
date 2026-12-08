@@ -28,13 +28,13 @@ Simply avoiding these antipatterns isn’t sufficient, though. Everything breaks
 
 I haven’t seen a straight-up “website” project since about 1996. Everything is an integration project with some combination of HTML veneer, front-end app, API, mobile app, or all of the above. The context diagram for these projects will fall into one of two patterns: the butterfly or the spider. A butterfly has a central system with a lot of feeds and connections fanning into it on one side and a large fan out on the other side, as shown in the figure that follows.
 
-![](./figures/09/91c20b14ec0953b33fe4ed7f3f2564d07713c6c03a78b91ae3dbf80ed95c7e7d.jpg)
+![](../figures/09/91c20b14ec0953b33fe4ed7f3f2564d07713c6c03a78b91ae3dbf80ed95c7e7d.jpg)
 
 Some people would call this a monolith, but that has negative connotations. It might be a nicely factored system that just has a lot of responsibility.
 
 The other style is the spiderweb, with many boxes and dependencies. If you’ve been diligent (and maybe a bit lucky), the boxes fall into ranks with calls through tiers, as shown in the first figure on page 34. If not, then the web will be chaotic like that of the black widow, shown in the second figure on page 34. The feature common to all of these is that the connections outnumber the services. A butterfly style has 2N connections, a spiderweb might have up to $2 ^ { N }$ , and yours falls somewhere in between.
 
-![](./figures/09/833811b48491d324ed0a4afd43fd40b7042ab54132967facfb6faf99e9e3f99d.jpg)
+![](../figures/09/833811b48491d324ed0a4afd43fd40b7042ab54132967facfb6faf99e9e3f99d.jpg)
 
 All these connections are integration points, and every single one of them is out to destroy your system. In fact, the more we move toward a large number of smaller services, the more we integrate with SaaS providers, and the more we go API first, the worse this is going to get.
 
@@ -62,13 +62,13 @@ One wrinkle to watch out for, though, is that it can take a long time to discove
 
 Every architecture diagram ever drawn has boxes and arrows, similar to the ones in the following figure. (A new architect will focus on the boxes; an experienced one is more interested in the arrows.)
 
-![](./figures/09/3be545488ce3a95d8e3483582703e742ea4861561cdbcddb2b6cbe8b69843d95.jpg)
+![](../figures/09/3be545488ce3a95d8e3483582703e742ea4861561cdbcddb2b6cbe8b69843d95.jpg)
 
 Like a lot of other things we work with, this arrow is an abstraction for a network connection. Really, though, that means it’s an abstraction for an abstraction. A network “connection” is a logical construct—an abstraction—in its own right. All you will ever see on the network itself are packets. (Of course, a “packet” is an abstraction, too. On the wire, it’s just electrons or photons. Between electrons and a TCP connection are many layers of abstraction. Fortunately, we get to choose whichever level of abstraction is useful at any given point in time.) These packets are the Internet Protocol (IP) part of TCP/IP. Transmission Control Protocol (TCP) is an agreement about how to make something that looks like a continuous connection out of discrete packets. The figure on page 37 shows the “three-way handshake” that TCP defines to open a connection.
 
 The connection starts when the caller (the client in this scenario, even though it is itself a server for other applications) sends a SYN packet to a port on the remote server. If nobody is listening to that port, the remote server immediately sends back a TCP “reset” packet to indicate that nobody’s home. The calling application then gets an exception or a bad return value. All this happens very quickly, in less than ten milliseconds if both machines are plugged into the same switch.
 
-![](./figures/09/1d1d9169c1ee9debdee8405185adf20f0a83b0e4e381586adc23d2b529744bc6.jpg)
+![](../figures/09/1d1d9169c1ee9debdee8405185adf20f0a83b0e4e381586adc23d2b529744bc6.jpg)
 
 If an application is listening to the destination port, then the remote server sends back a SYN/ACK packet indicating its willingness to accept the connection. The caller gets the SYN/ACK and sends back its own ACK. These three packets have now established the “connection,” and the applications can send data back and forth. (For what it’s worth, TCP also defines the “simultaneous open” handshake, in which both machines send SYN packets to each other before a SYN/ACK. This is relatively rare in systems that are based on client/server interactions.)
 
@@ -94,7 +94,7 @@ Wireshark runs on the X Window System. It requires a bunch of libraries that mig
 
 The following screenshot shows Wireshark (then called “Ethereal”) analyzing a capture from my home network. The first packet shows an address routing protocol (ARP) request. This happens to be a question from my wireless bridge to my cable modem. The next packet was a surprise: an HTTP query to Google, asking for a URL called /safebrowsing/lookup with some query parameters. The next two packets show a DNS query and response for the “michaelnygard.dyndns.org” hostname. Packets 5, 6, and 7 are the three-phase handshake for a TCP connection setup. We can trace the entire conversation between my web browser and server. Note that the pane below the packet trace shows the layers of encapsulation that the TCP/IP stack created around the HTTP request in the second packet. The outermost frame is an Ethernet packet. The Ethernet packet contains an IP packet, which in turn contains a TCP packet. Finally, the payload of the TCP packet is an HTTP request. The exact bytes of the entire packet appear in the third pane.
 
-![](./figures/09/3aecdc55cf65ff16c9d8b9ee8060d08b8f5afcf1d74d0d7aa331cd81328a53cc.jpg)  
+![](../figures/09/3aecdc55cf65ff16c9d8b9ee8060d08b8f5afcf1d74d0d7aa331cd81328a53cc.jpg)  
 Running packet traces is an educational activity. I strongly recommend it, but I must offer two comments. First, don’t do it on a network unless you are specifically granted permission! Second, keep a copy of The TCP/IP Guide [Koz05] or TCP/IP Illustrated [Ste93] open beside you.
 
 The next step was tcpdump and ethereal (now called Wireshark). The odd thing was how little that showed. A handful of packets were being sent from the application servers to the database servers, but with no replies. Also, nothing was coming from the database to the application servers. Yet monitoring showed that the database was alive and healthy. There were no blocking locks, the run queue was at zero, and the I/O rates were trivial.
@@ -113,7 +113,7 @@ So far, so good. How is this related to my 5 a.m. wake-up calls?
 
 The key is that table of established connections inside the firewall. It’s finite. Therefore, it does not allow infinite duration connections, even though TCP itself does allow them. Along with the endpoints of the connection, the firewall also keeps a “last packet” time. If too much time elapses without a packet on a connection, the firewall assumes that the endpoints are dead or gone. It just drops the connection from its table, as shown in the following figure. But TCP was never designed for that kind of intelligent device in the middle of a connection. There’s no way for a third party to tell the endpoints that their connection is being torn down. The endpoints assume their connection is valid for an indefinite length of time, even if no packets are crossing the wire.
 
-![](./figures/09/1f9f1bfdce6956a2933bdd7d6cf208bc7bc2832f2ee852d1e6924c93ec2b75fc.jpg)
+![](../figures/09/1f9f1bfdce6956a2933bdd7d6cf208bc7bc2832f2ee852d1e6924c93ec2b75fc.jpg)
 
 As a router, the firewall could have sent an ICMP reset to indicate the route no longer works. However, it could also have been configured to suppress that kind of ICMP traffic, since those can also be used as network probes by the bad guys. Even though this was an interior firewall, it was configured under the assumption that outer tiers would be compromised. So it dropped those packets instead of informing the sender that the destination host couldn’t be reached.
 
@@ -218,11 +218,11 @@ If your system scales horizontally, then you will have load-balanced farms or cl
 
 Still, even though horizontal clusters are not susceptible to single points of failure (except in the case of attacks of self-denial; see Self-Denial Attacks, on page 69), they can exhibit a load-related failure mode. For example, a concurrency bug that causes a race condition shows up more often under high load than low load. When one node in a load-balanced group fails, the other nodes must pick up the slack. For example, in the eight-server farm shown in the figure on page 47, each node handles 12.5 percent of the total load.
 
-![](./figures/09/aaf0f64481d9089026817b09d1c8b41b4028db1b70926f329727873a0e08cd42.jpg)
+![](../figures/09/aaf0f64481d9089026817b09d1c8b41b4028db1b70926f329727873a0e08cd42.jpg)
 
 After one server pops off, you have the distribution shown in the following figure. Each of the remaining seven servers must handle about 14.3 percent of the total load. Even though each server has to take only 1.8 percent more of the total workload, that server’s load increases by about 15 percent. In the degenerate case of a failure in a two-node cluster, the survivor’s workload doubles. It has its original load (50 percent of the total) plus the dead node’s load (50 percent of the total).
 
-![](./figures/09/d7b13aaf3a0f82c120c69312715d99a423fcd64747ea1ba3471025626846f4fd.jpg)
+![](../figures/09/d7b13aaf3a0f82c120c69312715d99a423fcd64747ea1ba3471025626846f4fd.jpg)
 
 If the first server failed because of some load-related condition, such as a memory leak or intermittent race condition, the surviving nodes become more likely to fail. With each additional server that goes dark, the remaining stalwarts get more and more burdened and therefore are more and more likely to also go dark.
 
@@ -320,7 +320,7 @@ If you are running in the cloud, then autoscaling is your friend. But beware! It
 
 One such hard limit is memory available, particularly in interpreted or managed code languages. Take a look at the following figure. Excess traffic can stress the memory system in several ways. First and foremost, in web app back ends, every user has a session. Assuming you use memory-based sessions (see Off-Heap Memory, Off-Host Memory, on page 54, for an alternative to in-memory sessions), the session stays resident in memory for a certain length of time after the last request from that user. Every additional user means more memory.
 
-![](./figures/09/f85d4548b80cf18407f829576cd7ef1186408ba94f59867aa1af9e4daaf60808.jpg)
+![](../figures/09/f85d4548b80cf18407f829576cd7ef1186408ba94f59867aa1af9e4daaf60808.jpg)
 
 During that dead time, the session still occupies valuable memory. Every object you put into the session sits there in memory, tying up precious bytes that could be serving some other user.
 
@@ -330,7 +330,7 @@ Your best bet is to keep as little in the in-memory session as possible. For exa
 
 It would be wonderful if there was a way to keep things in the session (therefore in memory) when memory is plentiful but automatically be more frugal when memory is tight. Good news! Most language runtimes let you do exactly that with weak references.<sup>2</sup> They’re called different things in different libraries, so look for System.WeakReference in C#, java.lang.ref.SoftReference in Java, weakref in Python, and so on. The basic idea is that a weak reference holds another object, called the payload, but only until the garbage collector needs to reclaim memory. When only soft references to the object are left (as shown in the following figure), it can be collected.
 
-![](./figures/09/24ebfad39c6136a55b6154f98df07dfc6d398155b616083c515a3bf6c6c4fb75.jpg)
+![](../figures/09/24ebfad39c6136a55b6154f98df07dfc6d398155b616083c515a3bf6c6c4fb75.jpg)
 
 You construct a weak reference with the large or expensive object as the payload. The weak reference object actually is a bag of holding. It keeps the payload for later use.
 
@@ -643,15 +643,15 @@ In the development environment, every application runs on one machine. In QA, pr
 
 One of the worst places that scaling effects will bite you is with point-to-point communication. Point-to-point communication between machines probably works just fine when only one or two instances are communicating, as in the following figure.
 
-![](./figures/09/1ddca3209ea12b273c353b5677e3ec45a858a2c7ef0f79cbcf74b6745d42c381.jpg)  
+![](../figures/09/1ddca3209ea12b273c353b5677e3ec45a858a2c7ef0f79cbcf74b6745d42c381.jpg)  
 Development Environment
 
-![](./figures/09/dc1de39244ad503092a4b18fc67ac01d08e7c25c50cb9c74248dbddbdb473b09.jpg)  
+![](../figures/09/dc1de39244ad503092a4b18fc67ac01d08e7c25c50cb9c74248dbddbdb473b09.jpg)  
 QA / Test Environment
 
 With point-to-point connections, each instance has to talk directly to every other instance, as shown in the next figure.
 
-![](./figures/09/ab8dfd49ea7f74039450e6381dad12770f9463f8282c58f1759c02ec23a0e02d.jpg)  
+![](../figures/09/ab8dfd49ea7f74039450e6381dad12770f9463f8282c58f1759c02ec23a0e02d.jpg)  
 Production Environment
 
 The total number of connections goes up as the square of the number of instances. Scale that up to a hundred instances, and the O(n^2) scaling becomes quite painful. This is a multiplier effect driven by the number of application instances. Depending on the eventual size of your system, O(n^2) scaling might be fine. Either way, you should know about this effect before your system hits production.
@@ -676,7 +676,7 @@ Broadcasts do the job but aren’t bandwidth-efficient. They also cause some add
 
 Another scaling effect that can jeopardize stability is the “shared resource” effect. Commonly seen in the guise of a service-oriented architecture or “common services” project, the shared resource is some facility that all members of a horizontally scalable layer need to use. With some application servers, the shared resource will be a cluster manager or a lock manager. When the shared resource gets overloaded, it’ll become a bottleneck limiting capacity. The following figure should give you an idea of how the callers can put a hurting on the shared resource.
 
-![](./figures/09/dd2bcbd30135140f502ab6a285c42f9fe15cc8ea2d6c0870e9706f39d4a5f477.jpg)
+![](../figures/09/dd2bcbd30135140f502ab6a285c42f9fe15cc8ea2d6c0870e9706f39d4a5f477.jpg)
 
 When the shared resource is redundant and nonexclusive—meaning it can service several of its consumers at once—then there’s no problem. If it saturates, you can add more, thus scaling the bottleneck.
 
@@ -708,7 +708,7 @@ Whether your resources take months, weeks, or seconds to provision, you can end 
 
 In the illustration on page 76, the front-end service has 3,000 request-handling threads available. During peak usage, the majority of these will be serving product catalog pages or search results. Some smaller number will be in various corporate “telling” pages. A few will be involved in a checkout process.
 
-![](./figures/09/48ef7b8a4cb4d833df5220eeb1cf37748fb89c33f8155505d71198ca8453fdbd.jpg)
+![](../figures/09/48ef7b8a4cb4d833df5220eeb1cf37748fb89c33f8155505d71198ca8453fdbd.jpg)
 
 Of the threads serving a checkout-related page, a tiny fraction will be querying the scheduling service to see whether the item can be installed in the customer’s home by a local delivery team. You can do some math and science to predict how many threads could be making simultaneous calls to the scheduling system. The math is not hard, though it does rely on both statistics and assumptions—a combination notoriously easy to manipulate. But as long as the scheduling service can handle enough simultaneous requests to meet that demand prediction, you’d think that should be sufficient.
 
@@ -828,9 +828,9 @@ A similar condition can occur with service discovery systems. A service discover
 
 The nodes of the discovery system gossip among themselves to synchronize their knowledge of the registered services. They run health checks periodically to see if any of the services’ nodes should be taken out of rotation. If a single instance of one of the services stops responding, then the discovery service removes that node’s IP address. No wonder they can amplify a failure. One especially challenging failure mode occurs when a service discovery node is itself partitioned away from the rest of the network. As shown in the next figure, node 3 of the discovery service can no longer reach any of the managed services. Node 3 kind of panics. It can’t tell the difference between “the rest of the universe just disappeared” and “I’ve got a blindfold on.” But if node 3 can still gossip with nodes 1 and 2, then it can propagate its belief to the whole cluster. All at once, service discovery reports that zero services are available. Any application that needs a service gets told, “Sorry, but it looks like a meteor hit the data center. It’s a smoking crater.”
 
-![](./figures/09/27eaeec07602033530b210d29abf9b7996c795c9eec9a502f04419379de52ae5.jpg)
+![](../figures/09/27eaeec07602033530b210d29abf9b7996c795c9eec9a502f04419379de52ae5.jpg)
 
-![](./figures/09/5380d31511c293b0bebdfd475720df8f378b177bb916b59c4c7dc3aa0fe77fff.jpg)
+![](../figures/09/5380d31511c293b0bebdfd475720df8f378b177bb916b59c4c7dc3aa0fe77fff.jpg)
 
 Consider a similar failure, but with a platform management service instead. This service is responsible for starting and stopping machine instances. If it forms a belief that everything is down, then it would necessarily start a new copy of every single service required to run the enterprise.
 

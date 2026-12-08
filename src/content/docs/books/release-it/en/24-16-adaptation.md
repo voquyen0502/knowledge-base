@@ -28,11 +28,11 @@ Rapid adaptation works when there’s a convex relationship between effort and r
 
 To make a change, your company has to go through a decision cycle, as illustrated in the figure that follows. Someone must sense that a need exists. Someone must decide that a feature will fit that need and that it’s worth doing...and how quickly it’s worth doing. And then someone must act, building the feature and putting it to market. Finally, someone must see whether the change had the expected effect, and then the process starts over. In a small company, this decision loop might involve just one or two people. Communi cation can be pretty fast, often just the time it takes for neurons to fire across the corpus callosum. In a larger company, those responsibilities get diffused and separated. Sometimes an entire committee fills the role of “observer,” “decider,” or “doer.”
 
-![](./figures/24/d3195270282ba35b22517a43259eeb875ebd39ad6a37a7dd6616f56e38f69b90.jpg)
+![](../figures/24/d3195270282ba35b22517a43259eeb875ebd39ad6a37a7dd6616f56e38f69b90.jpg)
 
 The time it takes to go all the way around this cycle, from observation to action, is the key constraint on your company’s ability to absorb or create change. You may formalize it as a Deming/Shewhart cycle,<sup>2</sup> as illustrated in the previous figure; or an OODA (observe, orient, decide, act) loop,<sup>3</sup> as shown in the figure that follows; or you might define a series of market experiments and A/B tests. No matter how you do it, getting around the cycle faster makes you more competitive.
 
-![](./figures/24/de4466d4c0f7f8f33697445ea85542565885e32d9f7f8f0f288288b11fbb0907.jpg)
+![](../figures/24/de4466d4c0f7f8f33697445ea85542565885e32d9f7f8f0f288288b11fbb0907.jpg)
 
 This need for competitive maneuverability drives the “fail fast” motto for startups. (Though it might be better to describe it as “learn fast” or simply “adapt.”) It spurs large companies to create innovation labs and incubators.
 
@@ -132,11 +132,11 @@ Paradoxically, the key to making evolutionary architecture work is failure. You 
 
 Take a look at the figure on page 297. Suppose you have two ideas about promotions that will encourage users to register. You’re trying to decide between cross-site tracking bugs to zero in on highly interested users versus a blanket offer to everyone. The big service will accumulate complexity faster than the sum of two smaller services. That’s because it must also make decisions about routing and precedence (at a minimum.) Larger codebases are more likely to catch a case of “frameworkitis” and become overgeneralized. There’s a vicious cycle that comes into play: more code means it’s harder to change, so every piece of code needs to be more generalized, but that leads to more code. Also, a shared database means every change has a higher potential to disrupt. There’s little isolation of failure domains here.
 
-![](./figures/24/00df8da133fde4badbcf9cbd7252c0bbea70aaabb6a76a927c917951b6d2ab1e.jpg)
+![](../figures/24/00df8da133fde4badbcf9cbd7252c0bbea70aaabb6a76a927c917951b6d2ab1e.jpg)
 
 Instead of building a single “promotions service” as before, you could build two services that can each chime in when a new user hits your front end. In the next figure, each service makes a decision based on whatever user information is available.
 
-![](./figures/24/cfe5cb0068158b1e5bbcceb9c195b7f4727593bfdc8536b49258ad261356d0a1.jpg)
+![](../figures/24/cfe5cb0068158b1e5bbcceb9c195b7f4727593bfdc8536b49258ad261356d0a1.jpg)
 
 Each promotion service handles just one dimension. The user offers still need a database, but maybe the page-based offers just require a table of page types embedded in the code. After all, if you can deploy code changes in a matter of minutes, do you really need to invest in content management? Just call your source code repo the content management repository.
 
@@ -220,7 +220,7 @@ In Building Evolutionary Architectures [FPK17], Neal Ford, Rebecca Parsons, and 
 
 Sadly, it turns out that many of the most basic architecture styles inhibit that incremental, guided change. For example, the typical enterprise application uses a layered architecture something like the one shown in the following illustration. The layers are traditionally separated to allow technology to change on either side of the boundary. How often do we really swap out the database while holding everything else constant? Very seldom. Layers enforce vertical isolation, but they encourage horizontal coupling.
 
-![](./figures/24/2f7fe9022b110491594de78dfc9f68955f1b8429be54f57b50c7c9ad31d47ef1.jpg)
+![](../figures/24/2f7fe9022b110491594de78dfc9f68955f1b8429be54f57b50c7c9ad31d47ef1.jpg)
 
 The horizontal coupling is much more likely to be a hindrance. You’ve probably encountered a system with three or four gigantic domain classes that rule the world. Nothing can change without touching one of those, but any time you change one, you have to contain ripples through the codebase—not to mention retesting the world.
 
@@ -272,7 +272,7 @@ However, this implies that individual servers don’t have differentiated roles.
 
 The members of a loose cluster can be brought up or down independently of each other. You shouldn’t have to start the members in a specific sequence. In addition, the instances in a cluster shouldn’t have any specific dependencies on—or even knowledge of—the individual instances of another cluster. They should only depend on a virtual IP address or DNS name that represents the service as a whole. Direct member-to-member dependencies create hard linkages preventing either side from changing independently. Take a look at the following figure for an example. The calling application instances in cluster 1 depend on the DNS name (bound to a load-balanced IP address) cluster 2 serves.
 
-![](./figures/24/e14e068115ab6843ab3f4dc00796be4ea303629ef50b60353da358851001bec7.jpg)
+![](../figures/24/e14e068115ab6843ab3f4dc00796be4ea303629ef50b60353da358851001bec7.jpg)
 
 We can extend this “principle of ignorance” further. The members of a cluster should not be configured to know the identities of other members of the cluster. That would make it harder to add or remove members. It can also encourage point-to-point communication, which is a capacity killer.
 
@@ -338,25 +338,25 @@ In Design Rules [BC00], Carliss Y. Baldwin and Kim B. Clark identify six “modu
 
 Splitting breaks a design into modules, or a module into submodules. The following figure shows a system before and after splitting “Module 1” into three parts. This is often done to distribute work. Splitting requires insight into how the features can be decomposed so that cross-dependencies in the new modules are minimized and the extra work of splitting is offset by the increased value of more general modules.
 
-![](./figures/24/37ce91c7dc266d1d690de96ac407b569dfc58e691a3751ce5abbb70aae1ac22f.jpg)
+![](../figures/24/37ce91c7dc266d1d690de96ac407b569dfc58e691a3751ce5abbb70aae1ac22f.jpg)
 
 Example: We start with a module that determines how to ship products to a customer. It uses the shipping address to decide how many shipments to send, how much it’ll cost, and when the shipments will arrive.
 
 One way to split the module is shown in the next figure. Here, the parent module will invoke the submodules sequentially, using the results from one to pass into the next.
 
-![](./figures/24/411722d7a1aa7b8f4f5288199a83a51c4cec4745dbe3fb9551b553e56908172c.jpg)
+![](../figures/24/411722d7a1aa7b8f4f5288199a83a51c4cec4745dbe3fb9551b553e56908172c.jpg)
 
-![](./figures/24/df53b850b9859bb078c8d5d61067d44b0ed6ef60909e9ed3357703f06e17adb3.jpg)
+![](../figures/24/df53b850b9859bb078c8d5d61067d44b0ed6ef60909e9ed3357703f06e17adb3.jpg)
 
 A different way to split the modules might be one per carrier. In that case, the parent could invoke them all in parallel and then decide whether to present the best result or all results to the user. This makes the modules act a bit more like competitors. It also breaks down the sequential dependency from the functional division illustrated in the previous figure. But where this division really shines is failure isolation. In the original decomposition, if just one of the modules is broken, then the whole feature doesn’t work. If we divide the work by carrier, as illustrated in the figure on page 310, then one carrier’s service may be down or malfunctioning but the others will continue to work. Overall, we can still ship things through the other carriers. Of course, this assumes the parent module makes calls in parallel and times out properly when a module is unresponsive.
 
 The key with splitting is that the interface to the original module is unchanged. Before splitting, it handles the whole thing itself. Afterward, it delegates work to the new modules but supports the same interface.
 
-![](./figures/24/12fd5de6709f937909f26a9b0cbf771e702c5e8a51957b5ea4abaf837c916e01.jpg)
+![](../figures/24/12fd5de6709f937909f26a9b0cbf771e702c5e8a51957b5ea4abaf837c916e01.jpg)
 
 Before
 
-![](./figures/24/586107c2cad4935402f86ad85cd970b7b8af26fc490603c44f3632f7ea4cd0c0.jpg)
+![](../figures/24/586107c2cad4935402f86ad85cd970b7b8af26fc490603c44f3632f7ea4cd0c0.jpg)
 
 After
 
@@ -386,16 +386,16 @@ Inversion works by taking functionality that’s distributed in several modules 
 
 In the following figure, several services have their own way of performing A/B tests. This is a feature that each service built...and probably not in a consistent way. This would be a candidate for inversion. In the figure on page 312, you can see that the “experimentation” service is now lifted up to the top level of the system. Individual services don’t need to decide whether to put a user in the control group or the test group. They just need to read a header attached to the request.
 
-![](./figures/24/9db1ae3510258669bce0d6c59710a90bb9c31c139792ff64f367d44109453cbf.jpg)  
+![](../figures/24/9db1ae3510258669bce0d6c59710a90bb9c31c139792ff64f367d44109453cbf.jpg)  
 Inversion can be powerful. It creates a new dimension for variation and can reveal a business opportunity...like the entire market for operating systems.
 
-![](./figures/24/3e5e6ff00b7819173440f78936960cceb9e2eb534411ba1e3ca57da1b02fbeb8.jpg)
+![](../figures/24/3e5e6ff00b7819173440f78936960cceb9e2eb534411ba1e3ca57da1b02fbeb8.jpg)
 
 ### Porting
 
 Baldwin and Clark look at porting in terms of moving hardware or operating system modules from one CPU to another. We can take a more general view. Porting is really about repurposing a module from a different system. Any time we use a service created by a different project or system, we’re “porting” that service to our system, as shown in the following figure.
 
-![](./figures/24/75c61b6c5dc20a56ad12a3e6d9e91bab65baee6fe2d40b6eb440404620e4f14e.jpg)
+![](../figures/24/75c61b6c5dc20a56ad12a3e6d9e91bab65baee6fe2d40b6eb440404620e4f14e.jpg)
 
 Porting risks adding coupling, though. It clearly means a new dependency, and if the road map of that service diverges from our needs, then we must make a substitution. In the meantime, though, we may still benefit from using it.
 
@@ -455,7 +455,7 @@ In “What Do You Mean by ’Event-Driven’?”<sup>9</sup> Martin Fowler point
 
 Event sourcing has gained support thanks to Apache Kafka,<sup>10</sup> which is a persistent event bus. It blends the character of a message queue with that of a distributed log. Events stay in the log forever, or at least until you run out of space. With event sourcing, the events themselves become the authoritative record. But since it can be slow to walk through every event in history to figure out the value of attribute A on entity E, we often keep views to make it fast to answer that question. See the following figure for illustration.
 
-![](./figures/24/68babbcef96b59a8a15a24c92a3654875c3b412835fee0eeca41cfd054f465df.jpg)
+![](../figures/24/68babbcef96b59a8a15a24c92a3654875c3b412835fee0eeca41cfd054f465df.jpg)
 
 With an event journal, several views can each project things in a different way. None of them is more “true” than others. The event journal is the only truth. The others are caches, optimized to answer a particular kind of question. These views may even store their current state in a database of their own, as shown with the “snapshot” in the previous diagram.
 
@@ -471,7 +471,7 @@ Suppose you work for an online retailer and you need to build a “catalog” se
 
 The first, most obvious approach is to assign an owner to each catalog, as shown in the following figure. When a user wants to access a particular catalog, the owner ID is included in the request.
 
-![](./figures/24/28be0a3b2163eae0628892561573592be29f39ed3d307285347d4b4ab2b58555.jpg)
+![](../figures/24/28be0a3b2163eae0628892561573592be29f39ed3d307285347d4b4ab2b58555.jpg)
 
 This has two problems:
 
@@ -481,13 +481,13 @@ This has two problems:
 
 We should remove the idea of ownership from the catalog service altogether. It should be happy to create many, many fine catalogs for anyone who wants one. That means the protocol looks more like the next figure. Any user can create a catalog. The catalog service issues an identifier for that specific catalog. The user provides that catalog ID on subsequent requests. Of course, a catalog URL is a perfectly adequate identifier.
 
-![](./figures/24/931df7e41fba2583fc06bc497d27f31222bc811dc9f6410200eb947dbbac9127.jpg)
+![](../figures/24/931df7e41fba2583fc06bc497d27f31222bc811dc9f6410200eb947dbbac9127.jpg)
 
 In effect, the catalog service acts like a little standalone SaaS business. It has many customers, and the customers get to decide how they want to use that catalog. Some users will be busy and dynamic. They will change their catalogs all the time. Other users may be limited in time, maybe just building a catalog for a one-time promotion. That’s totally okay. Different users may even have different ownership models.
 
 You probably still need to ensure that callers are allowed to access a particular catalog. This is especially true when you open the service up to your business partners. As shown in the figure on page 318, a “policy proxy” can map from a client ID (whether that client is internal or external makes no difference) to a catalog ID. This way, questions of ownership and access control can be factored out of the catalog service itself into a more centrally controlled location.
 
-![](./figures/24/5226717506010f3e947d872e773841dafe75213c89cb887567bae7aa2e24a26f.jpg)  
+![](../figures/24/5226717506010f3e947d872e773841dafe75213c89cb887567bae7aa2e24a26f.jpg)  
 Services should issue their own identifiers. Let the caller keep track of ownership. This makes the service useful in many more contexts.
 
 ### URL Dualism
@@ -500,15 +500,15 @@ If we truly make use of this dualism, we can break a lot of dependencies that ot
 
 Here’s another example drawn from the world of online retail. A retailer has a spiffy site to display items. The typical way to get the item information is shown in the figure on page 319. An incoming request contains an item ID. The front end looks up that ID in the database, gets the item details, and displays them.
 
-![](./figures/24/9397e92695265e7f90fb13cb35f52b2e49c3d331fa642abad083164314048036.jpg)
+![](../figures/24/9397e92695265e7f90fb13cb35f52b2e49c3d331fa642abad083164314048036.jpg)
 
 Obviously this works. A lot of business gets done with this model! But consider the chain of events when our retailer acquires another brand. Now we have to get all the retailer’s items into our database. That’s usually very hard, so we decide to have the front end look at the item ID and decide which database to hit, as shown in the figure that follows.
 
-![](./figures/24/b299de0982a632896983871b927dea452c85a922252cb401f91bd12a547b562d.jpg)
+![](../figures/24/b299de0982a632896983871b927dea452c85a922252cb401f91bd12a547b562d.jpg)
 
 The problem is that we now have exactly two databases of items. In computer systems, “two” is a ridiculous number. The only numbers that make sense are “zero,” “one,” and “many.” We can use URL dualism to support many databases by using URLs as both the item identifier and a resolvable resource. That model is shown in the following figure.
 
-![](./figures/24/c343e1c743387f1587d75a85b61684311298a763bc79101b16000e5b5527afd9.jpg)
+![](../figures/24/c343e1c743387f1587d75a85b61684311298a763bc79101b16000e5b5527afd9.jpg)
 
 It might seem expensive to resolve every URL to a source system on every call. That’s fine; introduce an HTTP cache to reduce latency.
 
