@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Phần logic thuần không import `astro:content`, nhận entry (id, title, sidebar order, body, frontmatter `book`) và trả về danh sách Book như hiện nay
 - [ ] Có lệnh `npm test` chạy test `node:test` cho phần logic thuần

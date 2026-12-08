@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/offline-assets.mjs",
     "preview": "astro preview",
+    "test": "node --test \"src/**/*.test.ts\"",
     "astro": "astro",
     "encrypt": "node scripts/encrypt.mjs",
     "verify:encryption": "node scripts/verify-encryption.mjs",
