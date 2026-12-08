@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Tracer bullet: Release It! chuyển sang bố cục `en/`).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Chạy script chuyển dữ liệu cho bốn Book còn lại, `--dry-run` được duyệt trước, kiểm tra đảo ngược pass cho mọi Chapter
 - [ ] `book.lang` bị bỏ khỏi frontmatter và schema; ngôn ngữ Book suy ra từ phiên bản có mặt, có test (chỉ `en`, chỉ `vi`, cả hai)

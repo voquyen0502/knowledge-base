@@ -3,13 +3,11 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { buildBooks, type Book as ModelBook } from './book-model';
 
 export { formatDuration } from './format';
-export { defaultVersion, legacyRedirects } from './book-model';
+export { defaultVersion, languagesLabel, legacyRedirects } from './book-model';
 export type { Chapter, ChapterVersion, Lang } from './book-model';
 
 type BookMeta = NonNullable<CollectionEntry<'docs'>['data']['book']>;
 export type Book = ModelBook<BookMeta>;
-
-export const LANGUAGE_LABELS = { vi: 'Tiếng Việt', en: 'Tiếng Anh' } as const;
 
 let cache: Promise<Book[]> | undefined;
 

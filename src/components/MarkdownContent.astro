@@ -4,15 +4,16 @@
 //    (the description is only shown on the shelf; the page text is the book's own introduction);
 //  - books (the shelf page): a grid of every book below the text, "Đang đọc dở" above it;
 //  - chapter pages: reading position is tracked for "continue" and progress (src/lib/reading-progress.ts).
-// The content element carries the book's language (lang="en" for English books) for hyphenation,
-// screen readers and translation; the Vietnamese UI added here is marked lang="vi" again.
+// The content element carries the language of the chapter version (lang="en" or "vi"; on a book's index
+// page, the book's language when not Vietnamese) for hyphenation, screen readers and translation; the
+// Vietnamese UI added here is marked lang="vi" again.
 // Same markup as Starlight's MarkdownContent, which is just this div.
 import '@astrojs/starlight/style/markdown.css';
 import BookCover from './BookCover.astro';
 import FootnotePopover from './FootnotePopover.astro';
 import ImageZoom from './ImageZoom.astro';
 import OfflineButton from './OfflineButton.astro';
-import { defaultVersion, formatDuration, getBooks, LANGUAGE_LABELS } from '../lib/books';
+import { defaultVersion, formatDuration, getBooks, languagesLabel } from '../lib/books';
 
 const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
 const books = id === 'books' || id.startsWith('books/') ? await getBooks() : [];
@@ -22,7 +23,7 @@ const pageBook = books.find((b) => id === `books/${b.slug}` || id.startsWith(`bo
 // Not the book's print page (src/pages/books/[slug]/print.astro), which holds every chapter.
 const pageVersion = pageBook?.chapters.flatMap((c) => Object.values(c.versions)).find((v) => v.id === id);
 const isChapter = pageVersion !== undefined;
-const contentLang = pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined;
+const contentLang = pageVersion?.lang ?? (pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined);
 const uiLang = contentLang ? 'vi' : undefined;
 const chapterMinutes = pageVersion?.minutes;
 // Chapter lists for the browser-side progress display (only the books shown on this page).
@@ -36,7 +37,7 @@ const booksJson = JSON.stringify(
 	}))
 ).replace(/</g, '\\u003c');
 const facts = (b: (typeof books)[number]) =>
-	[b.meta.author, b.meta.year, LANGUAGE_LABELS[b.lang]].filter(Boolean).join(' · ');
+	[b.meta.author, b.meta.year, languagesLabel(b.languages)].filter(Boolean).join(' · ');
 ---
 
 <div class="sl-markdown-content" lang={contentLang}>

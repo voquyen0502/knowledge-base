@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildBooks, legacyRedirects, type BookEntry } from './book-model.ts';
+import { buildBooks, languagesLabel, legacyRedirects, type BookEntry } from './book-model.ts';
 
 const page = (id: string, title: string, extra: Partial<BookEntry['data']> = {}, body = ''): BookEntry => ({
 	id,
@@ -25,57 +25,55 @@ test('books are ordered by book.order, then by title; unordered books go last', 
 	assert.equal(books[0].href, '/base/books/gamma/');
 });
 
-test('chapters are ordered by sidebar.order, then by id; unordered chapters go last', () => {
+test('chapters are ordered by sidebar.order, then by slug; unordered chapters go last', () => {
 	const [book] = buildBooks(
 		[
 			page('books/b', 'Book', { book: {} }),
-			page('books/b/z-appendix', 'Appendix'),
-			page('books/b/ch02', 'Two', { sidebar: { order: 2 } }),
-			page('books/b/a-notes', 'Notes'),
-			page('books/b/ch01', 'One', { sidebar: { order: 1 } }),
+			page('books/b/en/z-appendix', 'Appendix'),
+			page('books/b/en/ch02', 'Two', { sidebar: { order: 2 } }),
+			page('books/b/en/a-notes', 'Notes'),
+			page('books/b/en/ch01', 'One', { sidebar: { order: 1 } }),
 			page('books/other', 'Other book', { book: {} }),
 			page('guides/intro', 'Not a book'),
 		],
 		'',
 	);
 	assert.deepEqual(
-		book.chapters.map(({ versions: { vi } }) => [vi?.id, vi?.title, vi?.href]),
+		book.chapters.map(({ versions: { en } }) => [en?.id, en?.title, en?.href]),
 		[
-			['books/b/ch01', 'One', '/books/b/ch01/'],
-			['books/b/ch02', 'Two', '/books/b/ch02/'],
-			['books/b/a-notes', 'Notes', '/books/b/a-notes/'],
-			['books/b/z-appendix', 'Appendix', '/books/b/z-appendix/'],
+			['books/b/en/ch01', 'One', '/books/b/en/ch01/'],
+			['books/b/en/ch02', 'Two', '/books/b/en/ch02/'],
+			['books/b/en/a-notes', 'Notes', '/books/b/en/a-notes/'],
+			['books/b/en/z-appendix', 'Appendix', '/books/b/en/z-appendix/'],
 		],
 	);
 });
 
-test('reading time uses the reading speed of the book language and skips code blocks', () => {
+test('reading time uses the reading speed of the version language and skips code blocks', () => {
 	const words = (n: number) => Array.from({ length: n }, () => 'word').join(' ');
 	const [en, vi] = buildBooks(
 		[
-			page('books/en-book', 'English', { book: { lang: 'en' } }),
-			page('books/en-book/ch01', 'Ch', {}, words(2300)), // 230 wpm: 10 min
-			page('books/en-book/ch02', 'Ch', {}, `${words(10)}\n\`\`\`\n${words(5000)}\n\`\`\`\n`), // at least 1 min
-			page('books/vi-book', 'Vietnamese', { book: { lang: 'vi' } }),
-			page('books/vi-book/ch01', 'Ch', {}, words(2300)), // 200 wpm: 11.5, rounds to 12 min
+			page('books/en-book', 'English', { book: { order: 1 } }),
+			page('books/en-book/en/ch01', 'Ch', {}, words(2300)), // 230 wpm: 10 min
+			page('books/en-book/en/ch02', 'Ch', {}, `${words(10)}\n\`\`\`\n${words(5000)}\n\`\`\`\n`), // at least 1 min
+			page('books/vi-book', 'Vietnamese', { book: { order: 2 } }),
+			page('books/vi-book/vi/ch01', 'Ch', {}, words(2300)), // 200 wpm: 11.5, rounds to 12 min
 		],
 		'',
 	);
-	assert.equal(en.lang, 'en');
 	assert.deepEqual(
 		en.chapters.map((chapter) => chapter.versions.en?.minutes),
 		[10, 1],
 	);
 	assert.equal(en.minutes, 11);
-	assert.equal(vi.lang, 'vi');
 	assert.equal(vi.minutes, 12);
 });
 
-test('a book without `book` metadata is still listed, in Vietnamese, after ordered books', () => {
+test('a book without `book` metadata is still listed, after ordered books', () => {
 	const books = buildBooks(
 		[
 			page('books/bare', 'Bare'),
-			page('books/bare/ch01', 'Ch', {}, Array.from({ length: 400 }, () => 'từ').join(' ')),
+			page('books/bare/vi/ch01', 'Ch', {}, Array.from({ length: 400 }, () => 'từ').join(' ')),
 			page('books/ordered', 'Zzz', { book: { order: 1 } }),
 		],
 		'',
@@ -85,48 +83,78 @@ test('a book without `book` metadata is still listed, in Vietnamese, after order
 		['ordered', 'bare'],
 	);
 	assert.deepEqual(books[1].meta, {});
-	assert.equal(books[1].lang, 'vi');
 	assert.equal(books[1].minutes, 2);
 });
 
-test('a book in the en/ layout has chapters identified by slug, each with an `en` version', () => {
+test('a chapter is identified by its file name across en/ and vi/; the en/ order wins', () => {
 	const [book] = buildBooks(
 		[
 			page('books/r', 'Release', { book: {} }),
+			page('books/r/vi/ch02', 'Hai', { sidebar: { order: 1 } }),
 			page('books/r/en/ch02', 'Two', { sidebar: { order: 2 } }),
 			page('books/r/en/ch01', 'One', { sidebar: { order: 1 } }),
 		],
 		'/base',
 	);
-	assert.deepEqual(book.languages, ['en']);
-	assert.equal(book.lang, 'en');
 	assert.deepEqual(
-		book.chapters.map(({ slug, versions }) => [slug, Object.keys(versions), versions.en?.id, versions.en?.title, versions.en?.href]),
+		book.chapters.map(({ slug, versions }) => [slug, versions.en?.href, versions.vi?.href]),
 		[
-			['ch01', ['en'], 'books/r/en/ch01', 'One', '/base/books/r/en/ch01/'],
-			['ch02', ['en'], 'books/r/en/ch02', 'Two', '/base/books/r/en/ch02/'],
+			['ch01', '/base/books/r/en/ch01/', undefined],
+			['ch02', '/base/books/r/en/ch02/', '/base/books/r/vi/ch02/'],
 		],
 	);
 });
 
-test('a book in the old flat layout has one version per chapter, in its declared language, at its old URL', () => {
-	const [book] = buildBooks([page('books/m', 'Mom', { book: { lang: 'en' } }), page('books/m/ch01', 'One')], '');
-	assert.deepEqual(book.languages, ['en']);
+test('pages outside en/ and vi/ are not chapters', () => {
+	const [book] = buildBooks(
+		[page('books/m', 'Mom', { book: {} }), page('books/m/ch01', 'Flat'), page('books/m/notes/x', 'Nested'), page('books/m/en/ch01', 'One')],
+		'',
+	);
 	assert.deepEqual(
-		book.chapters.map(({ slug, versions }) => [slug, Object.keys(versions), versions.en?.href]),
-		[['ch01', ['en'], '/books/m/ch01/']],
+		book.chapters.map(({ slug, versions }) => [slug, Object.keys(versions)]),
+		[['ch01', ['en']]],
 	);
 });
 
-test('old chapter URLs of en/-layout books redirect to the chapter version; old-layout books need no redirect', () => {
+test('every old chapter URL redirects to the default version of the chapter', () => {
 	const books = buildBooks(
 		[
 			page('books/r', 'Release', { book: { order: 1 } }),
 			page('books/r/en/ch01', 'One'),
-			page('books/m', 'Mom', { book: { lang: 'vi', order: 2 } }),
-			page('books/m/ch01', 'Một'),
+			page('books/r/en/ch02', 'Two'),
+			page('books/r/vi/ch02', 'Hai'),
+			page('books/m', 'Mom', { book: { order: 2 } }),
+			page('books/m/vi/ch01', 'Một'),
 		],
 		'/base',
 	);
-	assert.deepEqual(legacyRedirects(books), [{ book: 'r', chapter: 'ch01', to: '/base/books/r/en/ch01/' }]);
+	assert.deepEqual(legacyRedirects(books), [
+		{ book: 'r', chapter: 'ch01', to: '/base/books/r/en/ch01/' },
+		{ book: 'r', chapter: 'ch02', to: '/base/books/r/vi/ch02/' },
+		{ book: 'm', chapter: 'ch01', to: '/base/books/m/vi/ch01/' },
+	]);
+});
+
+test("a book's languages follow from the versions present, and so does its shelf label", () => {
+	const books = buildBooks(
+		[
+			page('books/a-en', 'A', { book: { order: 1 } }),
+			page('books/a-en/en/ch01', 'One'),
+			page('books/b-vi', 'B', { book: { order: 2 } }),
+			page('books/b-vi/vi/ch01', 'Một'),
+			page('books/c-both', 'C', { book: { order: 3 } }),
+			page('books/c-both/en/ch01', 'One'),
+			page('books/c-both/en/ch02', 'Two'),
+			page('books/c-both/vi/ch01', 'Một'),
+		],
+		'',
+	);
+	assert.deepEqual(
+		books.map((book) => [book.slug, book.languages, book.lang, languagesLabel(book.languages)]),
+		[
+			['a-en', ['en'], 'en', 'Tiếng Anh'],
+			['b-vi', ['vi'], 'vi', 'Tiếng Việt'],
+			['c-both', ['en', 'vi'], 'vi', 'Tiếng Anh · Tiếng Việt'],
+		],
+	);
 });

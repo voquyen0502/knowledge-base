@@ -2,11 +2,11 @@
 // Books live in books/<slug>/: metadata from the `book` frontmatter of index.md, chapters from the other pages
 // (ordered like the sidebar), reading time from word count.
 // Layout (docs/adr/0001-bilingual-book-layout.md): chapters in books/<slug>/en/ and books/<slug>/vi/, one chapter
-// being the pages with the same file name (slug). Books not yet migrated keep the old flat layout
-// (books/<slug>/<chapter>), read as one version in the `book.lang` language.
+// being the pages with the same file name (slug). A book's languages follow from the versions present.
 
 /** Reading speed (words per minute) by book language; Vietnamese words are single syllables. */
 const WORDS_PER_MINUTE = { vi: 200, en: 230 } as const;
+/** Language of a book without chapters (the site's own language). */
 const DEFAULT_LANG = 'vi';
 
 export type Lang = keyof typeof WORDS_PER_MINUTE;
@@ -14,8 +14,6 @@ const LANGS: Lang[] = ['en', 'vi'];
 
 /** The fields of the `book` frontmatter the model reads; the rest is passed through untouched. */
 export interface BookMetaBase {
-	/** Only read for books in the old flat layout. */
-	lang?: Lang;
 	order?: number;
 }
 
@@ -56,6 +54,11 @@ export interface Book<M extends BookMetaBase = BookMetaBase> {
 	minutes: number;
 }
 
+const LANGUAGE_LABELS: Record<Lang, string> = { en: 'Tiếng Anh', vi: 'Tiếng Việt' };
+
+/** Shelf label of a book's languages, e.g. "Tiếng Anh · Tiếng Việt". */
+export const languagesLabel = (languages: Lang[]) => languages.map((lang) => LANGUAGE_LABELS[lang]).join(' · ');
+
 /** The version a chapter opens in by default: `vi` if translated, else `en`. */
 export const defaultVersion = (chapter: Chapter): ChapterVersion => (chapter.versions.vi ?? chapter.versions.en)!;
 
@@ -75,15 +78,17 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 		.map((index): Book<M> => {
 			const slug = index.id.split('/')[1];
 			const meta: Partial<M> = index.data.book ?? {};
-			const flatLang = meta.lang ?? DEFAULT_LANG;
 			const chapters = new Map<string, Chapter & { order?: number }>();
 			entries
 				.filter((entry) => entry.id.startsWith(`books/${slug}/`))
 				.sort((a, b) => byOrder(a.data.sidebar.order, b.data.sidebar.order) || a.id.localeCompare(b.id))
 				.forEach((entry) => {
 					const path = entry.id.slice(`books/${slug}/`.length).split('/');
-					const [lang, chapterSlug] =
-						path.length === 2 && LANGS.includes(path[0] as Lang) ? [path[0] as Lang, path[1]] : [flatLang, path.join('/')];
+					if (path.length !== 2 || !LANGS.includes(path[0] as Lang)) {
+						console.warn(`[books] ${slug}: ${entry.id} is not in en/ or vi/, so it is not a chapter`);
+						return;
+					}
+					const [lang, chapterSlug] = [path[0] as Lang, path[1]];
 					const chapter = chapters.get(chapterSlug) ?? { slug: chapterSlug, versions: {} };
 					// `en` (the Original) sets the chapter order; a `vi`-only chapter keeps its own.
 					if (lang === 'en' || chapter.order === undefined) chapter.order = entry.data.sidebar.order;
@@ -106,7 +111,7 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 				title: index.data.title,
 				href: `${base}/${index.id}/`,
 				meta,
-				lang: languages.includes('vi') ? 'vi' : (languages[0] ?? flatLang),
+				lang: languages.includes('vi') ? 'vi' : (languages[0] ?? DEFAULT_LANG),
 				languages,
 				chapters: ordered,
 				minutes: ordered.reduce((sum, chapter) => sum + defaultVersion(chapter).minutes, 0),
@@ -115,11 +120,9 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 	return books.sort((a, b) => byOrder(a.meta.order, b.meta.order) || a.title.localeCompare(b.title, 'vi'));
 }
 
-/** Old chapter URLs (/books/<book>/<chapter>/) that no longer hold a page, with the version they redirect to. */
+/** Old chapter URLs (/books/<book>/<chapter>/, before en/ and vi/), with the version they redirect to. */
 export function legacyRedirects(books: Book[]): { book: string; chapter: string; to: string }[] {
 	return books.flatMap((book) =>
-		book.chapters
-			.filter((chapter) => !Object.values(chapter.versions).some((v) => v.id === `books/${book.slug}/${chapter.slug}`))
-			.map((chapter) => ({ book: book.slug, chapter: chapter.slug, to: defaultVersion(chapter).href })),
+		book.chapters.map((chapter) => ({ book: book.slug, chapter: chapter.slug, to: defaultVersion(chapter).href })),
 	);
 }
