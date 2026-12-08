@@ -4,15 +4,18 @@
 //    (the description is only shown on the shelf; the page text is the book's own introduction);
 //  - books (the shelf page): a grid of every book below the text, "Đang đọc dở" above it;
 //  - chapter pages: reading position is tracked for "continue" and progress (src/lib/reading-progress.ts).
-// The content element carries the book's language (lang="en" for English books) for hyphenation,
-// screen readers and translation; the Vietnamese UI added here is marked lang="vi" again.
+// The content element carries the language of the chapter version (lang="en" or "vi"; on a book's index
+// page, the book's language when not Vietnamese) for hyphenation, screen readers and translation; the
+// Vietnamese UI added here is marked lang="vi" again.
 // Same markup as Starlight's MarkdownContent, which is just this div.
 import '@astrojs/starlight/style/markdown.css';
 import BookCover from './BookCover.astro';
 import FootnotePopover from './FootnotePopover.astro';
 import ImageZoom from './ImageZoom.astro';
 import OfflineButton from './OfflineButton.astro';
-import { formatDuration, getBooks, LANGUAGE_LABELS } from '../lib/books';
+import { formatDuration, getBooks, languagesLabel } from '../lib/books';
+import { chapterList, findVersion } from '../lib/book-model';
+import { bookLinks } from '../lib/chapter-links';
 
 const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
 const books = id === 'books' || id.startsWith('books/') ? await getBooks() : [];
@@ -20,22 +23,21 @@ const book = books.find((b) => `books/${b.slug}` === id);
 const isShelf = id === 'books';
 const pageBook = books.find((b) => id === `books/${b.slug}` || id.startsWith(`books/${b.slug}/`));
 // Not the book's print page (src/pages/books/[slug]/print.astro), which holds every chapter.
-const isChapter = pageBook?.chapters.some((c) => c.id === id) ?? false;
-const contentLang = pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined;
+const pageVersion = findVersion(books, id)?.version;
+const isChapter = pageVersion !== undefined;
+const contentLang = pageVersion?.lang ?? (pageBook && pageBook.lang !== 'vi' ? pageBook.lang : undefined);
 const uiLang = contentLang ? 'vi' : undefined;
-const chapterMinutes = isChapter ? pageBook?.chapters.find((c) => c.id === id)?.minutes : undefined;
-// Chapter lists for the browser-side progress display (only the books shown on this page).
+const chapterMinutes = pageVersion?.minutes;
+// Chapter lists for the browser-side progress display and the chosen language (only the books shown on this page).
 const shownBooks = isShelf ? books : book ? [book] : [];
-const booksJson = JSON.stringify(
-	shownBooks.map((b) => ({
-		slug: b.slug,
-		title: b.title,
-		href: b.href,
-		chapters: b.chapters.map((c) => [c.href, c.title, c.minutes]),
-	}))
-).replace(/</g, '\\u003c');
+const booksJson = JSON.stringify(shownBooks.map((b) => ({ ...bookLinks(b), title: b.title, href: b.href }))).replace(
+	/</g,
+	'\\u003c'
+);
+// Rendered in the default language (vi when translated, else en); the browser switches to the chosen one.
+const chapters = book ? chapterList(book, undefined) : [];
 const facts = (b: (typeof books)[number]) =>
-	[b.meta.author, b.meta.year, LANGUAGE_LABELS[b.lang]].filter(Boolean).join(' · ');
+	[b.meta.author, b.meta.year, languagesLabel(b.languages)].filter(Boolean).join(' · ');
 ---
 
 <div class="sl-markdown-content" lang={contentLang}>
@@ -65,8 +67,8 @@ const facts = (b: (typeof books)[number]) =>
 						</span>
 						<span class="progress-text" />
 					</div>
-					{book.chapters[0] && (
-						<a class="book-start" href={book.chapters[0].href} data-book-start={book.slug}>
+					{chapters[0] && (
+						<a class="book-start" href={chapters[0].version.href} data-book-start={book.slug}>
 							Bắt đầu đọc →
 						</a>
 					)}
@@ -74,6 +76,11 @@ const facts = (b: (typeof books)[number]) =>
 					<a class="book-print" href={`${book.href}print/`}>
 						In / Lưu PDF cả cuốn
 					</a>
+					{book.languages.length > 1 && (
+						<a class="book-print" href={`${book.href}en/print/`}>
+							In / Lưu PDF bản gốc (EN)
+						</a>
+					)}
 				</div>
 			</div>
 		)
@@ -88,12 +95,17 @@ const facts = (b: (typeof books)[number]) =>
 					Mục lục
 				</h2>
 				<ol class="chapter-list">
-					{book.chapters.map((chapter) => (
+					{chapters.map(({ slug, version, label }) => (
 						<li>
-							<a class="chapter-link" href={chapter.href}>
-								<span class="chapter-title">{chapter.title}</span>
-								<span class="chapter-state" data-chapter-state={chapter.href} />
-								<span class="chapter-time">{formatDuration(chapter.minutes)}</span>
+							<a class="chapter-link" href={version.href} data-chapter={`${book.slug}/${slug}`}>
+								<span class="chapter-title" data-chapter-title>
+									{version.title}
+								</span>
+								<span class="chapter-lang" data-lang-label hidden={!label}>
+									{label}
+								</span>
+								<span class="chapter-state" data-chapter-state={version.href} />
+								<span class="chapter-time">{formatDuration(version.minutes)}</span>
 							</a>
 						</li>
 					))}
@@ -139,11 +151,13 @@ const facts = (b: (typeof books)[number]) =>
 
 <script>
 	import { formatDuration } from '../lib/format';
+	import { chapterList } from '../lib/book-model';
+	import { relinkChapters, storedLang, type BookLinks } from '../lib/chapter-links';
 	import {
 		bookProgress,
 		continueTarget,
 		loadProgress,
-		pathOf,
+		chapterIdOf,
 		saveChapterProgress,
 		type BookData,
 	} from '../lib/reading-progress';
@@ -154,11 +168,22 @@ const facts = (b: (typeof books)[number]) =>
 	/* ── Shelf and book pages: show progress ─────────────────────────────── */
 	const dataEl = document.getElementById('books-data');
 	if (dataEl) {
-		const books: BookData[] = JSON.parse(dataEl.textContent!);
+		// Chapters in the reader's chosen language, for the chapter list and for "start"/"continue".
+		const lang = storedLang();
+		const data: (BookLinks & { title: string; href: string })[] = JSON.parse(dataEl.textContent!);
+		relinkChapters(document.querySelector('.sl-markdown-content')!, data, lang);
+		const books: BookData[] = data.map((b) => ({
+			slug: b.slug,
+			title: b.title,
+			href: b.href,
+			chapters: chapterList(b, lang).map(({ version }) => [version.href, version.title, version.minutes]),
+		}));
 		const store = loadProgress();
 		const percent = (f: number) => `${Math.round(f * 100)}%`;
 
 		for (const b of books) {
+			const start = document.querySelector<HTMLAnchorElement>(`[data-book-start="${b.slug}"]`);
+			if (start && b.chapters[0]) start.href = b.chapters[0][0];
 			const progress = bookProgress(b, store);
 			if (!progress.started) continue;
 
@@ -171,7 +196,6 @@ const facts = (b: (typeof books)[number]) =>
 			});
 
 			const target = continueTarget(b, store);
-			const start = document.querySelector<HTMLAnchorElement>(`[data-book-start="${b.slug}"]`);
 			if (start && target && !progress.finished) {
 				start.href = target.href;
 				start.textContent = `Tiếp tục: ${target.title} →`;
@@ -180,7 +204,7 @@ const facts = (b: (typeof books)[number]) =>
 
 		// Chapter list of a book page: ✓ when done, % when started.
 		document.querySelectorAll<HTMLElement>('[data-chapter-state]').forEach((el) => {
-			const chapter = store[pathOf(el.dataset.chapterState!)];
+			const chapter = store[chapterIdOf(el.dataset.chapterState!)!];
 			if (!chapter) return;
 			el.textContent = chapter.done ? '✓' : percent(chapter.max);
 			el.classList.toggle('is-done', chapter.done);
@@ -223,9 +247,9 @@ const facts = (b: (typeof books)[number]) =>
 
 	/* ── Chapter pages: track position, offer to resume ──────────────────── */
 	if (document.querySelector('[data-reading-chapter]')) {
-		const path = location.pathname;
+		const chapterId = chapterIdOf(location.pathname)!;
 		const content = document.querySelector<HTMLElement>('.sl-markdown-content')!;
-		const saved = loadProgress()[path];
+		const saved = loadProgress()[chapterId];
 		let state = saved ?? { pos: 0, max: 0, done: false, at: Date.now() };
 		let dirty = false;
 		// Only a page the reader actually scrolled overwrites the saved position, so opening a chapter
@@ -245,7 +269,7 @@ const facts = (b: (typeof books)[number]) =>
 		const flush = () => {
 			if (!dirty) return;
 			dirty = false;
-			saveChapterProgress(path, state);
+			saveChapterProgress(chapterId, state);
 		};
 
 		let timer: ReturnType<typeof setTimeout> | undefined;
@@ -440,6 +464,23 @@ const facts = (b: (typeof books)[number]) =>
 	.chapter-title {
 		font-size: 0.9375rem;
 		line-height: 1.45;
+	}
+
+	/* "EN"/"VI": the chapter has no version in the listed language, so it opens in the other one. */
+	.chapter-lang {
+		flex-shrink: 0;
+		margin-inline-start: -0.5rem;
+		padding: 0 0.25rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 3px;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--sl-color-gray-3);
+	}
+
+	.chapter-lang[hidden] {
+		display: none;
 	}
 
 	.chapter-time {

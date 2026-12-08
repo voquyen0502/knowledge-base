@@ -1,0 +1,11 @@
+{
+	"_comment": "Links in book text that point outside the site and have no page here, by book slug. scripts/verify-site.mjs reports them as warnings instead of failing. Book text is not rewritten, so they stay. ai-agents-in-depth: code folders of the original ai-agent-book repository.",
+	"ai-agents-in-depth": [
+		"../chapter6/computer-use-open-model/",
+		"../chapter8/AdaptThink/TRAINING_REPORT.md",
+		"../chapter9/browser-use-rpa/",
+		"../chapter9/self-modifying-agent/",
+		"../chapter9/harness-safety-gate/",
+		"../chapter9/self-evolution-eval/"
+	]
+}

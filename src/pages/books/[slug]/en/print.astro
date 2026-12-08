@@ -1,0 +1,15 @@
+---
+// The Original (`en`) print edition of books with `en`: books/<slug>/en/print/ (template: src/components/BookPrint.astro).
+import BookPrint from '../../../../components/BookPrint.astro';
+import { getBooks, printEditions } from '../../../../lib/books';
+
+export async function getStaticPaths() {
+	return (await getBooks()).flatMap((book) =>
+		printEditions(book)
+			.filter((edition) => edition.lang === 'en')
+			.map((edition) => ({ params: { slug: book.slug }, props: { book, edition } }))
+	);
+}
+---
+
+<BookPrint {...Astro.props} />

@@ -5,6 +5,7 @@
 // preview reads the encrypted /search-index.json instead (src/lib/search-index-loader.ts).
 // Ctrl/⌘+K or "/" focuses the box.
 import { Icon } from '@astrojs/starlight/components';
+import LanguageSwitch from './LanguageSwitch.astro';
 import ReaderSettings from './ReaderSettings.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -38,10 +39,11 @@ const searchUrl = `${base}/search/`;
 	</form>
 </div>
 <!-- Lives next to search because this is the only header slot visible on phones too. -->
+<LanguageSwitch />
 <ReaderSettings />
 
 <script>
-	import { chapterLabel, createSearch, hitUrl, snippet, type Results } from '../lib/search-engine';
+	import { chapterLabel, createSearch, hitLang, hitUrl, snippet, type Results } from '../lib/search-engine';
 	import { loadSearchIndex } from '../lib/search-index-loader';
 	import type { SearchIndex } from '../lib/search-index';
 
@@ -105,11 +107,20 @@ const searchUrl = `${base}/search/`;
 			const where = document.createElement('span');
 			where.className = 'search-preview-where';
 			where.textContent = `${index!.books[hit.book]} › ${chapterLabel(index!, hit)}`;
+			const lang = hitLang(index!, hit);
+			if (lang) {
+				const langEl = document.createElement('span');
+				langEl.className = 'search-preview-lang';
+				langEl.textContent = lang.toUpperCase();
+				where.prepend(langEl, ' ');
+			}
 			const title = document.createElement('span');
 			title.className = 'search-preview-title';
 			title.textContent = heading || chapterLabel(index!, hit);
+			if (lang) title.lang = lang;
 			const body = document.createElement('span');
 			body.className = 'search-preview-snippet';
+			if (lang) body.lang = lang;
 			body.append(snippet(text, matchers, 140));
 			link.append(where, title, body);
 			const item = document.createElement('li');
@@ -292,6 +303,16 @@ const searchUrl = `${base}/search/`;
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+
+	/* EN / VI: the language of the chapter version the hit is in. */
+	.search-preview :global(.search-preview-lang) {
+		padding: 0 0.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.25rem;
+		font-size: 0.625rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
 	}
 
 	.search-preview :global(.search-preview-title) {

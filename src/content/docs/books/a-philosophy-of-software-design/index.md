@@ -5,7 +5,6 @@ sidebar:
 book:
   author: "John Ousterhout"
   year: 2021
-  lang: en
   order: 2
   cover: ./cover.jpeg
   description: "This book addresses the topic of software design: how to decompose complex software systems into modules (such as classes and methods) that can be implemented relatively independently."

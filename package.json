@@ -7,10 +7,12 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/offline-assets.mjs",
     "preview": "astro preview",
+    "test": "node --test \"src/**/*.test.ts\"",
     "astro": "astro",
     "encrypt": "node scripts/encrypt.mjs",
     "verify:encryption": "node scripts/verify-encryption.mjs",
-    "build:secure": "npm run build && node scripts/encrypt.mjs && node scripts/verify-encryption.mjs"
+    "verify:site": "node scripts/verify-site.mjs",
+    "build:secure": "npm run build && node scripts/verify-site.mjs && node scripts/encrypt.mjs && node scripts/verify-encryption.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",

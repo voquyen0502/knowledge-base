@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Thêm một cuốn sách từ PDF vào thư viện:  ./add-book "đường/dẫn/tới/sách.pdf"
+# Chạy scripts/add_book.py bằng Python của .venv (cài một lần: pip install -r scripts/requirements.txt).
+set -euo pipefail
+
+if [ $# -ne 1 ] || [ ! -f "$1" ]; then
+	echo 'Cách dùng: ./add-book "sách.pdf"' >&2
+	exit 1
+fi
+pdf=$(realpath "$1")
+cd "$(dirname "$0")"
+
+if [ -x .venv/Scripts/python.exe ]; then # Windows venv (from WSL or Git Bash)
+	python=.venv/Scripts/python.exe
+	if command -v wslpath >/dev/null; then pdf=$(wslpath -w "$pdf"); elif command -v cygpath >/dev/null; then pdf=$(cygpath -w "$pdf"); fi
+elif [ -x .venv/bin/python ]; then
+	python=.venv/bin/python
+else
+	python=python3
+fi
+exec "$python" -X utf8 scripts/add_book.py "$pdf"

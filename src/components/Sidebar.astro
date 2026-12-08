@@ -4,6 +4,8 @@
 import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
 import SidebarList from './SidebarList.astro';
 import { getBooks } from '../lib/books';
+import { chapterList, findVersion, isLang } from '../lib/book-model';
+import { bookLinks } from '../lib/chapter-links';
 
 type Entry = App.Locals['starlightRoute']['sidebar'][number];
 
@@ -19,12 +21,39 @@ const withBookTitles = (entries: Entry[]): Entry[] => {
 		.sort((a, b) => rankOf(a) - rankOf(b))
 		.map((entry) =>
 			entry.type === 'group'
-				? { ...entry, label: title.get(entry.label) ?? entry.label, entries: withBookTitles(entry.entries) }
+				? { ...entry, label: title.get(entry.label) ?? entry.label, entries: withBookTitles(withChapters(entry.label, entry.entries)) }
 				: entry
 		);
 };
+// On a chapter page, every book lists its chapters in the page's language; elsewhere in the default language
+// (vi when translated, else en), switched to the reader's chosen language in the browser (src/lib/chapter-links.ts).
+const routeId = Astro.locals.starlightRoute.id.replace(/\/$/, '');
+const pageLang = findVersion(books, routeId)?.version.lang;
+// A book's chapters in books/<slug>/en/ and vi/ come as sub-groups: list one entry per chapter instead,
+// directly under the book.
+const withChapters = (slug: string, entries: Entry[]): Entry[] => {
+	const book = books.find((b) => b.slug === slug);
+	if (!book) return entries;
+	const chapters = chapterList(book, pageLang).map(
+		({ slug: chapterSlug, version, label }): Entry => ({
+			type: 'link',
+			label: version.title,
+			href: version.href,
+			isCurrent: version.id === routeId,
+			badge: label ? { text: label, variant: 'default' } : undefined,
+			attrs: { 'data-chapter': `${book.slug}/${chapterSlug}` },
+		})
+	);
+	return [...entries.filter((e) => !(e.type === 'group' && isLang(e.label))), ...chapters];
+};
 const sidebar = withBookTitles(Astro.locals.starlightRoute.sidebar);
+const linksJson = pageLang ? undefined : JSON.stringify(books.map(bookLinks)).replace(/</g, '\\u003c');
+// Every chapter id (`<slug>/<chapter>`), for moving old reading progress to chapter ids (src/lib/reading-progress.ts).
+const chapterIds = JSON.stringify(books.flatMap((book) => book.chapters.map((chapter) => `${book.slug}/${chapter.slug}`)));
 ---
+
+<script type="application/json" id="chapter-ids" set:html={chapterIds.replace(/</g, '\\u003c')} />
+{linksJson && <script type="application/json" id="sidebar-book-links" set:html={linksJson} />}
 
 <button
 	type="button"
@@ -46,12 +75,19 @@ const sidebar = withBookTitles(Astro.locals.starlightRoute.sidebar);
 <div class="md:sl-hidden"><MobileMenuFooter /></div>
 
 <script>
-	import { loadProgress, pathOf } from '../lib/reading-progress';
+	import { chapterIdOf, loadProgress } from '../lib/reading-progress';
+	import { relinkChapters, storedLang } from '../lib/chapter-links';
+
+	// Outside chapter pages, chapters are listed in the reader's chosen language.
+	const linksEl = document.getElementById('sidebar-book-links');
+	const sidebarEl = document.getElementById('starlight__sidebar');
+	if (linksEl && sidebarEl) relinkChapters(sidebarEl, JSON.parse(linksEl.textContent!), storedLang());
 
 	// ✓ after chapters read to the end (progress is saved on this device only).
 	const progress = loadProgress();
 	document.querySelectorAll<HTMLAnchorElement>('.sb-link').forEach((link) => {
-		if (progress[pathOf(link.href)]?.done) link.dataset.read = '';
+		const id = chapterIdOf(new URL(link.href).pathname);
+		if (id && progress[id]?.done) link.dataset.read = '';
 	});
 
 	// Desktop show/hide. The saved state is applied before first paint by an inline script in Head.astro.

@@ -1,0 +1,27 @@
+---
+// Old chapter URLs (/books/<slug>/<chapter>/, before the en/ and vi/ folders of ADR 0001) redirect to the
+// chapter's default version. The list comes from the book model, so it follows the content. Lives under
+// books/, so scripts/encrypt.mjs encrypts it like the chapters; the redirect runs once the page is unlocked.
+import { getBooks, legacyRedirects } from '../../../lib/books';
+
+export async function getStaticPaths() {
+	return legacyRedirects(await getBooks()).map(({ book, chapter, to }) => ({ params: { slug: book, chapter }, props: { to } }));
+}
+
+const { to } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Đã chuyển trang</title>
+		<link rel="canonical" href={new URL(to, Astro.site).href} />
+		<meta http-equiv="refresh" content={`0;url=${to}`} />
+		<script is:inline define:vars={{ to }}>location.replace(to + location.hash);</script>
+	</head>
+	<body>
+		<p>Chương này đã chuyển sang <a href={to}>địa chỉ mới</a>.</p>
+	</body>
+</html>

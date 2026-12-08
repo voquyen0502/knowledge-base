@@ -5,6 +5,6 @@ sidebar:
 book:
   author: "Rob Fitzpatrick"
   year: 2013
-  lang: vi
   order: 3
+  cover: ./cover.jpg
 ---

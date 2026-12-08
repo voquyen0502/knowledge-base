@@ -1,0 +1,93 @@
+---
+// EN/VI button in the header, on chapters that have both versions only (spec: Nút EN/VI). A plain link to the
+// other version; the script remembers the chosen language (src/lib/language-preference.ts) and adds the index
+// of the heading being read, and the other version scrolls to its heading with that index
+// (src/lib/language-switch.ts).
+import { getBooks } from '../lib/books';
+import { findVersion, LANGUAGE_LABELS, versionsOf } from '../lib/book-model';
+
+const id = Astro.locals.starlightRoute.id.replace(/\/$/, '');
+const books = id.startsWith('books/') ? await getBooks() : [];
+const found = findVersion(books, id);
+const current = found?.version;
+const other = found && versionsOf(found.chapter.versions).find((version) => version !== current);
+const label = current && other && `Đang đọc bản ${LANGUAGE_LABELS[current.lang]}. Chuyển sang bản ${LANGUAGE_LABELS[other.lang]}`;
+---
+
+{
+	current && other && (
+		<a class="lang-switch" href={other.href} data-lang-switch={other.lang} aria-label={label} title={label}>
+			<span class="lang-switch-current">{current.lang.toUpperCase()}</span>
+			<span class="lang-switch-arrow" aria-hidden="true">→</span>
+			<span>{other.lang.toUpperCase()}</span>
+		</a>
+	)
+}
+
+<script>
+	import { isLang } from '../lib/book-model';
+	import { writePreferredLang } from '../lib/language-preference';
+	import { CONTENT_HEADINGS, HEADING_PARAM, headingFromSearch, headingIndexAt, switchHref } from '../lib/language-switch';
+
+	const link = document.querySelector<HTMLAnchorElement>('[data-lang-switch]');
+	if (link) {
+		const headings = () => [...document.querySelectorAll<HTMLElement>(CONTENT_HEADINGS)];
+		// Where a heading lands when scrolled to (Starlight's scroll-padding-top under the header), plus a few px.
+		const readingLine = () => (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 4;
+		const otherHref = link.href;
+
+		link.addEventListener('click', () => {
+			const lang = link.dataset.langSwitch;
+			if (isLang(lang)) writePreferredLang(localStorage, lang);
+			const index = headingIndexAt(
+				headings().map((h) => h.getBoundingClientRect().top),
+				readingLine()
+			);
+			link.href = switchHref(otherHref, index); // the default navigation follows the updated href
+		});
+
+		const index = headingFromSearch(location.search);
+		if (index !== undefined) {
+			const params = new URLSearchParams(location.search);
+			params.delete(HEADING_PARAM);
+			const query = params.toString();
+			history.replaceState(history.state, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+			const target = headings()[index];
+			if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+			else console.warn(`[lang-switch] no heading #${index} in this chapter (${headings().length} headings)`);
+		}
+	}
+</script>
+
+<style>
+	.lang-switch {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.25rem;
+		min-width: 2.75rem; /* 44px touch target */
+		min-height: 2.75rem;
+		padding: 0 0.5rem;
+		border-radius: 6px;
+		color: var(--sl-color-gray-3);
+		font-family: var(--sl-font);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.03em;
+		text-decoration: none;
+		white-space: nowrap;
+	}
+
+	.lang-switch:hover {
+		color: var(--sl-color-white);
+		background: color-mix(in srgb, var(--sl-color-white) 6%, transparent);
+	}
+
+	.lang-switch-current {
+		color: var(--sl-color-white);
+	}
+
+	.lang-switch-arrow {
+		font-weight: 400;
+	}
+</style>

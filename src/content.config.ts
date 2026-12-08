@@ -16,8 +16,6 @@ export const collections = {
 						.object({
 							author: z.string().optional(),
 							year: z.number().int().optional(),
-							/** Language of the book text. */
-							lang: z.enum(['vi', 'en']).optional(),
 							/** Path relative to index.md, e.g. ./cover.jpeg. Without it a typographic cover is drawn. */
 							cover: image().optional(),
 							description: z.string().optional(),
