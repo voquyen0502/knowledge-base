@@ -64,7 +64,30 @@ export const languagesLabel = (languages: Lang[]) => languages.map((lang) => LAN
 /** The version a chapter opens in by default: `vi` if translated, else `en`. */
 export const defaultVersion = (chapter: Chapter): ChapterVersion => (chapter.versions.vi ?? chapter.versions.en)!;
 
-const CODE_BLOCK = /^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gm;
+/** A book's chapters as the sidebar and the book page list them in one language. */
+export interface ListedChapter<V> {
+	version: V;
+	/** "EN"/"VI" when the chapter has no version in the list's language and this one is shown instead. */
+	label?: string;
+}
+
+/**
+ * One entry per chapter, in `lang` when the book has it (else the book's default language); a chapter without a
+ * version in that language shows its other version, labelled. Structural types, so the browser can pass the
+ * JSON it was given.
+ */
+export function chapterList<V extends { lang: Lang }>(
+	book: { lang: Lang; languages: Lang[]; chapters: { versions: Partial<Record<Lang, V>> }[] },
+	lang: Lang | undefined,
+): ListedChapter<V>[] {
+	const listLang = lang && book.languages.includes(lang) ? lang : book.lang;
+	return book.chapters.map(({ versions }) => {
+		const version = (versions[listLang] ?? versions.vi ?? versions.en)!;
+		return version.lang === listLang ? { version } : { version, label: version.lang.toUpperCase() };
+	});
+}
+
+const CODE_BLOCK =/^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gm;
 
 const countWords = (markdown: string) =>
 	markdown

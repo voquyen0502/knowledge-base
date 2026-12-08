@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildBooks, languagesLabel, legacyRedirects, printEditions, type BookEntry } from './book-model.ts';
+import { buildBooks, chapterList, languagesLabel, legacyRedirects, printEditions, type BookEntry } from './book-model.ts';
 
 const page = (id: string, title: string, extra: Partial<BookEntry['data']> = {}, body = ''): BookEntry => ({
 	id,
@@ -231,4 +231,54 @@ test('print editions: vi at /print/ with en fallback per chapter, the Original a
 		['en', '/base/books/b/en/print/', ['books/b/en/ch01']],
 	]);
 	assert.deepEqual(show(viOnly), [['vi', '/base/books/c/print/', ['books/c/vi/ch01']]]);
+});
+
+const partlyTranslated = () =>
+	buildBooks(
+		[
+			page('books/b', 'Book', { book: {} }),
+			page('books/b/en/ch01', 'One', { sidebar: { order: 1 } }),
+			page('books/b/vi/ch01', 'Một', { sidebar: { order: 1 } }),
+			page('books/b/en/ch02', 'Two', { sidebar: { order: 2 } }),
+			page('books/b/vi/ch03', 'Ba', { sidebar: { order: 3 } }),
+		],
+		'',
+	)[0];
+const listed = (items: ReturnType<typeof chapterList>) =>
+	items.map(({ version, label }) => [version.href, version.title, label]);
+
+test('the vi chapter list shows untranslated chapters in en, labelled "EN"', () => {
+	assert.deepEqual(listed(chapterList(partlyTranslated(), 'vi')), [
+		['/books/b/vi/ch01/', 'Một', undefined],
+		['/books/b/en/ch02/', 'Two', 'EN'],
+		['/books/b/vi/ch03/', 'Ba', undefined],
+	]);
+});
+
+test('the en chapter list shows chapters without an en version in vi, labelled "VI"', () => {
+	assert.deepEqual(listed(chapterList(partlyTranslated(), 'en')), [
+		['/books/b/en/ch01/', 'One', undefined],
+		['/books/b/en/ch02/', 'Two', undefined],
+		['/books/b/vi/ch03/', 'Ba', 'VI'],
+	]);
+});
+
+test('without a chosen language, chapters open in vi when translated, else en, labelled like the vi list', () => {
+	assert.deepEqual(listed(chapterList(partlyTranslated(), undefined)), [
+		['/books/b/vi/ch01/', 'Một', undefined],
+		['/books/b/en/ch02/', 'Two', 'EN'],
+		['/books/b/vi/ch03/', 'Ba', undefined],
+	]);
+});
+
+test('a book only in en lists its en chapters without labels, whatever language was chosen', () => {
+	const [book] = buildBooks(
+		[page('books/e', 'E', { book: {} }), page('books/e/en/ch01', 'One'), page('books/e/en/ch02', 'Two')],
+		'',
+	);
+	for (const lang of ['vi', 'en', undefined] as const)
+		assert.deepEqual(listed(chapterList(book, lang)), [
+			['/books/e/en/ch01/', 'One', undefined],
+			['/books/e/en/ch02/', 'Two', undefined],
+		]);
 });

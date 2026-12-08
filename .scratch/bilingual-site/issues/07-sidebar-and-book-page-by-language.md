@@ -4,7 +4,7 @@
 
 **Blocked by:** 05 (AI Agents in Depth có bản gốc).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Mục lục ở trang `en` của AI Agents chỉ có Chapter `en`; ở trang `vi` chỉ có Chapter `vi`
 - [ ] Book chỉ có `en` (Release It!) hiện mục lục `en` bình thường ở mọi nơi
