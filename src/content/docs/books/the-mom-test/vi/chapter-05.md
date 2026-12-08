@@ -1,227 +1,213 @@
 ---
-title: "CHAPTER FIVE Commitment and advancement"
+title: "CHƯƠNG NĂM Cam kết cụ thể và bước tiến triển thực tế"
 sidebar:
   order: 6
 ---
 
-Once we've learned the key facts about our industry and customers, it’s time to zoom in again and start revealing our idea and showing some product. The bad news is that this invites nefarious compliments. The _good_ news is that since we have the beginnings of a product, we're now in a position to cut through the false positives by asking for commitments. 
+Một khi đã nắm được những sự thật cốt lõi về ngành và khách hàng, đã đến lúc bạn thu hẹp phạm vi trở lại, bắt đầu tiết lộ ý tưởng và cho họ xem qua sản phẩm. Tin xấu là việc này sẽ rước về hàng tá lời khen xã giao độc hại. Nhưng tin *tốt* là vì đã có trong tay những hình hài đầu tiên của sản phẩm, giờ đây bạn đã ở thế chủ động để gạt bỏ các tín hiệu tích cực giả bằng cách yêu cầu những cam kết cụ thể.
 
-In sales, moving a sales relationship to the next stage is called "advancement". It's like pushing a customer into the next step of your real-world acquisition funnel. They'll either move forward or make it clear that they're not a customer. Both are good results for your learning. 
+Trong bán hàng, việc đưa mối quan hệ với khách hàng sang giai đoạn tiếp theo được gọi là "bước tiến triển thực tế" (advancement). Nó giống như việc đẩy khách hàng sang nấc thang kế tiếp trong phễu thu hút khách hàng ngoài đời thực của bạn vậy. Họ sẽ phải chọn: hoặc là tiến tới, hoặc là bộc lộ rõ ràng rằng họ không phải khách hàng của bạn. Dù kết quả nào xảy ra thì cũng đều có giá trị cho quá trình tìm hiểu của bạn.
 
-When you fail to push for advancement, you end up with zombie leads: potential customers (or investors) who keep taking meetings with you and saying nice things, but who never seem to cut a check. It's like your startup has been friend-zoned. Thankfully, you caused it, and _that_ means you can fix it. It's a consequence of being clingy and fearing rejection. By giving them a clear chance to either commit or reject us, we get out of the friend-zone and can  
+Nếu không quyết liệt thúc đẩy bước tiến triển thực tế, bạn sẽ ôm trọn một đống khách hàng tiềm năng "xác sống" (zombie leads): những khách hàng (hoặc nhà đầu tư) cứ gặp mặt bạn hết lần này đến lần khác, buông toàn lời hay ý đẹp, nhưng chẳng bao giờ chịu rút ví. Cảm giác giống hệt như startup của bạn bị đưa vào vùng "friend-zone" vậy. May thay, chính bạn là người gây ra tình trạng này, và *điều đó* có nghĩa là bạn hoàn toàn có thể sửa được. Đây là hệ quả của việc quá bám víu và sợ bị từ chối. Bằng cách trao cho họ một cơ hội rõ ràng để hoặc là cam kết cụ thể, hoặc là từ chối thẳng thừng, chúng ta sẽ thoát khỏi vùng friend-zone và nhận diện được đâu mới là khách hàng tiềm năng thực thụ.
 
-identify the real leads. 
+Như mọi khi, bạn không cần phải cố thuyết phục tất cả mọi người thích thứ mình đang làm. Khi đã lấy được thông tin mình cần (kể cả khi thông tin đó là họ chẳng hề quan tâm), bạn có thể rời đi. Nhưng đến một thời điểm nhất định, bạn bắt buộc phải đặt họ vào thế phải ra quyết định để có được câu trả lời rõ ràng đó.
 
-As always, you’re not trying to convince every person to like what you’re doing. When you’ve got the information you came for (even if it’s that they don’t care), you can leave. But at some point, you do need to put them to a decision in order to get it. 
+###### **Triệu chứng nhận biết:**
 
-###### **Symptoms:** 
+- Một pipeline toàn những khách hàng tiềm năng "xác sống" (zombie leads)
 
-- A pipeline of zombie leads 
+- Kết thúc các buổi gặp giới thiệu sản phẩm bằng một lời khen xã giao
 
-- Ending product meetings with a compliment 
+- Kết thúc các buổi gặp giới thiệu sản phẩm mà không có bước tiếp theo rõ ràng nào
 
-- Ending product meetings with no clear next steps 
+- Những buổi gặp mặt "diễn ra rất suôn sẻ"
 
-- Meetings which "went well" 
+- Họ chưa hề đánh đổi bất cứ thứ gì có giá trị
 
-- They haven't given up anything of value 
+Trong bối cảnh tìm hiểu khách hàng mà tôi đang đề cập, cam kết cụ thể và bước tiến triển thực tế là hai khái niệm tách biệt nhưng giao thoa rất nhiều và thường đi liền với nhau.
 
-As I use them in a customer learning context, commitment and advancement are separate concepts which overlap quite a lot and tend to appear together. 
+- Cam kết cụ thể — Họ chứng minh mình nghiêm túc bằng cách đánh đổi một thứ gì đó có giá trị với họ, chẳng hạn như thời gian, danh tiếng hoặc tiền bạc.
 
-- Commitment — They are showing they’re serious by giving up something they value such as time, reputation, or money. 
+- Bước tiến triển thực tế — Họ dịch chuyển sang nấc thang tiếp theo trong phễu bán hàng thực tế của bạn và tiến gần hơn tới việc chốt đơn.
 
-- Advancement — They are moving to the next step of your real-world funnel and getting closer to a sale. 
+Cam kết cụ thể và bước tiến triển thực tế thường song hành cùng nhau. Chẳng hạn, để tiến tới bước tiếp theo (bước tiến triển thực tế), có thể bạn sẽ cần người liên hệ giới thiệu bạn với sếp của họ (cam kết bằng danh tiếng). Vì vậy, xét theo mục đích của chúng ta, hai khái niệm này có chức năng tương đương nhau và tôi sẽ gộp chung chúng làm một trong các phần tiếp theo.
 
-Commitment and advancement often arrive hand-in-hand. For example, to move to the next step (advancement), you might need an introduction to your contact’s boss (reputation commitment). As such, they are functionally equivalent for our purposes and I’m going to blur them into one concept for the following sections. 
+_Quy tắc bỏ túi:_ Những "khách hàng" cứ tỏ ra thân thiện nhưng chẳng bao giờ chịu mua hàng chính là nguồn phát ra những tín hiệu mập mờ nguy hiểm nhất.
 
-_Quy tắc bỏ túi:_ “Customers” who keep being friendly but aren’t ever going to buy are a particularly dangerous source of mixed signals. 
+## **Cuộc họp chỉ có thành công hoặc thất bại**
 
-## **Meetings succeed or fail**  
+Tôi đã mất nhiều năm mới ngộ ra rằng chẳng có cái gọi là một cuộc họp "diễn ra suôn sẻ" chung chung cả. Mọi cuộc họp chỉ có thể thành công hoặc thất bại. Bạn đã thua cuộc ngay khi rời đi mà trong tay chỉ có một lời khen xã giao hoặc một chiêu bài trì hoãn. Dù ta dễ dàng nhận ra những câu từ chối lộ liễu kiểu *"Để qua lễ rồi tính tiếp nhé... Đừng gọi tôi, tôi sẽ chủ động gọi lại"*, nhưng hằng ngày ta vẫn dễ dãi nuốt trôi những phiên bản tinh vi hơn của chúng.
 
-It took me years to learn that there’s no such thing as a meeting which just "went well". Every meeting either succeeds or fails. You've lost the meeting when you leave with a compliment or a stalling tactic. While we might spot something as blatant as "Let's talk again after the holidays... Don't call me, I'll call you," we accept the more subtle versions every day. 
+Một cuộc họp chỉ thành công khi nó khép lại bằng một cam kết cụ thể để tiến sang bước tiếp theo. Nhưng bạn phải ép bằng được cái kết cục này, nếu không cuộc họp sẽ trôi tuột vào cõi mộng mơ và hoàn thành sứ mệnh muôn thuở của nó: đốt thời gian của tất cả mọi người.
 
-A meeting has succeeded when it ends with a commitment to advance to the next step. But you have to force this resolution or the meetings drift along in lala-land while performing their ancient duty: wasting everyone’s time. 
+Nếu ra về với những câu trả lời ậm ừ vô thưởng vô phạt, tôi cá là bạn đang sập một hoặc cả hai cái bẫy sau:
 
-If you leave with worthless wishy washiness, I'd bet you're falling for one or both of the following traps: 
+1. Bạn đang hỏi ý kiến họ về ý tưởng của mình (tức là đi câu lời khen xã giao)
 
-1. You're asking for their opinion about your idea (e.g. fishing for compliments) 
+2. Bạn không hề yêu cầu một cam kết cụ thể hay các bước tiếp theo rõ ràng
 
-2. You're not asking for a clear commitment or next steps 
+Giờ thì bạn đã biết cách xử lý những lời khen xã giao rồi đấy: gạt đi, phớt lờ nó và quay lại vấn đề chính. Việc chốt cam kết cũng dễ làm chủ y như vậy, một khi ta biết rõ mình đang tìm kiếm thứ gì. Đôi khi ta ra về tay trắng không có cam kết là vì ta đã mở lời đề nghị nhưng bị từ chối. Buồn thật đấy, nhưng chuyện đó rất bình thường. Không phải ai cũng sẽ chuyển đổi thành khách hàng, và ít nhất giờ bạn đã biết rõ vị thế của mình đang ở đâu. Bạn vừa thu được một điểm dữ liệu phủ định cực kỳ đắt giá.
 
-You know how to deal with compliments by now: deflect, ignore, and get back to business. Commitments are similarly easy to master, once we know what we’re looking for. When we leave without a commitment, sometimes it’s because we asked and got rejected. That’s sad, but it happens. Not everyone is going to convert and at least you now know where you stand. You have a strong negative data point. 
+Thất bại thực sự nằm ở cái bẫy số 2 phía trên: thậm chí còn chẳng dám mở lời. Tôi không bao giờ coi việc bị từ chối là thất bại thực sự. Nhưng không dám hỏi thì chắc chắn là thất bại. Điều này xảy ra vì bạn né tránh câu hỏi đáng sợ đó, hoặc vì chính bạn cũng chưa nghĩ ra bước tiếp theo nên là gì.
 
-The real failure is listed above as #2: not even asking. I never consider rejection to be a real failure. But not asking certainly is. This can happen because you avoid the scary question or because you haven’t figured out what the next steps should be. 
+Cam kết cực kỳ quan trọng. Nó cho ta biết người đối diện có đang nói thật lòng hay không. Họ càng chịu đánh đổi nhiều cho ta, ta càng có cơ sở để tin vào những gì họ nói.
 
-Commitment is important. It tells us whether people are actually telling the truth. The more they give us, the more we can trust what they say. 
+_Quy tắc bỏ túi:_ Nếu bước ra khỏi một cuộc họp sản phẩm hoặc bán hàng mà bạn không biết chuyện gì sẽ diễn ra tiếp theo, thì cuộc họp đó hoàn toàn vô nghĩa.
 
-_Quy tắc bỏ túi:_ If you don’t know what happens next after a product or sales meeting, the meeting was pointless.  
+## **Các loại "tiền tệ" trong cuộc trò chuyện**
 
-## **The currencies of conversation** 
+Cam kết có thể là tiền mặt, nhưng không nhất thiết lúc nào cũng phải là tiền. Hãy nhìn nhận nó dưới góc độ tiền tệ—họ đang chấp nhận đánh đổi thứ gì vì bạn? Một lời khen xã giao chẳng khiến họ mất mát gì, nên nó hoàn toàn vô giá trị và chẳng mang lại chút dữ liệu nào. Các loại tiền tệ chính bao gồm: thời gian, rủi ro uy tín và tiền mặt.
 
-Commitment can be cash, but doesn’t have to be. Think of it in terms of currency—what are they giving up for you? A compliment costs them nothing, so it’s worth nothing and carries no data. The major currencies are time, reputation risk, and cash. 
+Cam kết bằng thời gian có thể bao gồm:
 
-A time commitment could include: 
+- Một buổi họp tiếp theo có thời gian cụ thể và mục tiêu rõ ràng
 
-- Clear next meeting with known goals 
+- Ngồi xuống cùng góp ý chi tiết cho bản wireframe
 
-- Sitting down to give feedback on wireframes 
+- Tự tay dùng thử sản phẩm trong một khoảng thời gian đủ dài
 
-- Using a trial themselves for a non-trivial period 
+Cam kết bằng rủi ro uy tín có thể là:
 
-Reputation risk commitments might be: 
+- Giới thiệu bạn với đồng nghiệp hoặc đội nhóm của họ
 
-- Intro to peers or team 
+- Giới thiệu bạn với người có quyền quyết định (sếp, vợ/chồng, luật sư)
 
-- Intro to a decision maker (boss, spouse, lawyer) 
+- Đứng ra chia sẻ lời chứng thực công khai hoặc làm case study
 
-- Giving a public testimonial or case study 
+Cam kết tài chính thì dễ hình dung hơn, bao gồm:
 
-Financial commitments are easier to imagine and include: 
+- Thư bày tỏ ý định mua hàng (thỏa thuận danh dự chưa mang tính pháp lý về việc sẽ mua sản phẩm)
 
-- Letter of intent (non-legal but gentlemanly agreement to purchase) 
+- Đặt hàng trước
 
-- Pre-order 
+- Đặt cọc tiền
 
-- Deposit 
+Đôi khi, những cam kết nặng ký sẽ kết hợp nhiều loại tiền tệ cùng lúc, chẳng hạn như việc ai đó đồng ý cho cả team dùng thử bản trả phí—tức là họ đang đặt cược cả thời gian, tiền bạc lẫn uy tín của bản thân.
 
-Sometimes, strong commitments combine multiple currencies, such as someone agreeing to run a paid trial with their whole team, thus risking their time, money, and reputation. 
+Cũng giống như lời khen xã giao không phải là dữ liệu khi bạn đang tìm hiểu vấn đề, chúng cũng chẳng phải là bước tiến triển thực tế khi bạn đang kiểm chứng sản phẩm. Dù vậy, nghe được một lời khen sáo rỗng vẫn có ích—đó là một lá cờ cảnh báo rằng người đối diện đang tìm cách tống khứ bạn cho xong chuyện.
 
-Just like compliments aren’t data when you’re trying to learn about a problem, they also aren’t progress when you’re trying to validate a product. Hearing a  
+_Quy tắc bỏ túi:_ Họ càng chịu đánh đổi nhiều, bạn càng có thể tin vào những lời có cánh của họ.
 
-compliment can still be useful though—it’s a warning flag that the person you’re talking to is trying to get rid of you. 
+## **Cuộc gặp tốt / Cuộc gặp tệ**
 
-_Quy tắc bỏ túi:_ The more they’re giving up, the more seriously you can take their kind words. 
+Đến giờ đố vui rồi đây. Chúng ta vừa kết thúc một cuộc gặp. Nhưng kết quả thế nào? Đó là cuộc gặp tốt hay tệ? Tại sao? Và nếu tệ, chúng ta có thể làm gì để cứu vãn?
 
-## **Good meeting / bad meeting** 
+Hãy suy nghĩ về danh sách các cuộc gặp dưới đây rồi lật sang trang tiếp theo để cùng mổ xẻ nhé.
 
-Game time again. We just had a meeting. But how did it go? Were they good meetings or bad meetings? Why? And if they’re bad, what can we do to fix them? 
+“Cái này hay quá. Tôi thích lắm!”
 
-Have a think about the meetings listed below and then turn the page for further discussion. 
+“Trông ổn đấy. Khi nào ra mắt thì báo tôi nhé.”
 
-“That’s so cool. I love it!” 
+“Tôi có vài người quen có thể giới thiệu cho bạn khi nào bạn sẵn sàng.” “Các bước tiếp theo là gì?” “Tôi chắc chắn sẽ mua cái này.” “Khi nào chúng ta có thể bắt đầu dùng thử?” “Tôi mua bản mẫu này được không?”
 
-“Looks great. Let me know when it launches.” 
+“Khi nào bạn có thể quay lại để nói chuyện với những người còn lại trong nhóm?”
 
-“There are a couple people I can intro you to when you’re ready.” “What are the next steps?” “I would definitely buy that.” “When can we start the trial?” “Can I buy the prototype?” 
+#### **"Cái này hay quá. Tôi thích lắm!"**
 
-“When can you come back to talk to the rest of the team?”  
+**Cuộc gặp tệ.** Một lời khen xã giao thuần túy, không pha tạp. Câu này có thể làm bạn sướng rơn, nhưng lượng dữ liệu thu về chính xác là con số không tròn trĩnh. Dù sao thì ít nhất bạn cũng không tự hại mình với câu này, vì nó rành rành là lời nói bâng quơ.
 
-#### **"That's so cool. I love it!"** 
+Để khắc phục, hãy gạt lời khen sang một bên và quay lại vấn đề chính.
 
-**Bad meeting** . Pure, unadulterated compliment. This may make you feel good, but there is precisely zero data here. But at least you won’t hurt yourself on this one since it’s so obviously fluff. 
+#### **"Trông ổn đấy. Khi nào ra mắt thì báo tôi nhé."**
 
-To fix it, deflect the compliment and get back to business. 
+**Cuộc gặp tệ.** Một lời khen sáo rỗng kèm theo chiêu bài câu giờ là cách kinh điển để kết thúc một buổi pitch cho thứ mà họ chẳng bao giờ định mua. Câu này có muôn hình vạn trạng, nhưng tựu trung đều là cách nói lịch sự của: “Đừng gọi cho tôi, tôi sẽ tự gọi cho bạn.”
 
-#### **"Looks great. Let me know when it launches."** 
+Sai lầm chí mạng bạn có thể mắc phải ở đây là nhầm lẫn màn khen-rồi-câu-giờ này với một đơn đặt hàng trước (“Anh ấy bảo khi nào ra mắt sẽ mua mà!”).
 
-**Bad meeting.** A compliment plus a stalling tactic is the classic way to end a pitch for something you’re never going to buy. This comes in a lot of flavours, but they’re all basically a polite way to say, “Don’t call me, I’ll call you.” 
+Để khắc phục, tôi sẽ tìm một cam kết cụ thể có thể yêu cầu ngay hôm nay. Nếu đang ở giai đoạn rất sớm, tôi có thể xin được giới thiệu với sếp của anh ấy, đội ngũ kỹ thuật hoặc người nắm ngân sách để đảm bảo tôi hiểu trọn vẹn nhu cầu của họ. Nếu sản phẩm đã đi xa hơn một chút trong quá trình phát triển, tôi có thể thúc đẩy anh ấy đồng ý trở thành một trong những người dùng bản alpha, triển khai thử cho một nhóm nhỏ trong công ty và làm case study cho ngày ra mắt. Nếu tôi đánh trúng một vấn đề có thật, anh ấy sẽ chớp ngay lấy cơ hội để giải quyết việc ngay hôm nay và được trải nghiệm sớm.
 
-The big error you can make here is to mistake this compliment-stall for a preorder (“He said he’ll buy it when it launches!”). 
+#### **"Tôi có vài người quen có thể giới thiệu cho bạn khi nào bạn sẵn sàng."**
 
-To fix it, I’d look for a commitment I could ask for today. If I was very early stage, I might ask for an introduction to his boss or tech team or the budgetholder so I can make sure I fully understand their needs. If I was slightly further through development, I might push him to agree to be one of our alpha users and to roll it out to some subset of their team and be a case study for launch. If I’ve hit on a real problem, he’ll jump at the chance to start making progress today and get early access. 
+**Cuộc gặp tệ.** Có chút dữ liệu ở đây đấy, nhưng có lẽ không nhiều như bạn kỳ vọng ban đầu đâu. Nhìn ở mặt tích cực, ít nhất bạn biết anh ta không nghĩ bạn bị điên hoàn toàn, nếu không anh ta đã chẳng đưa ra lời đề nghị bâng quơ đó (trừ khi anh ta chỉ đang khoe mẽ mối quan hệ). Vấn đề nằm ở chỗ lời hứa này quá chung chung nên nó là một tín hiệu vô giá trị.
 
-#### **"There are a couple people I can introduce you to when you're ready."** 
+Để khắc phục, hãy cố gắng biến những lời hứa mơ hồ thành thứ gì đó cụ thể hơn. Càng cụ thể, bạn càng có cơ sở để tin tưởng. Ví dụ: anh ta muốn giới thiệu bạn với ai và “sẵn sàng” nghĩa là như thế nào? Và tại sao anh ta không thể giới thiệu ngay bây giờ? Làm vậy không phải là sỗ sàng. Bạn không có quyền mặc nhiên đòi hỏi danh bạ của người khác. Nhưng bạn cần phân biệt rạch ròi giữa một lời đề nghị thực tâm và một cử chỉ xã giao lịch sự. Biết được thế nào là “sẵn sàng” cũng giúp bạn định hình rõ hơn các mục tiêu ngắn hạn của mình.
 
-**Bad meeting.** There’s some data here, but probably not as much as you  
+#### **"Các bước tiếp theo là gì?"**
 
-initially hope. On the bright side, at least you know he doesn’t think you’re completely nuts or he wouldn’t have even made the fluffy offer (unless he’s just name dropping). The problem is that the promise is so generic that it’s a worthless signal. 
+**Cuộc gặp tốt.** Một cái kết kinh điển cho một cuộc gặp chất lượng. Để thành công, một cuộc gặp không nhất thiết phải kết thúc bằng tờ séc nằm gọn trong túi bạn. Nó chỉ cần tạo ra bước tiến triển thực tế sang giai đoạn tiếp theo, bất kể đó là gì.
 
-To fix it, try to convert fuzzy promises into something more concrete. The more specific it is, the more seriously you can take it. For example: who does he want to introduce you to and what does “ready” mean? And why can’t he make the intro now? This isn’t about being pushy. You don’t have manifest destiny over his rolodex. But you do need to distinguish between legitimate offers and polite gesturing. Knowing what “ready” means can also give you a better sense of what your short-term goals should be. 
+Cần lưu ý rằng bạn phải biết rõ các bước tiếp theo của mình là gì thì mới tận dụng được câu hỏi này. Nếu bạn buộc phải đáp lại kiểu: “Để tôi suy nghĩ thêm rồi báo lại bạn nhé”, thì chính tay bạn đã phá hỏng một cuộc gặp vốn dĩ đang rất tốt đẹp.
 
-#### **"What are the next steps?"** 
+Tất nhiên, ngay cả những bước tiếp theo rõ ràng cũng có thể là lời nói dối. Mọi thứ đều có thể là dối trá. Nhưng với các bước tiếp theo đã nằm trong tay, ít nhất bạn vẫn còn cơ hội chiến đấu.
 
-**Good meeting.** A classic good meeting conclusion. To succeed, a meeting doesn’t need to end with a check in your pocket. It just needs to advance to the next step, whatever that is. 
+#### **"Tôi chắc chắn sẽ mua thứ đó."**
 
-It's worth noting that you need to know your next steps to benefit from this. If you have to say, “Let me have a think about that and get back to you,” then you’ve ruined a perfectly good meeting. 
+**Cuộc gặp thất bại.** Nguy hiểm đấy! Phải công nhận là câu này cũng có chút tín hiệu, nhưng nguy cơ dính tín hiệu tích cực giả cao ngất ngưởng. Chính câu trả lời bị hiểu sai này đã nhấn chìm startup đầu tiên tôi từng làm việc, thổi bay tận 10 triệu đô.
 
-Of course, even clear next steps can be a lie. Everything can be a lie. But with next steps in your pocket, you've got a fighting chance. 
+Để khắc phục, bạn cần chuyển từ những lời hứa suông trong tương lai sang các cam kết cụ thể ngay ở hiện tại. Chẳng hạn, bạn có thể xin thư bày tỏ ý định hợp tác, đề nghị mua trước hoặc đặt cọc, hay nhờ giới thiệu với những người có quyền quyết định và thành viên khác trong đội ngũ của họ. Kickstarter tuyệt vời ở chỗ nó ép những khách hàng từng vỗ ngực "tôi sẽ mua" phải thực sự rút thẻ tín dụng ra và cam kết cụ thể.
 
-#### **"I would definitely buy that."** 
+#### **"Khi nào chúng tôi có thể bắt đầu dùng thử?"**
 
-**Bad meeting.** Danger! There’s admittedly some signal here, but the false positive danger is off the charts. This is the mis-interpreted answer which sunk the first startup I worked at to the tune of ten million bucks.  
+**Có thể là một cuộc gặp tốt.** Khác với câu “bao giờ thì ra mắt” vốn thường là một cách thoái thác, “Khi nào chúng tôi có thể bắt đầu” lại là một bước tiến triển thực tế. Cài đặt phần mềm mới và đào tạo nhân viên sử dụng là chuyện hệ trọng đối với hầu hết doanh nghiệp. Ngay cả một bản dùng thử "miễn phí" cũng có thể ngốn của họ cả đống tiền. Tuy nhiên, trong một số trường hợp, "dùng thử" phần mềm chẳng tốn kém gì cả, đặc biệt là với người dùng cá nhân. Ví dụ, chính tôi đã "dùng thử" vô số ứng dụng CRM (quản lý danh bạ khách hàng). Chỉ mất mười giây để đăng nhập, ngó nghiêng xung quanh, rồi không bao giờ nghĩ tới nó nữa.
 
-To fix it, you need to shift from fuzzy future promises into concrete current commitments. For example, you could ask for a letter of intent, a pre-purchase or deposit, or intros to other decision makers and team members. Kickstarter is so wonderful because it forces customers who say they would buy it to actually pull out a credit card and commit. 
+Như mọi khi, hãy tư duy theo đơn vị trao đổi giá trị. Họ đang phải đánh đổi thứ gì để dùng thử sản phẩm? Nếu bản dùng thử của bạn quá "rẻ" để trải nghiệm, hãy tìm cách tăng chi phí đánh đổi của nó lên. Chẳng hạn, bạn có thể đề nghị viết một bài case study về họ sau 2 tuần sử dụng. Hoặc yêu cầu họ hứa sẽ dùng thử cùng cả đội ngũ trong ít nhất một tuần. Nếu sản phẩm của bạn đã hoàn thiện hơn, bạn có thể yêu cầu nhập thẻ tín dụng trước và chỉ miễn phí nếu họ hủy trong vòng 30 ngày. Họ càng phải đánh đổi nhiều vì bạn, bạn càng có thể tin tưởng vào sự kiểm chứng từ họ.
 
-#### **"When can we start the trial?"** 
+#### **"Tôi mua luôn bản mẫu này được không?"**
 
-**Maybe a good meeting.** Unlike “when does it launch," which is usually a stall, “When can we start” is a step forward. Setting up new software and training staff to use it is a big deal for most businesses. Even a "free" trial can cost them serious money. However, in some cases, "trying" software costs nothing, especially for individuals. For example, I've “tried” countless CRM (contact management) apps. It takes ten seconds to log in, look around, and never think about it again. 
+**Cuộc gặp xuất sắc.** Cái kết mỹ mãn nhất tôi từng thấy trong một buổi gặp mặt là câu nói hiếm khi được nghe nhưng lúc nào cũng đáng trân trọng: “Tôi mua luôn bản mẫu này được không?”
 
-As always, think in terms of currency. What are they giving up to try it out? If your trial is too "cheap" to try, you can try to increase the cost of it. For example, you could ask to write a case study about them after they've spent 2 weeks using it. Or you could get them to promise to try using it with their team for at least a week. If you've got a more developed product, you can take their credit card and just charge them nothing if they cancel within 30 days. The more they are giving up for you, the more seriously you can take their validation. 
+Có lần, một nhà thiết kế sản phẩm khoe với tôi chiếc chân máy điện thoại cực kỳ thông minh mà anh ta đang làm. Anh ta vừa demo bản mẫu in 3D xong là tôi hỏi ngay giá bao nhiêu để mua đứt luôn cái mẫu đó. Anh ta bật cười và bảo mình đã làm tới cả tá bản mẫu rồi vì ai xem xong cũng đòi mua lại. Đó chính là một tín hiệu tốt.
 
-#### **"Can I buy the prototype?"** 
+#### **"Khi nào bạn có thể quay lại để trao đổi với những người còn lại trong đội ngũ của chúng tôi?"**
 
-**Great meeting.** The best meeting conclusion I've seen is the rarely-heard but always appreciated, “Can I buy the prototype?” 
+**Cuộc gặp tốt.** Trúng phóc! Nếu bạn đang bán bất cứ thứ gì cho doanh nghiệp, kiểu gì bạn cũng phải làm việc với nhiều người. Nếu họ không chịu giới thiệu bạn với những người khác, cứ xác định chắc chắn là bạn đã đi vào ngõ cụt.
 
-A product designer was once showing me a brilliant smartphone tripod he was designing. He demo’d the 3D-printed prototype unit for me and I immediately  
+Bán hàng cho doanh nghiệp vốn dĩ rất lê thê, nhưng một trong những đặc quyền của nó là bạn có thể nhận được những tín hiệu cực kỳ chuẩn xác như thế này từ rất sớm. Làm sản phẩm cho người tiêu dùng phổ thông thì mù mờ hơn nhiều, bởi quy trình trò chuyện với khách hàng không mô phỏng lại đúng quy trình ra quyết định mua hàng của họ.
 
-asked him how much it would cost to buy the prototype. He laughed and said he’d gone through about a dozen prototypes already because people kept buying them. That’s a good sign. 
+## **Cách cứu vãn một buổi gặp mặt tệ hại**
 
-#### **"When can you come back to talk to the rest of the** 
+Những buổi gặp mặt tệ nhất là kiểu nửa vời: bạn ra về mà không nhận được lời từ chối dứt khoát, cũng chẳng có nổi một bước tiến triển thực tế nào. Bạn đang mắc kẹt ở vùng xám và sẽ chẳng học được gì cho đến khi cứu vãn buổi nói chuyện bằng cách ép ra một bước tiếp theo (hoặc một lời từ chối thẳng thừng).
 
-#### **team?"** 
+Một buổi gặp tưởng chừng thất bại hoàn toàn có thể được cứu vãn chỉ bằng cách thúc đẩy một cam kết cụ thể vào phút chót, ngay khi đối phương đang định khéo léo tiễn bạn bằng một lời khen xã giao.
 
-**Good meeting.** Bingo! If you are selling anything to companies, you’re going to have to talk to multiple people. If they won’t introduce you, then it’s a sure bet you’re at a dead end. 
+Nhưng đừng trở nên phiền phức. Bạn không cố ép buộc người ta phải móc hầu bao. Điều bạn *thực sự* đang làm là gạt bỏ lớp vỏ bọc của những lời từ chối lịch sự để tìm ra liệu họ có thật sự muốn trở thành đối tác, nhà đầu tư hay khách hàng của bạn hay không.
 
-Enterprise sales is tedious, but one of the perks is that you can get really accurate signals like this one quite early in the process. Building consumer products is a lot murkier since the customer conversation process doesn’t mimic the purchase process. 
+Nếu họ không mặn mà, đó lại là tin tốt: bạn đã có được thông tin mình cần tìm. Hãy tiếp thu nó, cân nhắc xem dữ liệu này có đủ sức nặng để buộc bạn đổi chiến lược hay không, rồi tiếp tục tiến lên. Mục tiêu duy nhất là đặt họ vào thế phải ra quyết định, từ đó giúp bạn biết liệu mình đã tìm ra một sản phẩm thiết yếu và một khách hàng thực thụ hay chưa.
 
-## **How to fix a bad meeting** 
+*Quy tắc bỏ túi:* Một người chưa thể coi là khách hàng tiềm năng thực thụ cho đến khi bạn trao cho họ một cơ hội rõ ràng để từ chối bạn.
 
-The worst meetings are the wishy-washy ones that you leave with neither rejection nor advancement. You are in no-man’s-land and you won’t learn anything until you fix the meeting by forcing a next step (or rejection). 
+## **Đừng pitch mù quáng**
 
-A lost meeting can often be saved by just pushing for a commitment at the end while you're being brushed off with a compliment. 
+Ngay cả khi bạn đã chuyển sang những buổi gặp bán hàng tập trung sâu hơn vào sản phẩm, bạn vẫn nên mở đầu bằng vài câu hỏi mở để thăm dò và định vị tình hình. Có thể bạn đã nắm được thị trường đang quan tâm điều gì, nhưng việc tìm hiểu xem con người cụ thể trước mặt bạn có đặc thù gì riêng vẫn cực kỳ giá trị. Điều đó sẽ giúp phần còn lại của cuộc trò chuyện trôi chảy hơn hẳn, tăng tỷ lệ chốt đơn, đồng thời mang lại cho bạn dòng chảy kiến thức liên tục ngay cả khi sản phẩm đã hoàn thiện.
 
-But don't be annoying. You aren't trying to strong-arm folks into handing over their wallet. You _are_ trying to cut through some of the polite rejections and find out if they're actually going to become a partner/investor/customer. 
+Các buổi gặp bán hàng của Startup thường xuyên diễn ra theo kịch bản này:
 
-If they aren't excited, then good news: you got the information you came for. Assimilate it, decide if it matters enough to change your strategy, and then keep  
+Bạn: "Bên tôi làm sản phẩm X. Bạn muốn mua không?"
 
-on keeping on. The goal is just to put them to a decision so you can learn whether you've found a must-have product and a real customer. 
+Họ: "Không, cảm ơn."
 
-_Quy tắc bỏ túi:_ It’s not a real lead until you’ve given them a concrete chance to reject you. 
+Những lời từ chối kiểu đó hoàn toàn vô giá trị. Cách pitch thẳng thừng chỉ mang lại phản hồi nhị phân: hoặc là bạn trúng đích, hoặc là bạn trượt. Cách này dùng được khi bạn đang tinh chỉnh các chi tiết nhỏ (như sửa lại một Feature này), nhưng lại cực kỳ tệ để trả lời những câu hỏi lớn (như liệu có ai thực sự quan tâm đến thứ tôi đang làm hay không).
 
-## **Don't pitch blind** 
+Hãy đặt những câu hỏi khai thác thông tin đạt chuẩn The Mom Test trước, rồi mới xác nhận lại bằng cách bán hàng. Nguyên tắc này đúng cho cả vòng đời công ty bạn lẫn trong từng buổi gặp mặt riêng lẻ.
 
-Even once you've moved on to more product-focused sales meetings, you still want to start with some open-ended learning to get your bearings. You may know what the market cares about, but figuring out what’s unique about this particular person feels. It will make the rest of the conversation much smoother, increases your chances of closing the deal, and also gives you ongoing learning even after you've got a product. 
+## **Những khách hàng "điên rồ" và đơn hàng đầu tiên của bạn**
 
-Startup sales meetings too often go like this: 
+Có ai đó chịu mua hàng từ một startup non trẻ thực sự là chuyện khá kỳ lạ. Khả năng cao là chưa hết năm, bạn sẽ phá sản, bỏ ngang sản phẩm, hoặc bán công ty. Và ngay cả khi bạn bám trụ được, chẳng có gì đảm bảo bạn làm được đúng những gì mình đã hứa hẹn.
 
-You: "We do X. Want to buy it?" 
+Những khách hàng đầu tiên đều điên rồ. Điên theo nghĩa tích cực. Họ thực sự, thực sự khao khát thứ bạn đang tạo ra. Họ cần nó đến mức sẵn sàng làm kẻ liều lĩnh đầu tiên đứng ra dùng thử.
 
-Them: "No thanks." 
+Hãy để mắt tới những người bộc lộ cảm xúc mạnh mẽ trước thứ bạn đang làm. Có một khoảng cách khổng lồ giữa câu: “Ừ, đúng là có vấn đề đó thật” và “ĐÓ LÀ CƠN ÁC MỘNG TỒI TỆ NHẤT ĐỜI TÔI VÀ TÔI SẼ TRẢ TIỀN NGAY LẬP TỨC ĐỂ BẠN GIẢI QUYẾT NÓ.”
 
-Those rejections aren't helpful. Hard pitching gives binary feedback: you either nailed it or you didn't. That's okay when you're making fine adjustments (tweak this feature) but bad for bigger questions (does anybody care at all about what I'm doing). 
+Steve Blank gọi họ là các *earlyvangelist* (khách hàng tiên phong nhiệt thành). Trong thế giới phần mềm doanh nghiệp, họ là những người:
 
-Ask learning questions which pass The Mom Test. Then confirm by selling it. This happens over both the life of your company and during a single meeting. 
+- Đang gặp phải vấn đề đó
 
-## **Crazy customers and your**  
+- Ý thức rõ mình đang gặp vấn đề
 
-## **first sale** 
+- Có sẵn ngân sách để giải quyết vấn đề
 
-It’s pretty weird that anybody buys anything from young startups. In all likelihood, before the year is up, you’re going to either go out of business, abandon the product, or sell the company. And even if you stay the course, there’s no guarantee you can actually do what you say you can do. 
+- Đã tự chắp vá tạm bợ một giải pháp cho riêng mình
 
-First customers are crazy. Crazy in a good way. They really, really want what you’re making. They want it so badly that they’re willing to be the crazy person who tries it first. 
+Họ là những công ty sẵn sàng đưa ra cam kết cụ thể từ rất sớm, ngay cả khi điều đó nghe có vẻ phi lý. Đó là gã quản lý sẵn sàng rút tiền mặt ngay lập tức từ quỹ dự phòng cá nhân để chạy thử nghiệm. Hoặc là người sẵn sàng đấu tranh bảo vệ bạn trước sếp lớn và đội ngũ pháp chế khi họ chê công nghệ của bạn chưa được kiểm chứng.
 
-Keep an eye out for the people who get emotional about what you’re doing. There is a significant difference between: “Yeah, that’s a problem” and “THAT IS THE WORST PART OF MY LIFE AND I WILL PAY YOU RIGHT NOW TO FIX IT.” 
+Ở mảng khách hàng cá nhân (B2C), đó là những fan cuồng mong sản phẩm của bạn thành công đến mức sẵn sàng ứng tiền đặt trước ngay cả khi thứ duy nhất bạn có chỉ là một bản mẫu chắp vá tạm bợ. Họ là người sẽ rủ rê tất cả bạn bè cùng góp tiền ủng hộ. Họ là người đọc từng bài blog của bạn và tự mày mò các mẹo dùng tạm.
 
-Steve Blank calls them earlyvangelists (early evangelists). In the enterprise software world, they are the people who: 
+Chúng ta rút ra được 2 bài học cốt lõi.
 
-- Have the problem 
+Thứ nhất, nếu ai đó không mấy mặn mà với thứ bạn đang làm, rất khó có chuyện họ trở thành người đủ "điên" để làm khách hàng đầu tiên của bạn. Cứ giữ họ trong danh sách theo dõi, nhưng đừng trông chờ họ sẽ là người đầu tiên rút ví.
 
-- Know they have the problem 
+Thứ hai, bất cứ khi nào bắt gặp sự đồng cảm sâu sắc và mãnh liệt đó, hãy làm mọi cách để giữ chân người ấy thật chặt. Họ chính là những người hâm mộ quý giá và hiếm hoi sẽ giúp bạn vượt qua giai đoạn khốn khó và trở thành đơn hàng đầu tiên của bạn.
 
-- Have the budget to solve the problem 
+Tóm lại, sau khi đã nắm rõ thực tế của ngành, hiểu thấu khách hàng và thiết kế xong giải pháp, bạn bắt đầu thúc đẩy các bước tiến triển thực tế và cam kết cụ thể để phân tách khách hàng tiềm năng ảo khỏi khách hàng thực sự.
 
-- Have already cobbled together their own makeshift solution 
-
-They’re the company who will commit way before it makes rational sense to do so. It’s the guy who will give you cash right now from his discretionary budget to run a trial. Or who will fight for you against his boss and lawyers when they’re saying the tech is unproven. 
-
-In the consumer space, it’s the fan who wants your product to succeed so badly that they’ll front you the money as a pre-order when all you’ve got is a duct-tape prototype. They're the one who will tell all their friends to chip in as well. They’re the person reading your blog and searching for workarounds. 
-
-We’ve got 2 takeaways.  
-
-Firstly, when someone isn’t that emotional about what you’re doing, it’s pretty unlikely that they’re going to end up being one of the people who is crazy enough to be your first customer. Keep them on the list, but don’t count on them to write the first check. 
-
-Secondly, whenever you see the deep emotion, do your utmost to keep that person close. They are the rare, precious fan who will get you through the hard times and turn into your first sale. 
-
-In summary, after you've learned the facts of your industry and customers and designed the solution, you start pushing for advancement and commitments to separate dead leads from real customers. 
-
-_Quy tắc bỏ túi:_ In early stage sales, the real goal is learning. Revenue is just a sideeffect.  
+_Quy tắc bỏ túi:_ Trong hoạt động bán hàng giai đoạn đầu, mục tiêu thực sự là học hỏi. Doanh thu chỉ là hệ quả đi kèm.

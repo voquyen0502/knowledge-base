@@ -1,259 +1,249 @@
 ---
-title: "CHAPTER SIX Finding conversations"
+title: "CHƯƠNG SÁU Tìm kiếm các cuộc trò chuyện"
 sidebar:
   order: 7
 ---
 
-Now that you know how to ask good questions and fix bad meetings, you know enough to have good customer conversations. Take this opportunity to go flex your conversational muscles and talk to some people. 
+Giờ đây khi đã biết cách đặt câu hỏi hay và cứu vãn những buổi gặp gỡ tệ, bạn đã có đủ hành trang để bắt đầu những cuộc trò chuyện chất lượng với khách hàng. Hãy tận dụng cơ hội này để khởi động kỹ năng giao tiếp của mình và ra ngoài nói chuyện với mọi người.
 
-If you’re scratching your own itch with this business, you likely already know your customers. Great! Go talk to them. Now that you’re armed with The Mom Test, they won’t be able to lie to you even though they know you. 
+Nếu bạn đang khởi nghiệp để giải quyết chính vấn đề của bản thân, khả năng cao là bạn đã quen biết sẵn tệp khách hàng của mình rồi. Tuyệt vời! Cứ đến và nói chuyện với họ thôi. Với vũ khí *The Mom Test* trong tay, họ sẽ không thể nói dối bạn ngay cả khi hai bên đã quen biết từ trước.
 
-But if you don’t already know folks, where do these conversations and meetings come from? 
+Nhưng nếu bạn chưa quen ai cả, thì những cuộc trò chuyện và các buổi gặp gỡ này sẽ đến từ đâu?
 
-## **Going to them** 
+## **Chủ động tìm đến họ**
 
-Drumming up good conversations from cold leads is hard. It’s doable and sometimes you have no choice, but it’s far from ideal. 
+Việc tìm kiếm các cuộc trò chuyện chất lượng từ tệp khách hàng lạnh (cold leads) vốn rất khó. Điều đó hoàn toàn khả thi và đôi khi bạn chẳng còn lựa chọn nào khác, nhưng nó còn lâu mới là kịch bản lý tưởng.
 
-The goal of cold conversations is to stop having them. You hustle together the first one or two from wherever you can, and then, if you treat people’s time  
+Mục tiêu của những cuộc trò chuyện lạnh là để chấm dứt việc phải thực hiện chúng. Bạn cày cuốc xoay xở để có được một hoặc hai cuộc hẹn đầu tiên từ bất cứ nguồn nào có thể; sau đó, nếu bạn tôn trọng thời gian của họ và thực sự nỗ lực giải quyết vấn đề họ đang gặp phải, những cuộc trò chuyện lạnh đó sẽ bắt đầu chuyển hóa thành những lời giới thiệu ấm (warm intros). Hiệu ứng quả cầu tuyết đã bắt đầu lăn.
 
-respectfully and are genuinely trying to solve their problem, those cold conversations start turning into warm intros. The snowball is rolling. 
+#### **Cold calls**
 
-#### **Cold calls** 
+Nếu bạn liên hệ với 100 người và 98 người trong số đó dập máy, điều đó có ý nghĩa gì? Chẳng có ý nghĩa gì cả, ngoài việc người ta không thích nhận những cuộc gọi chào mời bất ngờ. Không có gì đáng ngạc nhiên ở đây. Quan trọng hơn cả là bây giờ bạn đã có trong tay 2 cuộc trò chuyện đang diễn ra. Trừ phi kế hoạch của bạn là bán ứng dụng thông qua cold call, còn không thì tỷ lệ bị từ chối chẳng liên quan gì cả.
 
-What does it mean if you reach out to 100 people and 98 of them hang up on you? Well, nothing, except that people don't like getting cold calls. No surprise there. More importantly, it means you’ve now got 2 conversations in play. Unless your plan is to sell your app via cold calls, the rejection rate is irrelevant. 
+Tôi biết một đội ngũ đã dùng tin nhắn lạnh trên LinkedIn để tiếp cận thành công các lãnh đạo cấp cao (C-level) của nhiều nhà bán lẻ lớn tại Anh. Họ bị gần như toàn bộ giới điều hành ở nước này phớt lờ, nhưng bạn chỉ cần một người gật đầu để khởi động chuỗi giới thiệu dây chuyền.
 
-I know one team who successfully used cold LinkedIn messages to reach C-level execs of several major UK retailers. They were ignored by practically every exec in the country, but you only need one to say “yes” to start the intro train. 
+Bên cạnh việc cày cuốc cật lực, bạn cũng nên mở lòng đón nhận những cơ hội tình cờ. Có rất nhiều cách để gặp may mắn khi bạn luôn ở trong tâm thế sẵn sàng đón nhận nó.
 
-Beyond hard hustle, you should also stay open to serendipity. There are lots of ways you can get lucky when you’re in the mood for it. 
+#### **Nắm bắt cơ hội tình cờ**
 
-#### **Seizing serendipity** 
+Có lần tôi đang ấp ủ ý tưởng xây dựng công cụ hỗ trợ cho các diễn giả chuyên nghiệp và tình cờ có mặt tại tiệc đính hôn của một người bạn của bạn. Tôi nghe thấy ai đó ở phía bên kia căn phòng nhắc đến cụm từ “buổi diễn thuyết của tôi ở Tokyo tuần tới” và liền tiến thẳng đến bắt chuyện với cô ấy. Cô ấy rời bữa tiệc với ấn tượng tôi là một anh chàng dễ mến, cực kỳ quan tâm đến sự nghiệp của mình; còn tôi ra về với cả kho dữ liệu thực tế đắt giá từ khách hàng cùng một cam kết cụ thể rằng cô ấy sẽ dùng thử bản nguyên mẫu (prototype) trong buổi diễn thuyết tiếp theo.
 
-I was mulling over the idea of building tools for for professional speakers and found myself at a friend-of-a-friend’s engagement party. I heard someone across the room say “my talk in Tokyo next week” and made a beeline over to her. She left the party thinking I was a nice guy who was super interested in her career and I left with a bunch of useful customer insight and a commitment to use the prototype at her next talk. 
+Nếu việc bất ngờ phỏng vấn người khác nghe có vẻ kỳ cục, thì đó chỉ là vì bạn đang coi nó như một buổi phỏng vấn thay vì một cuộc trò chuyện bình thường. Thứ duy nhất mà con người ta thích nói đến hơn cả bản thân họ chính là những rắc rối của họ. Chỉ bằng cách quan tâm đến những vấn đề và chi tiết vụn vặt trong ngày của đối phương, bạn đã trở nên thú vị hơn 99% những người họ từng gặp rồi.
 
-If it sounds weird to unexpectedly interview people, then that's only the case because you're thinking of it as an interview instead of a conversation. The only thing people love talking about more than themselves is their problems. By taking an interest in the problems and minutia of their day, you’re already being more interesting than 99% of the people they’ve ever met.  
+_Quy tắc bỏ túi:_ Nếu đó không phải là một buổi gặp mặt trang trọng, bạn không cần phải viện cớ về lý do mình có mặt ở đó, thậm chí chẳng cần nhắc đến việc mình đang khởi nghiệp. Cứ có một cuộc trò chuyện thật tự nhiên là đủ.
 
-_Quy tắc bỏ túi:_ If it’s not a formal meeting, you don’t need to make excuses about why you’re there or even mention that you’re starting a business. Just have a good conversation. 
+#### **Tìm một cái cớ hợp lý**
 
-#### **Find a good excuse** 
+Tôi từng ngồi trò chuyện với một bạn trẻ đang ấp ủ khởi nghiệp trong một quán cà phê. Sản phẩm của cậu ấy—ngoài những tính năng khác—giúp các chủ quán cà phê chia sẻ câu chuyện và nguồn gốc hạt cà phê đến khách hàng. Cậu đã lặn lội gõ cửa hết quán này đến quán khác suốt 2 tuần trời và liên tục bị từ chối. Cậu muốn nhờ tôi tư vấn về quy trình phỏng vấn khách hàng của mình. Nói chuyện được mười phút, tôi ngắt lời: “Thế đến giờ cậu đã nói chuyện được với ai rồi?” “Chưa ai cả—em không quen chủ quán nào, còn nhân viên thì chẳng chịu giúp.” “Thế cậu đã bắt chuyện với chính quán này chưa?” “Chưa, em có quen họ đâu.” Đúng lúc một bạn phục vụ đi ngang qua, tôi vẫy tay gọi lại. “Em ơi, cho anh hỏi thăm chủ quán có ở đây không?” “Dạ... có chuyện gì không anh?” “À không có gì đâu em, cà phê ở đây ngon quá nên anh muốn hỏi thăm anh chủ về câu chuyện đằng sau loại hạt này thôi.” Hôm đó chủ quán không có mặt, nhưng nhờ có một cái cớ hợp lý trong tay, chúng tôi nhanh chóng bắt chuyện được với quản lý quán. Và chính người quản lý đó đã cho chúng tôi thông tin liên hệ của chủ quán, kèm lời nhắn rằng anh ấy sẽ có mặt ở quán vào thứ Ba.
 
-I was chatting to an aspiring entrepreneur in a cafe. Among other things, his product helped cafe owners educate potential customers on the origins and backstory of their beans. He had been hitting the pavement for the past 2 weeks and getting turned away from cafe after cafe. He wanted to talk to me about his customer interview process. Ten minutes into the conversation, I cut in: “Who have you talked to so far?” “Nobody—I don’t know the owners and the staff won’t help me.” “Have you talked to this cafe?” “No, I don’t know them.” A waitress walked by and I flagged her down. “Excuse me, can I speak to the owner?” “Umm.” “Don’t worry, it’s nothing bad. This coffee is amazing and I wanted to ask him about the story behind the beans.” The owner wasn't around, but with a good excuse in hand, we were soon chatting with the manager. And the manager, in turn, gave us the owner’s contact details and said he’d be in on Tuesday. 
+Bạn sẽ có một cái cớ hoàn hảo nếu trong đội ngũ sáng lập có một nghiên cứu sinh tiến sĩ. “Chào anh/chị, tôi đang làm nghiên cứu tiến sĩ về các vấn đề xoay quanh X, sẽ rất tuyệt nếu anh/chị có thể giúp tôi trả lời vài câu hỏi phục vụ luận án.”
 
-You’ve go the ultimate excuse if you have a PhD student on your founding team. “Hello, I’m doing my PhD research on the problems around X, it would be a huge help if I could ask you a couple questions for my dissertation.” 
+_Quy tắc bỏ túi:_ Nếu đó là chủ đề cả hai cùng quan tâm, hãy tìm một cái cớ để khơi mào cuộc trò chuyện. Bạn chẳng bao giờ cần phải lôi ý tưởng của mình vào câu chuyện, mà cả hai vẫn có một buổi trò chuyện đầy hào hứng.
 
-_Quy tắc bỏ túi:_ If it’s a topic you both care about, find an excuse to talk about it. Your idea never needs to enter the equation and you’ll both enjoy the chat. 
+#### **Hòa mình vào nơi họ tụ họp**
 
-#### **Immerse yourself in where they are** 
+Tôi từng muốn xây dựng bộ công cụ dành cho các diễn giả và đơn vị tổ chức hội thảo. Tôi có quen một vài người ở phân khúc tầm thấp và tầm trung, nhưng lại chẳng biết ai trong nhóm các diễn giả tên tuổi—những người thu phí 5.000 đến 50.000 USD cho mỗi bài nói chuyện, mà vì những lý do hiển nhiên, tôi nghĩ đây mới là phân khúc khách hàng béo bở. Tôi liền
 
-I wanted to build tools for public speakers and conference organisers. I knew a few at the lower and middle tiers, but none of the big names who charge \$5-50k per talk, who I thought might be a good customer segment for obvious reasons. I  
+lăn xả vào giới hội thảo và nhận diễn thuyết miễn phí ở bất cứ nơi nào có thể.
 
-hit the conference circuit and gave free talks everywhere I could. 
+Liên tục di chuyển từ sự kiện này sang sự kiện khác, đi đến đâu tôi cũng tận dụng cơ hội làm quen với các diễn giả mới, hỗ trợ nhiệt tình cho ban tổ chức và tìm hiểu xem họ thực sự quan tâm điều gì. Nhờ hòa mình sâu vào cộng đồng đó, tôi quen được rất nhiều người và nhanh chóng có thừa những mối quan hệ cùng các cuộc trò chuyện chất lượng (cuối cùng tôi nhận ra các diễn giả lớn và hội thảo quy mô lớn là một phân khúc khách hàng tệ nên đã quyết định rút lui—không phải cuộc trò chuyện nào cũng bắt buộc phải kết thúc bằng việc chứng minh ý tưởng của bạn là tuyệt vời).
 
-Permanently on the road, everywhere I went was an opportunity to meet new speakers, do favours for event organisers, and learn what they care about. By immersing myself in the community I met a load of people and soon had all the connections and conversations I could handle (I ultimately decided that big speakers and big conferences were a bad customer segment and walked away— not every conversation has to end in finding out your idea is awesome). 
+#### **Landing page**
 
-#### **Landing pages** 
+Joel Gascoigne đã thực hiện một bài kiểm tra "landing page" kinh điển với Startup Buffer của mình: mô tả giá trị cốt lõi sản phẩm mang lại và thu thập email người dùng. Nhưng trái với lầm tưởng của số đông, thứ thuyết phục anh tiếp tục đi tiếp không phải là các chỉ số (metric) hay tỷ lệ chuyển đổi. Thay vào đó, chính những cuộc trò chuyện nảy sinh từ việc gửi email chào hỏi từng người một đã để lại thông tin đăng ký mới là thứ quyết định.
 
-Joel Gascoigne did a classic "landing page" test with his startup Buffer, describing the value proposition and collecting emails. But contrary to popular understanding, it wasn't the metrics or conversion rate which convinced him to move forward. Instead, it was the conversations which resulted from emailing every single person who signed up and saying hello. 
+Tôi khá hoài nghi về giá trị kiểm chứng định lượng từ các chỉ số trên landing page. Nhưng chắc chắn đó là một cách tuyệt vời để thu thập email của những khách hàng tiềm năng chất lượng, giúp bạn chủ động liên hệ và mở lời trò chuyện.
 
-I'm skeptical of the quantitative validation of landing page metrics. But they are certainly a great way to collect emails of qualified leads for you to reach out to and strike up a conversation with. 
+Paul Graham cũng gợi ý một cách làm tương tự là tung sản phẩm ra mắt đại trà. Cứ đưa sản phẩm ra thị trường, quan sát xem nhóm nào tỏ ra thích thú nhất, rồi chủ động kết nối với chính những người dùng đó.
 
-Paul Graham recommends a generic launch for the same purposes. Get your product out there, see who seems to like it most, and then reach out to those users. 
+Cách này bắt đầu kéo khách hàng tự tìm đến bạn thay vì bạn phải đi săn lùng họ, dù sau đó bạn vẫn phải gửi đi những bức cold email. Tiếp theo, chúng ta sẽ xem cách phát triển nguyên lý này để mọi thứ trở nên nhàn nhã hơn nữa.
 
-This is starting to bring the customers to you instead of going to them, but still involves sending a mostly cold email. Next we'll look at how to run with this principle to make our lives even easier. 
+## **Để khách hàng tự tìm đến bạn**
 
-## **Bringing them to you** 
+Khi phải tìm cách lẻn vào các cuộc trò chuyện với khách hàng, bạn luôn ở thế bị động. Chính bạn là người chủ động tiếp cận, nên họ sẽ dè chừng và dò xét xem liệu bạn có đang làm lãng phí thời gian của họ hay không. Thay vào đó, ta có thể tìm cách tách mình khỏi đám đông để *họ* tự tìm đến *ta*. Không chỉ giúp bạn tiết kiệm hàng đống thời gian và sự ức chế, việc kéo mọi người tự tìm đến còn khiến họ coi trọng bạn hơn và sẵn lòng giúp đỡ bạn nhiều hơn. Làm sao để bạn cắm một ngọn cờ đủ nổi bật để khách hàng nhìn thấy? Bạn có thể mang lại giá trị gì để khiến *họ* muốn chủ động bắt chuyện với *bạn*?
 
-When you are finding ways to sneak into customer conversations, you're always  
+#### **Tổ chức các buổi meetup**
 
-on the back foot. You made the approach, so they are suspicious and trying to figure out if you're wasting their time. Instead, we can look for ways to separate ourselves from the crowd so _they_ can find _us_ . Beyond saving you vast sums of time and frustration, bringing people to you also makes them take you more seriously and want to help you more. How can you plant a flag your customers can see? What can you offer them that will make _them_ want to talk to _you_ ? 
+Chỉ cần bỏ thêm một chút công sức so với việc đi dự sự kiện thông thường, bạn đã có thể tự đứng ra tổ chức sự kiện của riêng mình và hưởng trọn lợi thế của người đứng giữa tâm điểm.
 
-#### **Organise meetups** 
+Muốn tìm hiểu xem dân nhân sự (HR) đang gặp những vấn đề gì? Hãy tổ chức một buổi giao lưu mang tên “Happy hour dành cho giới HR”. Mọi người sẽ mặc định bạn là người có uy tín chỉ vì bạn tình cờ là người gửi email mời tham dự hoặc đứng ra giới thiệu diễn giả. Nhờ đó, bạn sẽ dễ dàng bắt chuyện và khai thác các vấn đề của họ.
 
-For marginally more effort than attending an event, you can organise your own and benefit from being the centre of attention. 
+Chẳng mấy ai chịu làm theo lời khuyên này, nhưng đây chính là việc đầu tiên tôi sẽ làm nếu bước chân sang một ngành mới hay một thị trường địa lý mới. Đây thực sự là chiêu "chơi ăn gian" hiệu quả nhất mà tôi biết để thấu hiểu khách hàng thần tốc. Khuyến mãi thêm một lợi ích nữa: nó giúp bạn dựng lên uy tín trong ngành ngay lập tức từ con số không.
 
-Want to figure out the problems HR professionals have? Organise an event called “HR professionals happy hour”. People will assume you’re credible just because you happen to be the person who sent the invite emails or introduced the speaker. You'll have an easy time chatting to them about their problems. 
+#### **Diễn thuyết & giảng dạy**
 
-Nobody ever follows this recommendation, but it’s the first thing I would do if I got moved a new industry or geography. It’s literally the most unfair trick I know for rapid customer learning. As a bonus, it also instantly bootstraps your industry credibility. 
+Giảng dạy thường bị đánh giá thấp dưới góc độ là một công cụ vừa để học hỏi vừa để bán hàng. Giả sử bạn đang làm một phần mềm quản lý dự án xịn hơn thị trường. Trong trường hợp đó, hẳn bạn vừa có chuyên môn sâu, vừa có quan điểm sắc bén về việc mọi thứ có thể vận hành tốt hơn như thế nào. Đó chính là công thức kỳ diệu để trở thành một người giảng dạy lôi cuốn.
 
-#### **Speaking & teaching** 
+Hãy dành thời gian đi chia sẻ và giảng dạy. Bạn sẽ tìm thấy cơ hội tại các hội thảo, workshop, qua video online, viết blog, hoặc mở các buổi tư vấn miễn phí hay giờ giải đáp thắc mắc (office hours).
 
-Teaching is under-valued as both a learning and selling tool. Let's say you're making better project management software. In that case, you probably have both expertise and a strongly held opinion about how things could be better. That’s the magic combination for being an effective teacher. 
+Bạn sẽ mài giũa được thông điệp của mình, tiếp cận cả một khán phòng đầy khách hàng tiềm năng thực sự coi trọng bạn, và biết được phần nào trong giải pháp của bạn chạm đúng mạch cảm xúc của họ (ngay cả khi bạn còn chưa xây dựng xong sản phẩm). Sau đó, bạn chỉ việc bắt chuyện với những người tham dự tỏ ra hào hứng nhất.
 
-Spend the time to teach. You'll find chances at conferences, workshops, through online videos, blogging, or doing free consulting or office hours.  
+#### **Viết blog chuyên ngành**
 
-You'll refine your message, get in touch with a room full of potential customers who take you seriously, and will learn which parts of your offering resonate (before you’ve even built it). Then simply chat up the attendees who are most keen. 
+Nếu bạn đã có một lượng độc giả blog đủ lớn và đúng tệp, việc sắp xếp các cuộc trò chuyện dễ như trở bàn tay. Bạn chỉ cần viết một bài về chủ đề đó và kêu gọi mọi người liên hệ. Tất nhiên, không phải ai cũng có sẵn tệp độc giả phù hợp. Đó chính là một lý do lớn để bạn bắt đầu viết blog hướng tới khách hàng của mình ngay hôm nay.
 
-#### **Industry blogging** 
+Ngay cả khi chưa có độc giả nào, tôi vẫn thấy việc viết blog cực kỳ hữu ích. Khi tôi gửi Cold email từ địa chỉ email gắn với tên miền blog của mình, mọi người thường đồng ý gặp tôi vì họ đã kiểm tra tên miền, thấy trang blog chuyên ngành của tôi, và nghĩ rằng tôi là một người thú vị đáng để trò chuyện. Nói cách khác, lượt truy cập hay lượng độc giả lúc đó chẳng hề quan trọng. Viết blog về một ngành cũng là bài tập tuyệt vời để bạn hệ thống hóa lại tư duy của chính mình. Nó biến bạn thành một người trò chuyện với khách hàng sắc sảo hơn.
 
-If you have a reasonably sized and relevant blog audience, lining up conversations is a total non-issue. You just write a post about it and ask people to get in touch. Of course, not everyone has a relevant audience. That’s one big reason to start blogging to your customers today. 
+#### **Khôn khéo lên**
 
-Even when I had no audience, I still found blogging to be helpful. When I sent cold emails from my blog email address, folks would often meet with me because they had checked my domain, seen my industry blog, and figured I was an interesting person to talk to. In other words, the traffic and audience were irrelevant. Blogging about an industry is also a good exercise to get your thoughts in a row. It makes you a better customer conversationalist. 
+Tôi từng nghe được một mẹo cực kỳ thông minh từ một anh chàng muốn bán hàng cho các trường đại học hàng đầu như Stanford và Harvard. Nhưng trước tiên, anh ta cần phải hiểu được vấn đề của họ (đã khó) và được những người ra quyết định ở đó coi trọng (còn khó gấp bội).
 
-#### **Get clever** 
+Giải pháp của anh ta là tổ chức một buổi gọi điện "trao đổi kiến thức" định kỳ hai tháng một lần giữa các trưởng khoa của 3 trường đại học top đầu để thảo luận về những thách thức xoay quanh chủ đề anh ta đang theo đuổi. Hơn thế nữa, buổi này được thiết lập dưới dạng cuộc gọi hội nghị, nơi bất kỳ trường đại học nào khác cũng có thể gọi vào để lắng nghe các kinh nghiệm thực tiễn tốt nhất từ "bộ ba ông lớn" kia.
 
-I once heard a brilliant hack from a guy who wanted to sell to top-tier universities like Stanford and Harvard. But first he needed to understand their problems (difficult) and be taken seriously by the decision makers (even more difficult). 
+Chỉ bằng việc đứng ra tổ chức cuộc gọi và đóng vai người điều phối, anh ta lập tức "hấp thụ" toàn bộ uy tín của các trường đại học danh giá đó và có được đường dây liên hệ trực tiếp với cả tá khách hàng tiềm năng chất lượng cao.
 
-His solution was to organise a semi-monthly "knowledge exchange" call between the department heads of 3 top universities to discuss the challenges around his topic of choice. Furthermore, it was set up as a conference call where any other universities could dial in and listen to the best practices of the big 3. 
+Mỗi mô hình kinh doanh đều có đặc thù riêng. Đừng chỉ sao chép máy móc những gì người khác đang làm. Hãy cân nhắc bối cảnh của chính bạn, rồi nghĩ cách làm thật khôn khéo.
 
-By simply organising the call and playing host, he immediately absorbed all the  
+## **Tạo kết nối ấm (Warm intro)**
 
-credibility of the top universities and got direct phone access to a pile of great leads. 
+Mục tiêu của chúng ta là những kết nối ấm (warm intro). Cuộc trò chuyện sẽ dễ thở hơn gấp bội nếu bạn được một người bạn chung đứng ra giới thiệu — điều đó giúp thiết lập ngay sự uy tín và lý do hợp lý để bạn xuất hiện.
 
-Every business is different. Don't just copy what someone else is doing. Consider your own situation, and then get clever. 
+#### **7 bậc kết nối của Kevin Bacon**
 
-## **Creating warm intros** 
+Thế giới này thực ra khá nhỏ bé. Ai rồi cũng quen biết một ai đó. Vấn đề là chúng ta thường quên mất việc mở lời hỏi.
 
-Warm intros are the goal. Conversations are infinitely easier when you get an intro through a mutual friend that establishes your credibility and reason for being there. 
+Tôi từng nói chuyện với một nhóm sinh viên mới ra trường đang cần tiếp cận các chuyên gia tư vấn kiểu McKinsey. Họ vò đầu bứt tai mãi không ra cách. Lúc đó chúng tôi đang ngồi ở một coworking space chật kín các doanh nhân trẻ khác, thế là tôi đứng thẳng lên ghế và hét lớn: “Xin lỗi mọi người! Ở đây có ai quen người làm ở McKinsey không? Cho bọn mình xin vài phút nói chuyện nhé? Bọn mình mời bia — sự giúp đỡ của bạn sẽ cực kỳ quý giá đấy!” Kết quả là họ tốn 3 cốc bia, có 3 cuộc trò chuyện chớp nhoáng và ra về với cuốn sổ kín đặc danh sách người được giới thiệu.
 
-#### **7 degrees of bacon** 
+Với các sản phẩm tiêu dùng phổ thông, chuyện này còn dễ hơn nữa. Không phải ai cũng quen người làm ở McKinsey, nhưng ai mà chẳng quen, ví dụ như, một bà mẹ bỉm sữa mới sinh, một vận động viên nghiệp dư hay một người mê kịch nghệ.
 
-The world is a relatively small place. Everyone knows someone. We just have to remember to ask. 
+_Quy tắc bỏ túi:_ Nguyên lý 7 bậc kết nối của Kevin Bacon hoàn toàn đúng khi đi tìm khách hàng để trò chuyện. Bạn có thể tìm thấy bất kỳ ai mình cần, miễn là chịu khó mở lời hỏi vài lần.
 
-I was talking to a team of recent graduates who needed to reach McKinsey style consultants. They were pulling their hair out. We were in a coworking space full of other young entrepreneurs, so I just stood on a chair and yelled, “Excuse me! Does anyone here know anyone who works at McKinsey? Can we talk to you for a second? We’ll buy you a beer — you could really help us out!” They bought 3 beers, had 3 quick chats, and left with a diary full of intros. 
+#### **Cố vấn chuyên ngành**
 
-This is even easier for consumer products. Not everyone knows folks at McKinsey, but everybody does know, for example, a recent mom or amateur athlete or theatre enthusiast. 
+Ở công ty đầu tiên, tôi dựa dẫm rất nhiều vào đội ngũ cố vấn. Lúc đó chúng tôi mù tịt về ngành và chẳng ai thèm coi trọng bọn tôi cả. 5 người cố vấn của chúng tôi, mỗi người giữ khoảng 0,5% cổ phần và nhiệm vụ chính của họ chỉ đơn giản là đứng ra giới thiệu những mối quan hệ uy tín. Tôi gặp riêng từng người mỗi tháng một lần, nhờ vậy tuần nào tôi cũng có một loạt kết nối mới mà không hề làm tốn quá nhiều thời gian của bất kỳ ai trong số họ.
 
-_Quy tắc bỏ túi:_ Kevin Bacon’s 7 degrees of separation applies to customer conversations. You can find anyone you need if you ask for it a couple times.  
+Nói lạc đề một chút, bạn sẽ phải bất ngờ về tầm cỡ của những người sẵn sàng tham gia hội đồng cố vấn cho bạn đấy. Cuộc trò chuyện đầu tiên với một cố vấn xịn trông khá giống buổi nói chuyện đầu tiên với một khách hàng chủ chốt: hai bên hợp cạ và cùng bàn về một lĩnh vực mà cả hai đều tâm huyết. Đôi khi, bạn hoàn toàn có thể "chiêu mộ" được những cố vấn cực đỉnh ngay từ những buổi phỏng vấn khách hàng đầu tiên.
 
-#### **Industry advisors** 
+#### **Các trường đại học**
 
-I relied heavily on advisors in my first company. We didn't know the industry and nobody took us seriously. Our 5 advisors each had around a half percent of equity and basically just made credible intros. I met with each once per month, so I ended up getting a fresh batch of intros weekly without it being a huge time burden for any of them. 
+Tôi thực sự ghen tị với những Founder vẫn còn ngồi trên ghế giảng đường (hoặc vừa mới tốt nghiệp). Các giáo sư đại học chính là một mỏ vàng về kết nối. Họ nhận được tài trợ nghiên cứu từ những nhân vật cấp cao trong ngành mà họ có quan hệ thân thiết. Và vì đã chịu bỏ tiền đầu tư cho nghiên cứu, nhóm nhân vật cộm cán này vốn dĩ đã là những người cực kỳ hào hứng với các dự án mới.
 
-On a bit of a tangent, you'd be surprised by the quality of the folks you can get to join your advisory board. The first conversation with a good advisor looks similar to the first conversation with a flagship customer: you get along and are talking about a space you both care about. You can sometimes poach killer advisors from your early customer conversations. 
+Ngay cả khi chưa quen biết từ trước, việc tiếp cận các giáo sư cũng rất dễ dàng. Họ công khai email trên mạng và bạn hoàn toàn có thể gõ cửa bước thẳng vào văn phòng của họ.
 
-#### **Universities** 
+#### **Nhà đầu tư**
 
-I'm jealous of founders who are still in (or recently out of) university. Professors are a goldmine for intros. They get their grant funding from high-level industry folks they're on good terms with. And since they’re investing in research, those industry folks are self-selected to be excited about new projects. 
+Các nhà đầu tư hàng đầu là nguồn kết nối B2B cực kỳ lợi hại. Ngoài danh bạ quan hệ sẵn có và các công ty trong danh mục đầu tư, họ thường có thể thực hiện những màn kết nối lạnh (cold intro) tới hầu hết mọi ngành nghề. Nhà đầu tư cũng có thể giúp bạn chốt được những cố vấn và giám đốc tầm cỡ hơn nhiều so với việc bạn tự thân vận động.
 
-Professors are easy to get in touch with if you don't know them yet. They post their emails and you can just wander into their office. 
+Ai là người đã bị thuyết phục bởi ý tưởng của bạn rồi? Họ có thể kết nối bạn với những ai?
 
-#### **Investors** 
+#### **Đòi lại những lời hứa giúp đỡ**
 
-Top-tier investors are awesome for B2B intros. Beyond their own rolodex and company portfolio, they can usually pull off cold intros to practically any industry. Investors can also help you close higher-tier advisors and directors than you'd be able to wrangle on your own.  
+Bạn còn nhớ tất cả những người từng thoái thác bạn bằng câu cửa miệng: “Nghe hay đấy, có gì mới cứ cập nhật cho anh nhé, cần giúp gì cứ bảo” không?
 
-Who has bought in to your idea already? Who could they connect you to? 
+Giờ chính là lúc để bạn "đòi nợ" những lời hứa đó. Đúng là có thể lúc nói họ chẳng thật lòng đâu, nhưng quan tâm làm gì? Hãy bấm trả lời lại cái email từ đời thuở nào đó và bảo rằng bạn đã sẵn sàng để nhờ họ giới thiệu với người quen của họ. Hãy dùng mẫu tin nhắn ở phần tiếp theo để giúp họ đỡ mất công sức và yên tâm rằng bạn sẽ không làm lãng phí thời gian của bất kỳ ai.
 
-#### **Cash in favours** 
+Bạn sẽ bị bơ đẹp rất nhiều lần, nhưng nhắc lại lần nữa, quan tâm làm gì? Bạn không cố gắng giảm thiểu tỷ lệ thất bại; bạn chỉ đang cố mở ra vài cuộc trò chuyện thôi. Đằng nào thì người được giới thiệu cho bạn cũng chẳng biết câu chuyện hậu trường phía sau, nên từ thời điểm đó trở đi, mọi thứ vẫn là một khởi đầu hoàn toàn mới mẻ.
 
-Remember all those people who brushed you off by saying, “Sounds great, keep me in the loop and let me know how I can help.” 
+Tôi không khuyên bạn biến chiêu này thành thói quen vì nó hơi phiền phức và dễ làm sứt mẻ quan hệ, nhưng đôi khi bị dồn vào chân tường, bạn buộc phải tìm một cách nào đó để bắt đầu.
 
-Now’s the time to call in those favours. Yes, they might not have actually meant it, but who cares? Reply back to that ancient email and tell them you’re ready for an intro to that guy they know. Use the format in the next section to make their lives easy and reassure them that you aren't going to waste anybody's time. 
+## **Cách hẹn gặp và định khung cuộc trò chuyện**
 
-You’ll get ignored a lot, but again, who cares? You aren’t trying to minimise your failure rate; you’re trying to get a few conversations going. The person you’re being introduced to won’t know the backstory anyway, so it’s a clean start from there. 
+Đôi khi bạn không thể tránh khỏi những buổi gặp mặt chính thức. Chẳng hạn, bạn cần trọn vẹn một tiếng đồng hồ, hoặc cần nói chuyện với một nhân vật cấp cao nằm ngoài nhóm đồng nghiệp hay mạng lưới quen biết của mình. Nhưng vì bạn chưa hẳn đã có gì để bán, mục đích thực sự của buổi gặp dễ trở nên mơ hồ. Trong những tình huống đó, một lời giải thích và cách định khung (framing) khéo léo sẽ tạo ra khác biệt cực lớn.
 
-I wouldn’t make a habit of doing stuff like this since it’s a bit annoying and can burn bridges, but sometimes you’re backed into a corner and need to get started somehow. 
+Nếu chính bạn còn không rõ mình có mặt ở đó để làm gì, cuộc gặp mặc định sẽ biến thành một buổi chào hàng — và điều này tệ hại vì 3 lý do. Thứ nhất, khách hàng sẽ dè chừng, khép kín trước những chủ đề quan trọng như giá cả. Thứ hai, tâm điểm chú ý sẽ dồn về phía bạn thay vì họ. Và cuối cùng, đó sẽ là buổi chào hàng thảm họa nhất từ trước đến nay vì bạn hoàn toàn chưa chuẩn bị gì cả.
 
-## **Asking for and framing the meeting** 
+###### **Dấu hiệu nhận biết:**
 
-Sometimes a proper meeting can't be avoided. For example, you might want the full hour or need to talk to someone senior outside of your peer or networking group. But since you don't necessarily have anything to sell, it's unclear what the meeting is _for_ . In those cases, the right explanation and framing can do wonders.  
+- “À ừm. Thì….”
 
-If you don’t know why you’re there, it becomes a sales meeting by default, which is bad for 3 reasons. First, the customer closes up about some important topics like pricing. Second, attention shifts to you instead of them. And finally, it’s going to be the worst sales meeting ever because you aren’t ready. 
+- “Dạo này công việc thế nào anh/chị?”
 
-###### **Symptoms:** 
+Có vô số cách định khung sai lầm, cả lúc mới mở lời hẹn gặp lẫn khi buổi nói chuyện bắt đầu.
 
-- “Um. So….” 
+Những câu như *"Tôi có thể phỏng vấn anh/chị không"* hay *"Cảm ơn anh/chị đã nhận lời tham gia buổi phỏng vấn này"* đều gióng lên hồi chuông cảnh báo rằng cuộc gặp này sẽ chán ngắt. Tôi không muốn bị đem ra phỏng vấn; tôi muốn trò chuyện và giúp đỡ!
 
-- “How’s it going?” 
+Câu cửa miệng *"Tôi có thể xin ý kiến của anh/chị về thứ chúng tôi đang làm không?"* lại vô tình bộc lộ tâm thế thiếu tự tin, cho thấy bạn chỉ đang tìm kiếm những lời khen xã giao hay sự tán đồng.
 
-There are a lot of bad ways to frame the meeting, both when first asking for it and once it begins. 
+Còn câu *"Anh/chị có rảnh làm nhanh ly cà phê / bữa trưa / buổi trò chuyện không?"* thì hoàn toàn không thiết lập bất kỳ kỳ vọng nào, khiến đối phương cảm thấy bạn rất có khả năng đang làm lãng phí thời gian của họ.
 
-Questions like, "Can I interview you" or "Thanks for agreeing to this interview" both set set off alarm bells that this meeting is going to be super boring. I don't want to be interviewed; I want to talk and help! 
+Công thức định khung mà tôi tâm đắc gồm 5 yếu tố cốt lõi:
 
-The common, "Can I get your opinion on what we're doing?" sets expectations of neediness and that you want compliments or approval. 
+1. Bạn là một founder đang nỗ lực giải quyết vấn đề nhức nhối X, mở ra viễn cảnh tuyệt vời Y, hoặc cải tổ ngành công nghiệp trì trệ Z. Tuyệt đối đừng nhắc đến ý tưởng sản phẩm của bạn.
 
-No expectations at all are set by, "Do you have time for a quick coffee/lunch/ chat/meeting?" which suggests you're liable to waste my time. 
+2. Thiết lập kỳ vọng bằng cách nói rõ giai đoạn hiện tại của bạn, và nếu đúng sự thật, hãy khẳng định bạn không có gì để chào bán cả.
 
-The framing format I like has 5 key elements. 
+3. Bộc lộ điểm yếu và trao cho họ cơ hội giúp đỡ bằng cách nêu ra vấn đề cụ thể mà bạn đang loay hoay tìm lời giải. Điều này cũng chứng minh bạn không phải kẻ đến để làm mất thời gian của họ.
 
-1. You're an entrepreneur trying to solve horrible problem X, usher in wonderful vision Y, or fix stagnant industry Z. Don't mention your idea. 
+4. Đặt họ lên bệ cao bằng cách cho thấy chính họ — chứ không phải ai khác — mới là người có thể giúp bạn nhiều nhất.
 
-2. Frame expectations by mentioning what stage you're at and, if it's true, that you don't have anything to sell. 
+5. Mở lời nhờ giúp đỡ.
 
-3. Show weakness and give them a chance to help by mentioning your specific problem that you're looking for answers on. This will also clarify that you're not a time waster. 
+Hoặc nói ngắn gọn hơn: **Vision (Tầm nhìn) / Framing (Định khung) / Weakness (Điểm yếu) / Pedestal (Tôn vinh) / Ask (Nhờ giúp đỡ)**
 
-4. Put them on a pedestal by showing how much they, in particular, can help. 
+Mẹo ghi nhớ theo chữ cái đầu là câu: “Very Few Wizards Properly Ask [for help]." Dưới đây là mẫu tin nhắn bạn có thể dùng khi còn chưa có sản phẩm trong tay:
 
-5. Ask for help.  
+Chào anh Pete,
 
-Or, in shorter form: **Vision / Framing / Weakness / Pedestal / Ask** 
+Em đang cố gắng giúp việc thuê chỗ ngồi và văn phòng đỡ nhức đầu hơn cho các doanh nghiệp mới mở (_vision_). Bọn em mới ở giai đoạn bắt đầu và chưa có gì để bán cả, nhưng muốn chắc chắn rằng thứ mình sắp làm ra thực sự giải quyết được vấn đề (_framing_).
 
-The mnemonic is “Very Few Wizards Properly Ask [for help]." Here's what it might look like before you have a product: 
+Trước giờ em mới chỉ tiếp cận chuyện này dưới góc độ người đi thuê, nên đang khá chật vật để hiểu cách mọi thứ vận hành từ phía chủ cho thuê (_weakness_). Anh đã kinh doanh cho thuê chỗ ngồi làm việc một thời gian dài rồi nên chắc chắn có thể giúp em nhìn thấu những điểm mù này (_pedestal_).
 
-Hey Pete, 
+Anh có rảnh chút thời gian nào trong vài tuần tới để mình gặp nhau trò chuyện một lát không? ( _ask_ )
 
-I'm trying to make desk & office rental less of a pain for new businesses ( _vision_ ). We're just starting out and don't have anything to sell, but want to make sure we're building something that actually helps ( _framing_ ). 
+Đôi khi 5 yếu tố này sẽ được gộp gọn chỉ trong một hoặc hai câu, hoặc đảo thứ tự cho nhau. Ví dụ, bức email dưới đây ban đầu nghe hơi mang màu sắc chào hàng nên tôi lo người nhận sẽ xóa thẳng tay như thư rác bán hàng trước khi kịp đọc hết hai câu đầu. Vì vậy, tôi đã đẩy phần thừa nhận điểm yếu lên càng sớm càng tốt:
 
-I've only ever come at it from the tenant's side and I'm having a hard time understanding how it all works from the landlord's perspective ( _weakness_ ). You've been renting out desks for a while and could really help me cut through the fog ( _pedestal_ ). 
+Chào anh Scott, em đang điều hành một startup với mục tiêu giúp ngành quảng cáo trở nên thú vị hơn và quan trọng nhất là hiệu quả hơn ( _vision_ ).
 
-Do you have time in the next couple weeks to meet up for a chat? ( _ask_ ) 
+Bọn em đang gặp khá nhiều khó khăn trong việc hình dung tất cả các mảnh ghép của ngành này khớp với nhau ra sao và bọn em nên đứng ở vị trí nào thì tối ưu nhất ( _weakness_ ). Anh là người am hiểu ngành này hơn ai hết và thực sự có thể giúp bọn em tránh được cả tá sai lầm ( _pedestal_ ).
 
-Sometimes the 5 parts will be combined into just one or two sentences, or they can be in a different order. For example, the next email sounded a little too pitchy and I was worried he would delete it as sales spam before getting through the first two sentences. As such, I moved my admission of weakness as early as I could get it: 
+Bọn em đã gọi được vốn và cũng đã tung ra vài sản phẩm rồi, nhưng đây tuyệt đối không phải một buổi chào hàng — bọn em chỉ đang lấn sân sang một mảng mới và thực sự rất cần những góc nhìn chuyên môn của anh ( _framing_ ).
 
-Hey Scott, I run a startup trying to make advertising more playful and ultimately effective ( _vision_ ). 
+Tuần tới anh có thể dành ra chút thời gian ngồi cà phê để chỉ giúp bọn em đi đúng hướng được không? ( _ask_ )
 
-We're having a load of trouble figuring out how all the pieces of the industry fit together and where we can best fit into it ( _weakness_ ). You know more about this industry than anyone and could really save us from a ton of mistakes ( _pedestal_ ). 
+Mọi người vốn thích giúp đỡ các founder. Nhưng họ cũng cực kỳ ghét bị lãng phí thời gian. Một lời mở đầu như thế này cho họ thấy rõ bạn biết mình đang cần gì và sự góp mặt của họ sẽ thực sự tạo ra giá trị khác biệt.
 
-We're funded and have a couple products out already, but this is in no way a sales meeting -- we're just moving into a new area and could really use some of your expertise ( _framing_ ).  
+Một khi buổi gặp bắt đầu, bạn phải lập tức nắm quyền chủ động, nếu không cuộc trò chuyện rất dễ biến thành màn họ quay ngược lại chất vấn bạn về ý tưởng sản phẩm — điều mà bạn tuyệt đối không muốn. Để làm được điều này, về cơ bản tôi sẽ nhắc lại những gì đã viết trong email rồi lập tức đi thẳng vào câu hỏi đầu tiên. Nếu có người trung gian giới thiệu, tôi sẽ mượn uy tín của họ làm điểm tựa:
 
-Can you spare a bit of time in the next week to help point us in the right direction over a coffee? ( _ask_ ) 
+Chào anh Tim, cảm ơn anh rất nhiều vì đã dành thời gian.
 
-People like to help entrepreneurs. But they also hate wasting their time. An opening like this tells them that you know what you need and that they'll be able to make a real difference. 
+Như em có đề cập trong email, bọn em đang tìm cách giúp các trường đại học thương mại hóa và tách các dự án kinh doanh của sinh viên thành doanh nghiệp độc lập (spin-out) dễ dàng hơn ( _vision_ ), nhưng hiện tại vẫn chưa nắm rõ cơ chế vận hành thực tế của việc này ( _framing & weakness_ ).
 
-Once the meeting starts, you have to grab the reins or it's liable to turn into them drilling you on your idea, which is exactly what you don't want. To do this, I basically repeat what I said in the email and then immediately drop into the first question. If someone else made the introduction, I'll use them as a voice of authority: 
+Em nghĩ anh Tom kết nối buổi gặp này ( _authority_ ) vì anh có những góc nhìn cực kỳ sâu sắc về những gì diễn ra đằng sau hậu trường và thực sự có thể giúp bọn em đi đúng hướng ( _pedestal)_ … ( _màn chào hỏi tiếp tục_ )
 
-Hey Tim, thanks so much for taking the time. 
+Em có xem qua danh mục các dự án spin-out của trường mình và thấy rất ấn tượng, đặc biệt là công ty X. Làm thế nào mà họ đi được từ giảng đường của anh tới vị thế như ngày hôm nay vậy ạ? ( _grab the reins and ask good questions_ )
 
-As I mentioned in the email, we're trying to make it easier for universities to spin out student businesses ( _vision_ ) and aren't exactly sure how it all works yet ( _framing & weakness_ ). 
+Những cuộc trò chuyện kiểu này rất dễ đi chệch hướng. Vì vậy, chính bạn phải là người cầm trịch. Bạn vạch ra khung nội dung, giữ cho cuộc nói chuyện bám sát chủ đề và chủ động đề xuất các bước tiếp theo. Đừng tỏ ra thô lỗ hay trịch thượng, nhưng nhất định phải có kế hoạch rõ ràng cho buổi gặp và quyết đoán giữ nó đi đúng quỹ đạo.
 
-I think Tom made this intro ( _authority_ ) because you have pretty unique insight into what's going on behind the curtain and could really help us get pointed in the right direction ( _pedestal)_ … ( _introductions continue_ ) 
+Cũng cần lưu ý rằng đây là cách tôi thiết lập các cuộc hẹn thông qua lời giới thiệu ấm (warm intro). Mục tiêu chính là làm rõ tôi đang cần gì và họ có thể giúp bằng cách nào. Còn tiếp cận lạnh là một câu chuyện hoàn toàn khác và mang tính may rủi cao hơn nhiều. Một lần nữa, mục đích tối thượng của những cuộc cold call là để... không phải thực hiện cold call nữa. Hãy tìm cách khéo léo để tạo ra các lời giới thiệu ấm và nói rõ cho họ biết cách họ có thể giúp bạn. Mọi thứ sẽ dễ thở hơn rất nhiều.
 
-I was looking at your spinout portfolio and it's pretty impressive, especially company X. How did they get from your classroom to where they are now? ( _grab the reins and ask good questions_ ) 
+## **Gặp trực tiếp hay gọi điện**
 
-These conversations are easy to screw up. As such, you need to be the one in control. You set the agenda, you keep it on topic, and you propose next steps. Don't be a jerk about it, but do have a plan for the meeting and be assertive about keeping it on track. 
+Một trong những cách để tiết kiệm chi phí thời gian cho các buổi trò chuyện này là chuyển chúng sang gọi Skype hoặc gọi điện thoại. Tuy nhiên, trong hầu hết tình huống, tôi không cho rằng số lượng cuộc trò chuyện tăng thêm nhờ gọi điện đủ sức bù đắp cho lượng thông tin bạn đánh mất vì không trực tiếp có mặt trong cùng một căn phòng.
 
-It’s worth noting that this is how I set up meetings from warm intros. The main goal is to clarify what I need and how they can help. Cold approaches are a totally different beast and are much more of a gamble. Again, the point of cold calls is to stop having them. Find a clever ways to generate warm intros and tell  
+Có thể do tôi kém khoản này, nhưng ngay cả khi gặp mặt trực tiếp, tôi đã thấy đủ rối trước những gì người ta nói với mình rồi. Việc không nhìn thấy biểu cảm khuôn mặt hay ngôn ngữ cơ thể của họ chẳng khác nào tự bắn vào chân mình.
 
-those people how they can help. You’ll have a much easier time. 
+Tinh tế hơn, những cuộc gọi còn làm hỏng cán cân tương tác nhạy cảm của buổi trò chuyện. Khi ai đó ngồi uống cà phê cùng bạn, hai người có cơ hội trò chuyện như những người bạn. Bạn có thể tán gẫu đôi chút về chuyện ngành nghề, giữ cho không khí thật thoải mái, và họ thực sự tận hưởng cuộc trò chuyện đó.
 
-## **To commute or to call** 
+Điều này hoàn toàn không xảy ra qua điện thoại hay Skype. Người ta thường cố nhét các cuộc gọi vào kẽ hở giữa hàng tá công việc khác. Trong đầu họ chỉ canh cánh xem bao giờ mới "xong việc" để cúp máy. Người nghe điện thoại sẽ cực kỳ khó chịu nếu bạn "chỉ muốn tán gẫu chút thôi". Thành ra bạn buộc phải biến mọi thứ trở nên trang trọng và lên kịch bản sẵn — mà đó chính xác là một trong những sai lầm chúng ta đang cố tránh!
 
-One of the solutions to the time cost of these conversations is to move them onto Skype or phone calls. In most situations, I don’t think the added volume from using calls is worth the information you lose by not being in the room. 
+Các cuộc gọi điện thoại rốt cuộc lại nghe y như những buổi phỏng vấn theo kịch bản hơn là cuộc trò chuyện tự nhiên, đơn giản vì bản chất nó là vậy. Đó là giới hạn cố hữu của phương tiện giao tiếp này.
 
-Maybe I'm just bad at this stuff, but I get confused enough by what people are telling me in person. Losing access to their facial expressions or body language feels like shooting myself in the foot. 
+Thêm nữa, chẳng ai kết bạn được qua điện thoại cả, đồng nghĩa với việc bạn sẽ không có được những lời giới thiệu chất lượng (warm intros) hay những cuộc hẹn tiếp theo mà mình cần. Sắp xếp một cuộc gọi nghe có vẻ đỡ tốn công sức hơn trong ngắn hạn, nhưng đó là vì bạn chưa thấy hết những lợi ích giúp tiết kiệm thời gian — thậm chí cứu sống cả doanh nghiệp — từ việc xây dựng mối quan hệ trực tiếp với khách hàng.
 
-More subtly, calls damage the delicate power dynamic of these conversations. When someone is having a coffee with you, there’s the potential to chat as friends. You can just shoot the breeze about the industry for a bit. You can keep it casual. They’re enjoying the conversation 
+Nói đi cũng phải nói lại, vẫn có những người rất giỏi trong ngành đạt được kết quả tốt khi dùng điện thoại. Bạn cứ dùng bất cứ cách nào phục vụ được mục tiêu của mình. Nhưng tôi khuyên bạn nên *bắt đầu* bằng việc gặp trực tiếp. Người ta rất dễ lấy khảo sát hay cuộc gọi làm cái cớ để né tránh cảm giác ngại ngùng khi gặp mặt trực tiếp, thay vì coi đó là một sự đánh đổi có cân nhắc kỹ lưỡng.
 
-The same is decidedly not true on the phone or Skype. People try to squeeze calls in between other activities. They’re wondering how quickly they can “finish with business” and hang up. Folks on the phone become super annoyed when you “just want to chat”. So you need to make the whole thing more formal and planned, which is one of the exact mistakes we’re trying to avoid! 
+## **Đảo ngược tâm thế: Tìm cố vấn thay vì tìm khách**
 
-Phone calls end up sounding more like scripted interviews than natural conversations, because they are. It’s a constraint of the medium. 
+Về mặt tư duy, đừng bước vào những cuộc thảo luận này với tâm thế đi tìm khách hàng. Điều đó tạo ra cảm giác cầu cạnh và khiến bạn tự đánh mất thế chủ động. Thay vào đó, hãy đi tìm những người cố vấn trong ngành và cố vấn khách hàng. Bạn chỉ đang tìm kiếm những người nhiệt tình, am hiểu và cảm thấy hứng thú với vấn đề bạn đang theo đuổi.
 
-Plus, nobody becomes friends over the phone, which means you aren't going to get the warm intros and future meetings you need. Setting up a call feels like less overhead in the short-term, but that’s because you aren’t yet able to see all the time-saving and business-saving benefits of in-person relationships with your customers. 
+Với sự chuyển dịch tư duy đó, bạn sẽ biết rõ mình có mặt ở đây để làm gì. Thay vì một buổi gặp kiểu "tìm hiểu khách hàng nhưng thực chất chỉ muốn chốt sale", nó biến thành buổi gặp kiểu "để tôi hỏi thật nhiều xem anh/chị có phải là một cố vấn chất lượng hay không".
 
-That being said, some other great people in the field seem to have gotten good  
+Ý chí là một nguồn tài nguyên hữu hạn. Cách để vượt qua những tình huống khó khăn không phải là gồng mình chịu đựng, mà là thay đổi hoàn cảnh xung quanh để bạn cần ít ý chí hơn. Chuyển bối cảnh buổi gặp sang "tìm kiếm cố vấn" cũng giống như việc vứt sạch sô-cô-la trong nhà khi bạn bắt đầu ăn kiêng vậy. Bạn thay đổi môi trường để nó tự nhiên thúc đẩy mục tiêu của mình.
 
-results using phone calls. Use whatever serves your purpose. But I will say that you should _start_ in person. It’s too easy to use surveys or phone calls as an excuse to skip the awkwardness of meeting in person rather than as a considered tradeoff. 
+Bạn không cần phải nói toạc ra với họ rằng bạn đang tìm cố vấn. Thực tế, tôi sẽ không nói điều đó trừ khi tôi đã khá quý họ và câu chuyện tự nhiên dẫn tới chủ đề ấy. Mục đích thực sự của việc này là định hướng tâm trí bạn, giúp bạn có một mạch tư duy nội tâm rõ ràng và giữ vững phong thái nhất quán.
 
-## **The advisory flip** 
+Hơi ngược đời một chút, nhưng việc chuyển đổi từ tâm thế bán hàng sang tìm cố vấn lại đặt bạn vào vị thế hoàn toàn làm chủ cuộc gặp, bởi giờ đây chính bạn mới là người đang đánh giá *họ*. Dù các chủ đề thảo luận về cơ bản vẫn y hệt, cả bạn (và họ) đều sẽ nhận ra sự khác biệt rõ rệt này.
 
-In terms of mindset, don't go into these discussions looking for customers. It creates a needy vibe and forfeits the position of power. Instead, go in search of industry and customer advisors. You are just trying to find helpful, knowledgable people who are excited about your idea. 
+## **Cần gặp gỡ bao nhiêu người là đủ?**
 
-With that mindset switch, you'll know why you're there. And instead of it being a customer-learning-but-I-really-want-to-do-sales meeting, it's a let-me-find-outif-you-are-a-good-advisor-by-asking-lots-of-questions meeting. 
+Mỗi cuộc gặp đều đi kèm chi phí cơ hội. Trong lúc bạn ngồi trên xe buýt để di chuyển tới điểm hẹn, bạn đang không viết code, không tìm kiếm khách hàng tiềm năng (leads) hay nhâm nhi ly rượu vang.
 
-Willpower is a finite resource. The way to overcome difficult situations isn't to power through, but rather to change your circumstances to require less willpower. Changing the context of the meeting to "looking for advisors" is the equivalent of throwing out all your chocolate when you start a diet. You change the environment to naturally facilitate your goals. 
+Nếu bạn đang vận hành một doanh nghiệp dẫn dắt bởi bán hàng (đặc biệt là bán hàng cho doanh nghiệp lớn - enterprise sales), chi phí cơ hội của những cuộc trò chuyện ban đầu rất thấp vì nhiều người trong số đó sẽ trở thành khách hàng tiềm năng. Bạn đang một mũi tên trúng hai đích: vừa học hỏi thị trường, vừa tạo phễu giao dịch (dealflow).
 
-You don't need to explicitly tell them you're looking for advisors. In fact, I wouldn't unless you already quite like them and it happens to come up in conversation. It's really about orienting your state of mind to give you a helpful internal narrative and consistent front. 
+Giới làm UX (những người cực kỳ sành sỏi chuyện trò chuyện với khách hàng!) nói rằng bạn nên tiếp tục nói chuyện với mọi người cho đến khi không còn nghe thấy thông tin mới nào nữa.
 
-Somewhat counterintuitively, the sales-advisor switch also puts you firmly in control of the meeting, since you're now evaluating _them_ . Even if the topics of discussion are basically the same, you (and they) will notice the difference.  
+Theo kinh nghiệm của tôi, con số đó có thể chỉ cần 3–5 cuộc trò chuyện nếu ngành của bạn tương đối đơn giản và phân khúc khách hàng đủ tập trung. Nếu bạn đã thực hiện hơn 10 cuộc trò chuyện mà kết quả thu về vẫn phân tán mỗi người một kiểu, tôi đoán phân khúc khách hàng của bạn đang quá mơ hồ và cần được thu hẹp, siết chặt lại.
 
-## **How many meetings** 
+Mục tiêu ở đây không phải là tổ chức cả nghìn cuộc gặp, mà là học thật nhanh những gì bạn cần biết rồi quay lại xây dựng doanh nghiệp. Bạn hoàn toàn có thể giải đáp gần như mọi câu hỏi về khách hàng và chuyển sang những vấn đề mới chỉ trong vòng một tuần.
 
-Every meeting has an opportunity cost. While you’re sitting in a bus on your way there, you aren’t writing code or generating leads or drinking wine. 
-
-If you’re running a sales-driven business (especially enterprise sales), the opportunity cost of early conversations is low since many of them will become sales leads. You’re doubling up on learning and dealflow. 
-
-The UX community (who knows their customer conversation!) says you should keep talking to people until you stop hearing new information. 
-
-In my experience, that could take as few as 3-5 conversations if you have a relatively simple industry and a focused customer segment. If you’ve run more than 10 conversations and are still getting results that are all over the map, then I’d guess that your customer segment is too fuzzy and could stand to be tightened up. 
-
-This isn’t about having a thousand meetings. It’s about quickly learning what you need, and then getting back to building your business. You should be able to answer almost any customer question and move onto new ones within a week. 
-
-_Quy tắc bỏ túi:_ Keep having conversations until you stop hearing new stuff.  
+_Quy tắc bỏ túi:_ Hãy cứ tiếp tục trò chuyện cho đến khi bạn không còn nghe thấy điều gì mới mẻ nữa.
