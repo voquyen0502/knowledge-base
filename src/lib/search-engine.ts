@@ -157,7 +157,10 @@ export const chapterLabel = (index: SearchIndex, hit: Hit) => {
 	return chapter === index.books[hit.book] ? 'Giới thiệu' : chapter;
 };
 
-export const hitUrl = (index: SearchIndex, hit: Hit) => {
+/** Language of the chapter version a hit is in (shown as an EN/VI label); undefined for a book's own index page. */
+export const hitLang = (index: SearchIndex, hit: Hit) => index.pages[index.sections[hit.i][0]][3] ?? undefined;
+
+export const hitUrl =(index: SearchIndex, hit: Hit) => {
 	const [pageIndex, , slug] = index.sections[hit.i];
 	const url = index.pages[pageIndex][1];
 	return slug ? `${url}#${slug}` : url;

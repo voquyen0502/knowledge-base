@@ -37,7 +37,7 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 
 <script>
 	import type { SearchIndex } from '../lib/search-index';
-	import { chapterLabel, createSearch, hitUrl, snippet, type Hit, type Matcher } from '../lib/search-engine';
+	import { chapterLabel, createSearch, hitLang, hitUrl, snippet, type Hit, type Matcher } from '../lib/search-engine';
 
 	const PAGE_SIZE = 20;
 	const index: SearchIndex = JSON.parse(document.getElementById('search-index')!.textContent!);
@@ -101,15 +101,24 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 			const chapterEl = document.createElement('span');
 			chapterEl.className = 'search-hit-chapter';
 			chapterEl.textContent = chapterLabel(index, hit);
+			const lang = hitLang(index, hit);
+			if (lang) {
+				const langEl = document.createElement('span');
+				langEl.className = 'search-hit-lang';
+				langEl.textContent = lang.toUpperCase();
+				chapterEl.append(' ', langEl);
+			}
 			link.append(chapterEl);
 			if (heading) {
 				const sectionEl = document.createElement('span');
 				sectionEl.className = 'search-hit-section';
 				sectionEl.textContent = heading;
+				if (lang) sectionEl.lang = lang;
 				link.append(sectionEl);
 			}
 			const body = document.createElement('span');
 			body.className = 'search-hit-snippet';
+			if (lang) body.lang = lang;
 			body.append(snippet(text, matchers));
 			link.append(body);
 			const item = document.createElement('li');
@@ -258,6 +267,18 @@ const indexJson = JSON.stringify(index).replace(/</g, '\\u003c');
 		font-weight: 650;
 		line-height: 1.4;
 		color: var(--sl-color-white);
+	}
+
+	/* EN / VI: the language of the chapter version the hit is in. */
+	.search-results :global(.search-hit-lang) {
+		padding: 0 0.3125rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.25rem;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		vertical-align: 0.0625rem;
+		color: var(--sl-color-gray-3);
 	}
 
 	.search-results :global(.search-hit-section) {

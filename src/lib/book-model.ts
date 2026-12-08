@@ -133,6 +133,23 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 	return books.sort((a, b) => byOrder(a.meta.order, b.meta.order) || a.title.localeCompare(b.title, 'vi'));
 }
 
+export interface PrintEdition {
+	lang: Lang;
+	href: string;
+	/** One version per chapter: the edition's language, else the other one. */
+	chapters: ChapterVersion[];
+}
+
+/** Print pages of a book: `vi` at /print/ (every book), the Original `en` at /en/print/ (books with `en`). */
+export function printEditions(book: Book): PrintEdition[] {
+	const edition = (lang: Lang, href: string): PrintEdition => ({
+		lang,
+		href,
+		chapters: book.chapters.map(({ versions }) => (versions[lang] ?? versions[lang === 'vi' ? 'en' : 'vi'])!),
+	});
+	return [edition('vi', `${book.href}print/`), ...(book.languages.includes('en') ? [edition('en', `${book.href}en/print/`)] : [])];
+}
+
 /** Old chapter URLs (/books/<book>/<chapter>/, before en/ and vi/), with the version they redirect to. */
 export function legacyRedirects(books: Book[]): { book: string; chapter: string; to: string }[] {
 	return books.flatMap((book) =>

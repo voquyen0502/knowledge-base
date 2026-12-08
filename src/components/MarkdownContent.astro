@@ -76,6 +76,11 @@ const facts = (b: (typeof books)[number]) =>
 					<a class="book-print" href={`${book.href}print/`}>
 						In / Lưu PDF cả cuốn
 					</a>
+					{book.languages.length > 1 && (
+						<a class="book-print" href={`${book.href}en/print/`}>
+							In / Lưu PDF bản gốc (EN)
+						</a>
+					)}
 				</div>
 			</div>
 		)

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildBooks, languagesLabel, legacyRedirects, type BookEntry } from './book-model.ts';
+import { buildBooks, languagesLabel, legacyRedirects, printEditions, type BookEntry } from './book-model.ts';
 
 const page = (id: string, title: string, extra: Partial<BookEntry['data']> = {}, body = ''): BookEntry => ({
 	id,
@@ -204,4 +204,31 @@ test('two versions of a chapter with different heading counts fail the build', (
 			),
 		/x\/ch01.*en has 2 headings.*vi has 1/,
 	);
+});
+
+test('print editions: vi at /print/ with en fallback per chapter, the Original at /en/print/ with vi fallback', () => {
+	const [mixed, enOnly, viOnly] = buildBooks(
+		[
+			page('books/a', 'A', { book: { order: 1 } }),
+			page('books/a/en/ch01', 'One', { sidebar: { order: 1 } }),
+			page('books/a/vi/ch01', 'Một', { sidebar: { order: 1 } }),
+			page('books/a/en/ch02', 'Two', { sidebar: { order: 2 } }),
+			page('books/a/vi/ch03', 'Ba', { sidebar: { order: 3 } }),
+			page('books/b', 'B', { book: { order: 2 } }),
+			page('books/b/en/ch01', 'One'),
+			page('books/c', 'C', { book: { order: 3 } }),
+			page('books/c/vi/ch01', 'Một'),
+		],
+		'/base',
+	);
+	const show = (book: typeof mixed) => printEditions(book).map(({ lang, href, chapters }) => [lang, href, chapters.map((c) => c.id)]);
+	assert.deepEqual(show(mixed), [
+		['vi', '/base/books/a/print/', ['books/a/vi/ch01', 'books/a/en/ch02', 'books/a/vi/ch03']],
+		['en', '/base/books/a/en/print/', ['books/a/en/ch01', 'books/a/en/ch02', 'books/a/vi/ch03']],
+	]);
+	assert.deepEqual(show(enOnly), [
+		['vi', '/base/books/b/print/', ['books/b/en/ch01']],
+		['en', '/base/books/b/en/print/', ['books/b/en/ch01']],
+	]);
+	assert.deepEqual(show(viOnly), [['vi', '/base/books/c/print/', ['books/c/vi/ch01']]]);
 });

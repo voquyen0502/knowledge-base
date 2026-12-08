@@ -4,7 +4,7 @@
 
 **Blocked by:** 05 (AI Agents in Depth có bản gốc).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Trang in `vi` của AI Agents in bản `vi`; trang in của Book chỉ có `en` in bản `en`; trang in `en` tồn tại cho mọi Book có bản `en`
 - [ ] Script kiểm tra sau build xác nhận đủ trang in theo ngôn ngữ

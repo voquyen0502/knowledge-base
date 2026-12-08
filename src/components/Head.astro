@@ -5,9 +5,9 @@ import { Font } from 'astro:assets';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 // The service worker only runs on built sites: on the dev server it would serve stale pages.
 const registerServiceWorker = import.meta.env.PROD;
-// A book's print page (src/pages/books/[slug]/print.astro) prints in Termes: fetch it with the page,
+// A book's print pages (src/components/BookPrint.astro) print in Termes: fetch it with the page,
 // since a font first needed while printing may not arrive in time.
-const isPrintPage = /^books\/[^/]+\/print$/.test(Astro.locals.starlightRoute.id.replace(/\/$/, ''));
+const isPrintPage = /^books\/[^/]+\/(?:en\/)?print$/.test(Astro.locals.starlightRoute.id.replace(/\/$/, ''));
 ---
 
 <Default><slot /></Default>
