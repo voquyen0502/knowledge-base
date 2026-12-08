@@ -96,6 +96,8 @@ export default defineConfig({
 				ThemeSelect: './src/components/ThemeSelect.astro',
 				Search: './src/components/Search.astro',
 			},
+			// Prev/next links of chapter pages follow the chapter list of the page's language.
+			routeMiddleware: './src/route-data.ts',
 			lastUpdated: true,
 			// Code blocks styled like the MkDocs theme (`.md-typeset pre`).
 			expressiveCode: {

@@ -10,6 +10,10 @@
 //     that are part of the book text are listed in scripts/verify-site-known-broken.json and only warned about.
 //  5. Every chapter with both versions has the EN/VI button on both pages, linking to the other (existing) page,
 //     and both pages have the same number of content headings; a chapter with one version has no button.
+//  6. Every chapter page's prev/next links (Starlight's .pagination-links, used by public/swipe-nav.js) are its
+//     neighbours in the book's chapter list in the page's language (each chapter in that language, else in the
+//     other; ordered by the en version's sidebar.order, else the vi one's, then file name). Before the first
+//     chapter comes the book page; after the last, another book's page or nothing.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, posix } from 'node:path';
 
@@ -20,7 +24,9 @@ const CANONICAL = /<link rel="canonical" href="([^"]+)"/;
 const REFRESH = /<meta http-equiv="refresh" content="0;url=([^"]+)"/;
 const PRINT_CHAPTER = /<section class="print-chapter"[^>]*\blang="([a-z]+)"/g;
 const LANG_SWITCH = /<a\b[^>]*\bdata-lang-switch\b[^>]*>/;
-const REFS =/<(?:a\b[^>]*\bhref|img\b[^>]*\bsrc)="([^"]*)"/g;
+const REFS = /<(?:a\b[^>]*\bhref|img\b[^>]*\bsrc)="([^"]*)"/g;
+const PAGINATION = /<a href="([^"]+)" rel="(prev|next)"/g;
+const SIDEBAR_ORDER = /^---\r?\n[\s\S]*?^sidebar:\r?\n(?:[ \t]+.*\r?\n)*?[ \t]+order:[ \t]*(-?\d+)/m;
 const KNOWN_BROKEN = JSON.parse(readFileSync(join('scripts', 'verify-site-known-broken.json'), 'utf8'));
 
 const start = Date.now();
@@ -48,6 +54,7 @@ const contentHeadings = (html) => {
 const failures = [];
 const warnings = [];
 const chapterPages = []; // [dist file, URL path, book slug]
+const pagination = []; // [dist file, page URL, { prev, next } expected; next null = another book's page or none]
 let redirects = 0;
 let printPages = 0;
 let switches = 0;
@@ -68,6 +75,26 @@ for (const slug of readdirSync(CONTENT).filter((d) => statSync(join(CONTENT, d))
 		else redirects++;
 	}
 	const chapters = [...new Set(versions.map((v) => v.chapter))];
+	// 6. The chapter list of each language, and the expected prev/next of each page.
+	const orderOf = (lang, chapter) => {
+		const file = join(CONTENT, slug, lang, `${chapter}.md`);
+		const match = existsSync(file) ? read(file).match(SIDEBAR_ORDER) : null;
+		return match ? Number(match[1]) : undefined;
+	};
+	const order = (chapter) => orderOf('en', chapter) ?? orderOf('vi', chapter) ?? Infinity;
+	const ordered = [...chapters].sort((a, b) => order(a) - order(b) || a.localeCompare(b));
+	for (const lang of LANGS) {
+		const list = ordered.map((chapter) => {
+			const l = versions.some((v) => v.chapter === chapter && v.lang === lang) ? lang : LANGS.find((x) => x !== lang);
+			return `${base}books/${slug}/${l}/${chapter}/`;
+		});
+		for (const { chapter } of versions.filter((v) => v.lang === lang)) {
+			const n = ordered.indexOf(chapter);
+			const prev = n === 0 ? `${base}books/${slug}/` : list[n - 1];
+			const next = n === list.length - 1 ? null : list[n + 1];
+			pagination.push([pageFile(`${slug}/${lang}/${chapter}`), `${base}books/${slug}/${lang}/${chapter}/`, slug, { prev, next }]);
+		}
+	}
 	const printEditions = versions.some((v) => v.lang === 'en') ? ['vi', 'en'] : ['vi'];
 	for (const lang of printEditions) {
 		const dir = lang === 'vi' ? `${slug}/print` : `${slug}/en/print`;
@@ -106,6 +133,21 @@ for (const slug of readdirSync(CONTENT).filter((d) => statSync(join(CONTENT, d))
 	}
 }
 
+let paginated = 0;
+for (const [file, url, slug, expected] of pagination) {
+	if (!existsSync(file)) continue; // reported above
+	const html = read(file);
+	const found = Object.fromEntries([...html.slice(html.indexOf('class="pagination-links')).matchAll(PAGINATION)].map((m) => [m[2], m[1]]));
+	const nextOk =
+		expected.next === null
+			? found.next === undefined || (/^books\/[^/]+\/$/.test(found.next.slice(base.length)) && !found.next.startsWith(`${base}books/${slug}/`))
+			: found.next === expected.next;
+	if (found.prev !== expected.prev) failures.push(`${url} prev links to ${found.prev ?? 'nothing'}, not ${expected.prev}`);
+	else if (!nextOk) failures.push(`${url} next links to ${found.next ?? 'nothing'}, not ${expected.next ?? "another book's page or nothing"}`);
+	else if (found.next && !existsSync(distFile(found.next))) failures.push(`${url} next links to a missing page ${found.next}`);
+	else paginated++;
+}
+
 let links = 0;
 for (const [file, url, slug] of chapterPages) {
 	for (const [, ref] of read(file).matchAll(REFS)) {
@@ -121,7 +163,7 @@ for (const [file, url, slug] of chapterPages) {
 }
 
 console.log(
-	`[verify-site] ${chapterPages.length} chapter pages, ${redirects} redirects, ${printPages} print pages, ${switches} EN/VI buttons, ${links} internal links checked in ${((Date.now() - start) / 1000).toFixed(1)}s`
+	`[verify-site] ${chapterPages.length} chapter pages, ${redirects} redirects, ${printPages} print pages, ${switches} EN/VI buttons, ${paginated} prev/next pairs, ${links} internal links checked in ${((Date.now() - start) / 1000).toFixed(1)}s`
 );
 if (warnings.length) console.warn(warnings.join('\n'));
 if (failures.length) {

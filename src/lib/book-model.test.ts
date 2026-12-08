@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { buildBooks, chapterList, languagesLabel, legacyRedirects, printEditions, type BookEntry } from './book-model.ts';
+import { buildBooks, chapterList, chapterNeighbours, languagesLabel, legacyRedirects, printEditions, type BookEntry } from './book-model.ts';
 
 const page = (id: string, title: string, extra: Partial<BookEntry['data']> = {}, body = ''): BookEntry => ({
 	id,
@@ -281,4 +281,46 @@ test('a book only in en lists its en chapters without labels, whatever language 
 			['/books/e/en/ch01/', 'One', undefined],
 			['/books/e/en/ch02/', 'Two', undefined],
 		]);
+});
+
+test('chapter list entries carry the chapter slug', () => {
+	assert.deepEqual(
+		chapterList(partlyTranslated(), 'en').map((item) => item.slug),
+		['ch01', 'ch02', 'ch03'],
+	);
+});
+
+const shelfOfTwo = () =>
+	buildBooks(
+		[
+			page('books/b', 'Book', { book: { order: 1 } }),
+			page('books/b/en/ch01', 'One', { sidebar: { order: 1 } }),
+			page('books/b/vi/ch01', 'Một', { sidebar: { order: 1 } }),
+			page('books/b/en/ch02', 'Two', { sidebar: { order: 2 } }),
+			page('books/b/vi/ch03', 'Ba', { sidebar: { order: 3 } }),
+			page('books/c', 'Next book', { book: { order: 2 } }),
+			page('books/c/vi/ch01', 'Chương 1'),
+		],
+		'',
+	);
+const neighbours = (id: string) => {
+	const links = chapterNeighbours(shelfOfTwo(), id);
+	return links && [links.prev?.href, links.next?.href];
+};
+
+test("prev/next of a chapter follow the chapter list in the page's language, labelled fallbacks included", () => {
+	assert.deepEqual(neighbours('books/b/en/ch02'), ['/books/b/en/ch01/', '/books/b/vi/ch03/']);
+	assert.deepEqual(neighbours('books/b/vi/ch01'), ['/books/b/', '/books/b/en/ch02/']);
+	assert.equal(chapterNeighbours(shelfOfTwo(), 'books/b/en/ch02')?.next?.label, 'Ba');
+});
+
+test("prev of a book's first chapter is the book page; next of its last chapter is the next book's page, none after the last book", () => {
+	assert.deepEqual(neighbours('books/b/en/ch01'), ['/books/b/', '/books/b/en/ch02/']);
+	assert.deepEqual(chapterNeighbours(shelfOfTwo(), 'books/b/vi/ch03')?.next, { href: '/books/c/', label: 'Next book' });
+	assert.deepEqual(neighbours('books/c/vi/ch01'), ['/books/c/', undefined]);
+});
+
+test('pages that are not chapters get no computed prev/next', () => {
+	assert.equal(chapterNeighbours(shelfOfTwo(), 'books/b'), undefined);
+	assert.equal(chapterNeighbours(shelfOfTwo(), 'books'), undefined);
 });

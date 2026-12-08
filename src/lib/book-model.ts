@@ -12,6 +12,16 @@ const DEFAULT_LANG = 'vi';
 export type Lang = keyof typeof WORDS_PER_MINUTE;
 const LANGS: Lang[] = ['en', 'vi'];
 
+/** A value (stored, from a URL or a data attribute) that is one of the model's languages. */
+export const isLang = (value: unknown): value is Lang => LANGS.includes(value as Lang);
+
+/** The versions present, in language order. */
+export const versionsOf = <V>(versions: Partial<Record<Lang, V>>): V[] =>
+	LANGS.flatMap((lang) => {
+		const version = versions[lang];
+		return version === undefined ? [] : [version];
+	});
+
 /** The fields of the `book` frontmatter the model reads; the rest is passed through untouched. */
 export interface BookMetaBase {
 	order?: number;
@@ -56,16 +66,20 @@ export interface Book<M extends BookMetaBase = BookMetaBase> {
 	minutes: number;
 }
 
-const LANGUAGE_LABELS: Record<Lang, string> = { en: 'Tiếng Anh', vi: 'Tiếng Việt' };
+/** Vietnamese name of each language, as used in a sentence ("bản tiếng Anh"). */
+export const LANGUAGE_LABELS: Record<Lang, string> = { en: 'tiếng Anh', vi: 'tiếng Việt' };
 
 /** Shelf label of a book's languages, e.g. "Tiếng Anh · Tiếng Việt". */
-export const languagesLabel = (languages: Lang[]) => languages.map((lang) => LANGUAGE_LABELS[lang]).join(' · ');
+export const languagesLabel = (languages: Lang[]) =>
+	languages.map((lang) => LANGUAGE_LABELS[lang].replace(/^./, (c) => c.toUpperCase())).join(' · ');
 
 /** The version a chapter opens in by default: `vi` if translated, else `en`. */
 export const defaultVersion = (chapter: Chapter): ChapterVersion => (chapter.versions.vi ?? chapter.versions.en)!;
 
 /** A book's chapters as the sidebar and the book page list them in one language. */
 export interface ListedChapter<V> {
+	/** The chapter's slug (file name shared by its versions). */
+	slug: string;
 	version: V;
 	/** "EN"/"VI" when the chapter has no version in the list's language and this one is shown instead. */
 	label?: string;
@@ -77,17 +91,52 @@ export interface ListedChapter<V> {
  * JSON it was given.
  */
 export function chapterList<V extends { lang: Lang }>(
-	book: { lang: Lang; languages: Lang[]; chapters: { versions: Partial<Record<Lang, V>> }[] },
+	book: { lang: Lang; languages: Lang[]; chapters: { slug: string; versions: Partial<Record<Lang, V>> }[] },
 	lang: Lang | undefined,
 ): ListedChapter<V>[] {
 	const listLang = lang && book.languages.includes(lang) ? lang : book.lang;
-	return book.chapters.map(({ versions }) => {
+	return book.chapters.map(({ slug, versions }) => {
 		const version = (versions[listLang] ?? versions.vi ?? versions.en)!;
-		return version.lang === listLang ? { version } : { version, label: version.lang.toUpperCase() };
+		return version.lang === listLang ? { slug, version } : { slug, version, label: version.lang.toUpperCase() };
 	});
 }
 
-const CODE_BLOCK =/^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gm;
+/** The chapter version with this content collection id (e.g. books/release-it/en/ch01), with its book and chapter. */
+export function findVersion<B extends Book>(
+	books: B[],
+	id: string,
+): { book: B; chapter: Chapter; version: ChapterVersion } | undefined {
+	for (const book of books)
+		for (const chapter of book.chapters)
+			for (const version of versionsOf(chapter.versions)) if (version.id === id) return { book, chapter, version };
+	return undefined;
+}
+
+export interface PageLink {
+	href: string;
+	label: string;
+}
+
+/**
+ * Previous/next page of a chapter page: its neighbours in the chapter list of the page's language (the list the
+ * sidebar shows), the book page before the first chapter, the next book's page (shelf order) after the last.
+ * Undefined for pages that are not a chapter version.
+ */
+export function chapterNeighbours(books: Book[], id: string): { prev?: PageLink; next?: PageLink } | undefined {
+	const found = findVersion(books, id);
+	if (!found) return undefined;
+	const { book, chapter, version } = found;
+	const list = chapterList(book, version.lang);
+	const n = list.findIndex((item) => item.slug === chapter.slug);
+	const link = (item: ListedChapter<ChapterVersion> | undefined) => item && { href: item.version.href, label: item.version.title };
+	const nextBook = books[books.indexOf(book) + 1];
+	return {
+		prev: n === 0 ? { href: book.href, label: book.title } : link(list[n - 1]),
+		next: n === list.length - 1 ? nextBook && { href: nextBook.href, label: nextBook.title } : link(list[n + 1]),
+	};
+}
+
+const CODE_BLOCK = /^ {0,3}(```|~~~)[\s\S]*?^ {0,3}\1/gm;
 
 const countWords = (markdown: string) =>
 	markdown
@@ -112,12 +161,11 @@ export function buildBooks<M extends BookMetaBase>(allEntries: BookEntry<M>[], b
 				.filter((entry) => entry.id.startsWith(`books/${slug}/`))
 				.sort((a, b) => byOrder(a.data.sidebar.order, b.data.sidebar.order) || a.id.localeCompare(b.id))
 				.forEach((entry) => {
-					const path = entry.id.slice(`books/${slug}/`.length).split('/');
-					if (path.length !== 2 || !LANGS.includes(path[0] as Lang)) {
+					const [lang, chapterSlug, ...rest] = entry.id.slice(`books/${slug}/`.length).split('/');
+					if (!isLang(lang) || chapterSlug === undefined || rest.length) {
 						console.warn(`[books] ${slug}: ${entry.id} is not in en/ or vi/, so it is not a chapter`);
 						return;
 					}
-					const [lang, chapterSlug] = [path[0] as Lang, path[1]];
 					const chapter = chapters.get(chapterSlug) ?? { slug: chapterSlug, versions: {} };
 					// `en` (the Original) sets the chapter order; a `vi`-only chapter keeps its own.
 					if (lang === 'en' || chapter.order === undefined) chapter.order = entry.data.sidebar.order;
