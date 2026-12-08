@@ -4,7 +4,7 @@
 
 **Blocked by:** 05 (AI Agents in Depth có bản gốc).
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Nút hiện ở mọi Chapter có hai phiên bản, không hiện ở Chapter một phiên bản, trang giới thiệu Book, tủ sách
 - [ ] Nút cho biết ngôn ngữ hiện tại và ngôn ngữ sẽ chuyển sang; có nhãn truy cập (aria-label) tiếng Việt
